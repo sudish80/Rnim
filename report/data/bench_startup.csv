@@ -1,0 +1,16 @@
+library,config,run,wall_s,cpu_pct,rss_kb,out_bytes,frames,rc
+manim,import,0,2.12,125.0,127584,,,0
+manim,Scene init,0,2.74,98.0,143248,,,0
+rnim,Scene init,0,0.01,90.0,9856,,,0
+manim,import,1,2.11,126.0,127900,,,0
+manim,Scene init,1,2.23,124.0,143664,,,0
+rnim,Scene init,1,0.01,100.0,9856,,,0
+manim,import,2,2.09,126.0,127588,,,0
+manim,Scene init,2,2.16,125.0,143836,,,0
+rnim,Scene init,2,0.01,100.0,9984,,,0
+manim,import,3,2.17,125.0,127328,,,0
+manim,Scene init,3,2.25,123.0,143552,,,0
+rnim,Scene init,3,0.01,100.0,9856,,,0
+manim,import,4,2.11,125.0,127932,,,0
+manim,Scene init,4,2.23,125.0,143220,,,0
+rnim,Scene init,4,0.01,100.0,9856,,,0

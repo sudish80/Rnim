@@ -1,0 +1,106 @@
+quality manim 480p15 0 8.17
+quality rnim 480p15 0 2.82
+quality manim 480p15 1 6.13
+quality rnim 480p15 1 1.73
+quality manim 480p15 2 5.59
+quality rnim 480p15 2 1.8
+quality manim 480p15 3 5.68
+quality rnim 480p15 3 1.8
+quality manim 480p15 4 5.94
+quality rnim 480p15 4 1.88
+quality manim 720p30 0 10.13
+quality rnim 720p30 0 5.76
+quality manim 720p30 1 10.48
+quality rnim 720p30 1 6.05
+quality manim 720p30 2 10.67
+quality rnim 720p30 2 6.16
+quality manim 720p30 3 10.75
+quality rnim 720p30 3 5.98
+quality manim 720p30 4 10.89
+quality rnim 720p30 4 5.42
+quality manim 1080p60 0 23.05
+quality rnim 1080p60 0 20.33
+quality manim 1080p60 1 27.74
+quality rnim 1080p60 1 19.62
+quality manim 1080p60 2 23.56
+quality rnim 1080p60 2 20.2
+quality manim 1080p60 3 23.47
+quality rnim 1080p60 3 19.18
+quality manim 1080p60 4 24.24
+quality rnim 1080p60 4 20.11
+quality manim 480p15v 0 6.05
+quality rnim 480p15v 0 2.65
+quality manim 480p15v 1 5.34
+quality rnim 480p15v 1 2.6
+quality manim 480p15v 2 5.63
+quality rnim 480p15v 2 2.59
+quality manim 480p15v 3 5.71
+quality rnim 480p15v 3 2.88
+quality manim 480p15v 4 5.8
+quality rnim 480p15v 4 2.75
+scaling manim n=10 0 4.34
+scaling rnim n=10 0 1.39
+scaling manim n=10 1 4.36
+scaling rnim n=10 1 1.55
+scaling manim n=10 2 4.25
+scaling rnim n=10 2 1.42
+scaling manim n=10 3 4.45
+scaling rnim n=10 3 1.45
+scaling manim n=10 4 4.47
+scaling rnim n=10 4 1.48
+scaling manim n=100 0 6.3
+scaling rnim n=100 0 1.99
+scaling manim n=100 1 6.67
+scaling rnim n=100 1 2.06
+scaling manim n=100 2 5.54
+scaling rnim n=100 2 1.75
+scaling manim n=100 3 5.64
+scaling rnim n=100 3 1.83
+scaling manim n=100 4 5.81
+scaling rnim n=100 4 1.81
+scaling manim n=500 0 13.52
+scaling rnim n=500 0 4.25
+scaling manim n=500 1 14.25
+scaling rnim n=500 1 4.38
+scaling manim n=500 2 14.71
+scaling rnim n=500 2 4.38
+scaling manim n=500 3 14.29
+scaling rnim n=500 3 3.82
+scaling manim n=500 4 13.87
+scaling rnim n=500 4 4.43
+scaling manim n=1000 0 25.04
+scaling rnim n=1000 0 7.41
+scaling manim n=1000 1 25.49
+scaling rnim n=1000 1 6.87
+scaling manim n=1000 2 25.61
+scaling rnim n=1000 2 7.48
+scaling manim n=1000 3 26.45
+scaling rnim n=1000 3 7.45
+scaling manim n=1000 4 26.75
+scaling rnim n=1000 4 7.56
+scaling manim n=5000 0 91.89
+scaling rnim n=5000 0 22.0
+scaling manim n=5000 1 94.12
+scaling rnim n=5000 1 32.76
+scaling manim n=5000 2 119.45
+scaling rnim n=5000 2 35.15
+scaling manim n=5000 3 111.74000000000001
+scaling rnim n=5000 3 31.93
+scaling manim n=5000 4 98.78999999999999
+scaling rnim n=5000 4 26.51
+startup manim import 0 2.12
+startup manim Scene init 0 2.74
+startup rnim Scene init 0 0.01
+startup manim import 1 2.11
+startup manim Scene init 1 2.23
+startup rnim Scene init 1 0.01
+startup manim import 2 2.09
+startup manim Scene init 2 2.16
+startup rnim Scene init 2 0.01
+startup manim import 3 2.17
+startup manim Scene init 3 2.25
+startup rnim Scene init 3 0.01
+startup manim import 4 2.11
+startup manim Scene init 4 2.23
+startup rnim Scene init 4 0.01
+done

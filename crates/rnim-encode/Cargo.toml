@@ -1,0 +1,20 @@
+[package]
+name = "rnim-encode"
+description = "rnim: FFmpeg movie writer, partial-movie cache, GIF/WebM/MOV/PNG output, sections"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+rnim-core.workspace = true
+rnim-render.workspace = true
+rnim-scene.workspace = true
+
+[dev-dependencies]
+rnim-mobject.workspace = true
+rnim-anim.workspace = true
+
+[lints]
+workspace = true

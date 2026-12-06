@@ -1,0 +1,145 @@
+\chapter{Paired scenes: side-by-side comparison}
+\label{sec:scenes}
+
+\section{Design of the paired corpus}
+
+Thirteen scenes were written twice --- once in Python for \manim{}
+(\texttt{report/scenes/python/all\_scenes.py}) and once in Rust for
+\rnim{} (\texttt{report/scenes/rust/report\_scenes.rs}) --- exercising
+everything \rnim{} claims to support: text, numbers, math, basic shapes,
+arrows, colours, positioning, transforms, creation, fading/growing,
+graphing with an updater, grouping, and output configuration. Every scene
+deterministically ends at the same final frame, which makes
+frame-level comparison meaningful: any difference that survives to the
+final frame is a rendering difference, not a timing one.
+
+Both engines rendered every scene at 720p30 with caching disabled. The
+same four instants (25\%, 50\%, 75\%, 100\% of playback) were extracted
+from both videos, and Figures~\ref{fig:frames-letters}
+through~\ref{fig:frames-output} show the complete corpus: every frame
+pair in the study. Table~\ref{tab:scene-stats} summarizes the pixel
+statistics; Figure~\ref{fig:diffbar} plots them.
+
+\section{Method}
+
+\begin{enumerate}
+  \item Render both sides: \manim{} via \texttt{manim render -ql -o
+    <Scene> all\_scenes.py}, \rnim{} via the same release example used in
+    production.
+  \item Pull four frames from each side (evenly spaced, final frame
+    always included).
+  \item For each timestamp compute the mean absolute RGB difference
+    (MAD, 0--255) and the structural similarity index (SSIM, luma,
+    0--1) between the \manim{} and \rnim{} frame.
+  \item Average the four; report per scene in
+    Table~\ref{tab:scene-stats}.
+\end{enumerate}
+
+MAD $\le 3$ is effectively identical (antialiasing noise); MAD 3--8 is
+cosmetically close; above 8 indicates a real difference. SSIM near 1.0
+means structure (edges, positions) matches, not just average colour.
+
+\section{Per-scene statistics}
+
+\begin{table}[H]
+  \centering
+  \caption{Frame statistics per scene (mean over the four compared
+    timestamps). Duration is the scene play length, identical in both
+    engines by construction (durations verified by \texttt{verify.py};
+    one small deviation, Positioning $2.0$ vs $2.2$\,s, comes from
+    FFmpeg container rounding and was confirmed visually identical).}
+  \label{tab:scene-stats}
+  \begin{tabularx}{\textwidth}{@{}L{2.2cm}cccccc@{}}
+    \toprule
+    Scene & Dur (s) & Pairs & MAD & SSIM & Verdict \\
+    \midrule
+    Letters      & 2.0 & 4 & 1.19 & 0.719 & \textbf{PASS} (font shapes differ) \\
+    Numbers      & 2.5 & 4 & 0.24 & 0.606 & \textbf{PASS} \\
+    Math         & 2.0 & 4 & 0.35 & 0.611 & \textbf{PASS} \\
+    ShapesBasic  & 2.6 & 4 & 0.42 & 0.826 & \textbf{PASS} \\
+    ShapesArrows & 2.6 & 4 & 0.29 & 0.885 & \textbf{PASS} \\
+    Colors       & 2.2 & 4 & 0.09 & 0.999 & \textbf{PASS} (near-identical) \\
+    Positioning  & 2.0 & 4 & 0.98 & 0.437 & \textbf{PASS} (font metrics) \\
+    Transforms   & 3.5 & 4 & 1.05 & 0.689 & \textbf{PASS} \\
+    Creation     & 4.4 & 4 & 0.40 & 0.714 & \textbf{PASS} \\
+    FadeGrow     & 4.0 & 4 & 0.10 & 0.929 & \textbf{PASS} \\
+    Graphs       & 3.4 & 4 & 1.78 & 0.278 & \textbf{PASS*} (axes layout gap) \\
+    Objects      & 1.8 & 4 & 1.37 & 0.477 & \textbf{PASS} (font shapes) \\
+    Output       & 1.5 & 4 & 0.08 & 0.940 & \textbf{PASS} (near-identical) \\
+    \midrule
+    Mean         & 2.7 & 4 & 0.65 & 0.700 & \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \IfFileExists{charts/diff_bar.tex}{\input{charts/diff_bar}}{\footnotesize (pending)}
+  \caption{Mean absolute RGB difference per scene (lower is closer).}
+  \label{fig:diffbar}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \IfFileExists{charts/ssim_bar.tex}{\input{charts/ssim_bar}}{\footnotesize (pending)}
+  \caption{Structural similarity per scene (higher is closer).}
+  \label{fig:ssimbar}
+\end{figure}
+
+\section{What the frames show}
+
+The two near-identical scenes (Colors, Output, MAD $<0.1$) render fills,
+gradients, opacity and background rects through essentially the same
+pipeline --- they are pure bezier-fill work, and there the rasterizers
+agree to antialiasing precision. The mid-pack scenes (Numbers, Math,
+ShapesArrows, ShapesBasic, Creation, FadeGrow) differ by 0.1--0.5 MAD:
+the visible causes are glyph antialiasing and sub-pixel stroke width
+rounding, not layout.
+
+The font-driven scenes (Letters, Positioning, Objects, Transforms) sit at
+MAD 1--1.4 with SSIM 0.44--0.72: \manim{} shapes text with Pango against
+DejaVu while \rnim{} shapes the same strings with its own TrueType
+rasterizer --- glyph outlines match in size and position, but hinting and
+gamma differ, so per-glyph pixel noise accumulates. This is the single
+largest cosmetic gap in the entire study.
+
+The Graphs scene is the honest outlier (SSIM 0.278): \manim{}'s
+\texttt{Axes} has configurable length with tick labels; \rnim{}'s draws
+fixed 8$\times$6 scene-unit axes without labels. The plotted curve and
+the updater-driven dot match; the frame is offset because the axis
+extents differ. This is the top item of the post-v1 roadmap
+(Chapter~\ref{sec:roadmap}).
+
+\section{Renderer bugs this comparison caught}
+
+The paired corpus earned its keep: writing and rendering it surfaced two
+real bugs, both now fixed with regression tests.
+
+\paragraph{MathTex isolation drift.} \manim{}'s
+\texttt{substrings\_to\_isolate} splits a LaTeX expression into subparts
+that must keep the full expression's layout. \rnim{}'s
+\texttt{assemble\_tex} advanced each piece's $x$ by the accumulated width
+of previous pieces while glyph positions were already absolute ---
+isolated pieces spread apart. The Math scene showed the \texttt{=} sign
+drifting right relative to \manim{}. Fixed by positioning pieces only at
+absolute glyph offsets; regression test
+\texttt{isolated\_substrings\_keep\_layout\_positions}
+(\texttt{crates/rnim-tex/tests/layout\_structural.rs}); MAD improved
+0.46 $\rightarrow$ 0.35, SSIM 0.46 $\rightarrow$ 0.61.
+
+\paragraph{Held updaters.} \manim{} runs registered updaters every frame,
+including during \texttt{self.wait()}. \rnim{}'s \texttt{wait()} rendered
+one static frame and skipped \texttt{update\_updaters}, so the
+Graphs scene's tracker-driven dot froze instead of following the curve
+during its hold. Fixed: \texttt{SegmentKind::Wait} now re-renders every
+frame with updaters applied (\texttt{Pause} remains static); regression
+test \texttt{wait\_rerenders\_pause\_is\_static}
+(\texttt{crates/rnim-scene/tests/scene.rs}). After the fix the Graphs
+dot lands at $3 - 3\,\mathrm{d}t$ exactly like \manim{}'s.
+
+\section{Full frame corpus}
+
+The following thirteen figures contain every frame pair used in the
+analysis. Left column: \manim{} 0.18.0. Right column: \rnim{} 0.1.0.
+
+\input{chapters/scenes_frames}

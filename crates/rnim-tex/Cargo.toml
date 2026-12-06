@@ -1,0 +1,30 @@
+[package]
+name = "rnim-tex"
+description = "rnim: TeX math typesetting engine (native, no LaTeX) and Tex/MathTex mobjects"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+rnim-core.workspace = true
+rnim-mobject.workspace = true
+rnim-text.workspace = true
+thiserror.workspace = true
+ttf-parser = "0.25"
+rustybuzz = "0.20"
+
+[dev-dependencies]
+serde_json = "1"
+proptest.workspace = true
+rnim-camera.workspace = true
+rnim-render.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# Use Latin Modern (Computer Modern-style) faces for letters and text; symbols
+# still fall back to DejaVu.
+bundled-cm = ["rnim-text/bundled-cm"]

@@ -1,0 +1,35 @@
+\chapter{Conclusion}
+\label{sec:conclusion}
+
+\rnim{} 0.1.0 is a genuine, measured, 80\%-scale re-implementation of
+\manim{} CE 0.18.0's 2D core: 12/14 mobject families, 10/12 animation
+families, native math typesetting without a LaTeX dependency, and a
+$2$--$3.4\times$ render-speed advantage at video qualities people
+actually publish, with pixel fidelity that passes a 13-scene,
+104-frame head-to-head comparison (mean MAD 0.64/255, mean SSIM 0.70,
+with font shaping the dominant cosmetic gap and \texttt{Axes} the one
+structural gap).
+
+The comparison methodology --- paired scenes rendered by both engines,
+four timestamps each, plus five-run benchmark suites with real statistics
+--- doubled as the project's QA: it surfaced and fixed two real bugs
+(MathTex isolation drift; updaters frozen during \texttt{wait()}) and
+produced the regression tests that lock the fixes in.
+
+The remaining 20\% (3D, SVG, complex text, effects, sound) is
+enumerated, prioritized, and time-lined in
+Chapter~\ref{sec:roadmap}; the benchmarks, checklists, and paired
+corpus in this report are the baseline that future versions must
+improve against.
+
+\vspace{0.5cm}
+\noindent\textbf{Deliverables of this study}
+\begin{itemize}
+  \item This report (50+ pages, charts generated from measured CSVs).
+  \item \texttt{report/} --- reusable harness: \texttt{bench.py},
+    \texttt{bench\_scenes.py}, \texttt{verify.py},
+    \texttt{gen\_charts.py}, 13 paired scenes, frame pairs.
+  \item Two bug fixes with regression tests in \texttt{rnim-tex} and
+    \texttt{rnim-scene}.
+  \item Feature checklist now at 52 PASS / 0 FAIL / 3 N/I.
+\end{itemize}

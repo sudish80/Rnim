@@ -1,0 +1,42 @@
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {1.1}{\ignorespaces Reading guide: Manim colour (blue) marks Manim measurements, rnim colour (green) marks rnim measurements --- consistently on every chart.\relax }}{9}{figure.caption.10}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Manim{} scene-to-MP4 pipeline. External processes (grey) are required: LaTeX for math, Pango/Cairo for text, FFmpeg for encoding.\relax }}{10}{figure.caption.12}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces rnim{} scene-to-MP4 pipeline. Everything except the optional FFmpeg encoder lives in the process (green boxes); FFmpeg is replaceable by pure-Rust encoders for GIF/WebM.\relax }}{11}{figure.caption.13}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Feature-coverage radar by area (percent of Manim{} 0.18.0's surface that rnim{} 0.1.0 covers, by the classification above).\relax }}{18}{figure.caption.20}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Mean absolute RGB difference per scene (lower is closer).\relax }}{23}{figure.caption.23}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Structural similarity per scene (higher is closer).\relax }}{24}{figure.caption.24}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Frames of the \textbf {Letters} scene at 25\%, 50\%, 75\% and 100\% of playback: Manim{} (left column) vs rnim{} (right column).\relax }}{26}{figure.caption.27}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Frames of the \textbf {Numbers} scene at 25\%, 50\%, 75\% and 100\% of playback: Manim{} (left column) vs rnim{} (right column).\relax }}{27}{figure.caption.28}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces Frames of the \textbf {Math} scene at 25\%, 50\%, 75\% and 100\% of playback: Manim{} (left column) vs rnim{} (right column).\relax }}{28}{figure.caption.29}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces Frames of the \textbf {ShapesBasic} scene at 25\%, 50\%, 75\% and 100\% of playback: Manim{} (left column) vs rnim{} (right column).\relax }}{29}{figure.caption.30}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces Frames of the \textbf {ShapesArrows} scene at 25\%, 50\%, 75\% and 100\% of playback: Manim{} (left column) vs rnim{} (right column).\relax }}{30}{figure.caption.31}%
+\contentsline {figure}{\numberline {5.8}{\ignorespaces Frames of the \textbf {Colors} scene at 25\%, 50\%, 75\% and 100\% of playback: Manim{} (left column) vs rnim{} (right column).\relax }}{31}{figure.caption.32}%
+\contentsline {figure}{\numberline {5.9}{\ignorespaces Frames of the \textbf {Positioning} scene at 25\%, 50\%, 75\% and 100\% of playback: Manim{} (left column) vs rnim{} (right column).\relax }}{32}{figure.caption.33}%
+\contentsline {figure}{\numberline {5.10}{\ignorespaces Frames of the \textbf {Transforms} scene at 25\%, 50\%, 75\% and 100\% of playback: Manim{} (left column) vs rnim{} (right column).\relax }}{33}{figure.caption.34}%
+\contentsline {figure}{\numberline {5.11}{\ignorespaces Frames of the \textbf {Creation} scene at 25\%, 50\%, 75\% and 100\% of playback: Manim{} (left column) vs rnim{} (right column).\relax }}{34}{figure.caption.35}%
+\contentsline {figure}{\numberline {5.12}{\ignorespaces Frames of the \textbf {FadeGrow} scene at 25\%, 50\%, 75\% and 100\% of playback: Manim{} (left column) vs rnim{} (right column).\relax }}{35}{figure.caption.36}%
+\contentsline {figure}{\numberline {5.13}{\ignorespaces Frames of the \textbf {Graphs} scene at 25\%, 50\%, 75\% and 100\% of playback: Manim{} (left column) vs rnim{} (right column).\relax }}{36}{figure.caption.37}%
+\contentsline {figure}{\numberline {5.14}{\ignorespaces Frames of the \textbf {Objects} scene at 25\%, 50\%, 75\% and 100\% of playback: Manim{} (left column) vs rnim{} (right column).\relax }}{37}{figure.caption.38}%
+\contentsline {figure}{\numberline {5.15}{\ignorespaces Frames of the \textbf {Output} scene at 25\%, 50\%, 75\% and 100\% of playback: Manim{} (left column) vs rnim{} (right column).\relax }}{38}{figure.caption.39}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces Startup cost: importing Manim{} costs more than most rnim{} scenes take to render.\relax }}{39}{figure.caption.41}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces Render wall time by output quality (54 frames).\relax }}{40}{figure.caption.43}%
+\contentsline {figure}{\numberline {6.3}{\ignorespaces Render time vs.\ mobject count (log--log). Both engines scale roughly linearly; rnim{} is a near-constant factor below.\relax }}{41}{figure.caption.45}%
+\contentsline {figure}{\numberline {6.4}{\ignorespaces Peak RSS by quality --- the frame buffer sets the floor for both engines.\relax }}{41}{figure.caption.47}%
+\contentsline {figure}{\numberline {6.5}{\ignorespaces CPU fraction during render (of 400\% = 4 threads). Both engines are CPU-bound around 100--160\%; rnim{} uses slightly more parallel fill, Manim{}'s Python loop is GIL-bound.\relax }}{42}{figure.caption.48}%
+\contentsline {figure}{\numberline {6.6}{\ignorespaces Render wall time per paired scene at 720p30 (5 runs).\relax }}{42}{figure.caption.49}%
+\contentsline {figure}{\numberline {6.7}{\ignorespaces Wall time vs.\ frames rendered (all quality runs).\relax }}{42}{figure.caption.50}%
+\contentsline {figure}{\numberline {6.8}{\ignorespaces Output MP4 size per benchmark run (54 frames).\relax }}{43}{figure.caption.51}%
+\contentsline {figure}{\numberline {6.9}{\ignorespaces rnim{} speedup over Manim{} by benchmark ($t_{Manim{}}/t_{rnim{}}$).\relax }}{43}{figure.caption.52}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {11.1}{\ignorespaces Roadmap timeline (v0.1 = the engine measured in this report).\relax }}{54}{figure.caption.58}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }

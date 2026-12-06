@@ -1,0 +1,320 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>utils.rate_functions - rnim</title>
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('light')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item expanded "><a href="../introduction.html"><strong aria-hidden="true">1.</strong> Introduction</a></li><li class="chapter-item expanded "><a href="../installation.html"><strong aria-hidden="true">2.</strong> Installation</a></li><li class="chapter-item expanded "><a href="../quickstart.html"><strong aria-hidden="true">3.</strong> Quickstart</a></li><li class="chapter-item expanded "><a href="../coordinate-system.html"><strong aria-hidden="true">4.</strong> Coordinate system and frame</a></li><li class="chapter-item expanded "><a href="../tutorials/animations.html"><strong aria-hidden="true">5.</strong> Animations tutorial</a></li><li class="chapter-item expanded "><a href="../guides/transform-cookbook.html"><strong aria-hidden="true">6.</strong> Transform cookbook</a></li><li class="chapter-item expanded "><a href="../scenes.html"><strong aria-hidden="true">7.</strong> Scenes, timeline and frames</a></li><li class="chapter-item expanded "><a href="../architecture/transform.html"><strong aria-hidden="true">8.</strong> How Transform works</a></li><li class="chapter-item expanded affix "><li class="part-title">Reference</li><li class="chapter-item expanded "><a href="../reference/geometry.html"><strong aria-hidden="true">9.</strong> mobject.geometry</a></li><li class="chapter-item expanded "><a href="../reference/text.html"><strong aria-hidden="true">10.</strong> Text</a></li><li class="chapter-item expanded "><a href="../reference/tex.html"><strong aria-hidden="true">11.</strong> Tex / MathTex</a></li><li class="chapter-item expanded "><a href="../reference/rate_functions.html" class="active"><strong aria-hidden="true">12.</strong> utils.rate_functions</a></li><li class="chapter-item expanded "><a href="../reference/cli.html"><strong aria-hidden="true">13.</strong> CLI</a></li><li class="chapter-item expanded affix "><li class="part-title">Downloads</li><li class="chapter-item expanded "><a href="../downloads.html"><strong aria-hidden="true">14.</strong> Demo video and stills</a></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">rnim</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="rate-functions-utilsrate_functions"><a class="header" href="#rate-functions-utilsrate_functions">Rate functions (<code>utils.rate_functions</code>)</a></h1>
+<p>All rate functions of Manim CE 0.19.1, as curves of progress (vertical) over time (horizontal); the grey diagonal is <code>linear</code>. Their values are tested against Manim to 1e-12 (<code>tests/parity/fixtures/rate_functions.json</code>). Pass any of them with <code>.rate_func(rate_functions::NAME)</code>; parameterized variants are <code>NAME_with(t, ...)</code>.</p>
+<p>Functions marked <em>overshoot</em> leave <code>[0, 1]</code> (<code>ease_*_back</code>, <code>ease_*_elastic</code>, <code>running_start</code>, <code>wiggle</code>).</p>
+<h3 id="linear"><a class="header" href="#linear"><code>linear</code></a></h3>
+<p><img src="images/rate_functions/linear.png" alt="linear" /></p>
+<h3 id="smooth"><a class="header" href="#smooth"><code>smooth</code></a></h3>
+<p><img src="images/rate_functions/smooth.png" alt="smooth" /></p>
+<h3 id="smoothstep"><a class="header" href="#smoothstep"><code>smoothstep</code></a></h3>
+<p><img src="images/rate_functions/smoothstep.png" alt="smoothstep" /></p>
+<h3 id="smootherstep"><a class="header" href="#smootherstep"><code>smootherstep</code></a></h3>
+<p><img src="images/rate_functions/smootherstep.png" alt="smootherstep" /></p>
+<h3 id="smoothererstep"><a class="header" href="#smoothererstep"><code>smoothererstep</code></a></h3>
+<p><img src="images/rate_functions/smoothererstep.png" alt="smoothererstep" /></p>
+<h3 id="rush_into"><a class="header" href="#rush_into"><code>rush_into</code></a></h3>
+<p><img src="images/rate_functions/rush_into.png" alt="rush_into" /></p>
+<h3 id="rush_from"><a class="header" href="#rush_from"><code>rush_from</code></a></h3>
+<p><img src="images/rate_functions/rush_from.png" alt="rush_from" /></p>
+<h3 id="slow_into"><a class="header" href="#slow_into"><code>slow_into</code></a></h3>
+<p><img src="images/rate_functions/slow_into.png" alt="slow_into" /></p>
+<h3 id="double_smooth"><a class="header" href="#double_smooth"><code>double_smooth</code></a></h3>
+<p><img src="images/rate_functions/double_smooth.png" alt="double_smooth" /></p>
+<h3 id="there_and_back-overshoot"><a class="header" href="#there_and_back-overshoot"><code>there_and_back</code> <em>(overshoot)</em></a></h3>
+<p><img src="images/rate_functions/there_and_back.png" alt="there_and_back" /></p>
+<h3 id="there_and_back_with_pause-overshoot"><a class="header" href="#there_and_back_with_pause-overshoot"><code>there_and_back_with_pause</code> <em>(overshoot)</em></a></h3>
+<p><img src="images/rate_functions/there_and_back_with_pause.png" alt="there_and_back_with_pause" /></p>
+<h3 id="running_start-overshoot"><a class="header" href="#running_start-overshoot"><code>running_start</code> <em>(overshoot)</em></a></h3>
+<p><img src="images/rate_functions/running_start.png" alt="running_start" /></p>
+<h3 id="wiggle-overshoot"><a class="header" href="#wiggle-overshoot"><code>wiggle</code> <em>(overshoot)</em></a></h3>
+<p><img src="images/rate_functions/wiggle.png" alt="wiggle" /></p>
+<h3 id="lingering"><a class="header" href="#lingering"><code>lingering</code></a></h3>
+<p><img src="images/rate_functions/lingering.png" alt="lingering" /></p>
+<h3 id="exponential_decay"><a class="header" href="#exponential_decay"><code>exponential_decay</code></a></h3>
+<p><img src="images/rate_functions/exponential_decay.png" alt="exponential_decay" /></p>
+<h3 id="ease_in_sine"><a class="header" href="#ease_in_sine"><code>ease_in_sine</code></a></h3>
+<p><img src="images/rate_functions/ease_in_sine.png" alt="ease_in_sine" /></p>
+<h3 id="ease_out_sine"><a class="header" href="#ease_out_sine"><code>ease_out_sine</code></a></h3>
+<p><img src="images/rate_functions/ease_out_sine.png" alt="ease_out_sine" /></p>
+<h3 id="ease_in_out_sine"><a class="header" href="#ease_in_out_sine"><code>ease_in_out_sine</code></a></h3>
+<p><img src="images/rate_functions/ease_in_out_sine.png" alt="ease_in_out_sine" /></p>
+<h3 id="ease_in_quad"><a class="header" href="#ease_in_quad"><code>ease_in_quad</code></a></h3>
+<p><img src="images/rate_functions/ease_in_quad.png" alt="ease_in_quad" /></p>
+<h3 id="ease_out_quad"><a class="header" href="#ease_out_quad"><code>ease_out_quad</code></a></h3>
+<p><img src="images/rate_functions/ease_out_quad.png" alt="ease_out_quad" /></p>
+<h3 id="ease_in_out_quad"><a class="header" href="#ease_in_out_quad"><code>ease_in_out_quad</code></a></h3>
+<p><img src="images/rate_functions/ease_in_out_quad.png" alt="ease_in_out_quad" /></p>
+<h3 id="ease_in_cubic"><a class="header" href="#ease_in_cubic"><code>ease_in_cubic</code></a></h3>
+<p><img src="images/rate_functions/ease_in_cubic.png" alt="ease_in_cubic" /></p>
+<h3 id="ease_out_cubic"><a class="header" href="#ease_out_cubic"><code>ease_out_cubic</code></a></h3>
+<p><img src="images/rate_functions/ease_out_cubic.png" alt="ease_out_cubic" /></p>
+<h3 id="ease_in_out_cubic"><a class="header" href="#ease_in_out_cubic"><code>ease_in_out_cubic</code></a></h3>
+<p><img src="images/rate_functions/ease_in_out_cubic.png" alt="ease_in_out_cubic" /></p>
+<h3 id="ease_in_quart"><a class="header" href="#ease_in_quart"><code>ease_in_quart</code></a></h3>
+<p><img src="images/rate_functions/ease_in_quart.png" alt="ease_in_quart" /></p>
+<h3 id="ease_out_quart"><a class="header" href="#ease_out_quart"><code>ease_out_quart</code></a></h3>
+<p><img src="images/rate_functions/ease_out_quart.png" alt="ease_out_quart" /></p>
+<h3 id="ease_in_out_quart"><a class="header" href="#ease_in_out_quart"><code>ease_in_out_quart</code></a></h3>
+<p><img src="images/rate_functions/ease_in_out_quart.png" alt="ease_in_out_quart" /></p>
+<h3 id="ease_in_quint"><a class="header" href="#ease_in_quint"><code>ease_in_quint</code></a></h3>
+<p><img src="images/rate_functions/ease_in_quint.png" alt="ease_in_quint" /></p>
+<h3 id="ease_out_quint"><a class="header" href="#ease_out_quint"><code>ease_out_quint</code></a></h3>
+<p><img src="images/rate_functions/ease_out_quint.png" alt="ease_out_quint" /></p>
+<h3 id="ease_in_out_quint"><a class="header" href="#ease_in_out_quint"><code>ease_in_out_quint</code></a></h3>
+<p><img src="images/rate_functions/ease_in_out_quint.png" alt="ease_in_out_quint" /></p>
+<h3 id="ease_in_expo"><a class="header" href="#ease_in_expo"><code>ease_in_expo</code></a></h3>
+<p><img src="images/rate_functions/ease_in_expo.png" alt="ease_in_expo" /></p>
+<h3 id="ease_out_expo"><a class="header" href="#ease_out_expo"><code>ease_out_expo</code></a></h3>
+<p><img src="images/rate_functions/ease_out_expo.png" alt="ease_out_expo" /></p>
+<h3 id="ease_in_out_expo"><a class="header" href="#ease_in_out_expo"><code>ease_in_out_expo</code></a></h3>
+<p><img src="images/rate_functions/ease_in_out_expo.png" alt="ease_in_out_expo" /></p>
+<h3 id="ease_in_circ"><a class="header" href="#ease_in_circ"><code>ease_in_circ</code></a></h3>
+<p><img src="images/rate_functions/ease_in_circ.png" alt="ease_in_circ" /></p>
+<h3 id="ease_out_circ"><a class="header" href="#ease_out_circ"><code>ease_out_circ</code></a></h3>
+<p><img src="images/rate_functions/ease_out_circ.png" alt="ease_out_circ" /></p>
+<h3 id="ease_in_out_circ"><a class="header" href="#ease_in_out_circ"><code>ease_in_out_circ</code></a></h3>
+<p><img src="images/rate_functions/ease_in_out_circ.png" alt="ease_in_out_circ" /></p>
+<h3 id="ease_in_back-overshoot"><a class="header" href="#ease_in_back-overshoot"><code>ease_in_back</code> <em>(overshoot)</em></a></h3>
+<p><img src="images/rate_functions/ease_in_back.png" alt="ease_in_back" /></p>
+<h3 id="ease_out_back-overshoot"><a class="header" href="#ease_out_back-overshoot"><code>ease_out_back</code> <em>(overshoot)</em></a></h3>
+<p><img src="images/rate_functions/ease_out_back.png" alt="ease_out_back" /></p>
+<h3 id="ease_in_out_back-overshoot"><a class="header" href="#ease_in_out_back-overshoot"><code>ease_in_out_back</code> <em>(overshoot)</em></a></h3>
+<p><img src="images/rate_functions/ease_in_out_back.png" alt="ease_in_out_back" /></p>
+<h3 id="ease_in_elastic-overshoot"><a class="header" href="#ease_in_elastic-overshoot"><code>ease_in_elastic</code> <em>(overshoot)</em></a></h3>
+<p><img src="images/rate_functions/ease_in_elastic.png" alt="ease_in_elastic" /></p>
+<h3 id="ease_out_elastic-overshoot"><a class="header" href="#ease_out_elastic-overshoot"><code>ease_out_elastic</code> <em>(overshoot)</em></a></h3>
+<p><img src="images/rate_functions/ease_out_elastic.png" alt="ease_out_elastic" /></p>
+<h3 id="ease_in_out_elastic-overshoot"><a class="header" href="#ease_in_out_elastic-overshoot"><code>ease_in_out_elastic</code> <em>(overshoot)</em></a></h3>
+<p><img src="images/rate_functions/ease_in_out_elastic.png" alt="ease_in_out_elastic" /></p>
+<h3 id="ease_in_bounce"><a class="header" href="#ease_in_bounce"><code>ease_in_bounce</code></a></h3>
+<p><img src="images/rate_functions/ease_in_bounce.png" alt="ease_in_bounce" /></p>
+<h3 id="ease_out_bounce"><a class="header" href="#ease_out_bounce"><code>ease_out_bounce</code></a></h3>
+<p><img src="images/rate_functions/ease_out_bounce.png" alt="ease_out_bounce" /></p>
+<h3 id="ease_in_out_bounce"><a class="header" href="#ease_in_out_bounce"><code>ease_in_out_bounce</code></a></h3>
+<p><img src="images/rate_functions/ease_in_out_bounce.png" alt="ease_in_out_bounce" /></p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../reference/tex.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../reference/cli.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../reference/tex.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../reference/cli.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+    </div>
+    </body>
+</html>

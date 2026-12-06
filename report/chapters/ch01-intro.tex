@@ -1,0 +1,158 @@
+\chapter{Introduction}
+\label{sec:intro}
+
+\section{Background}
+
+\paragraph{Manim Community Edition.}
+\manim{} is the community-maintained successor of 3Blue1Brown's
+``ManimGL'', written in Python on top of NumPy, Cairo (via PyOpenGL-free
+software rasterization), Pango/Cairo text, and FFmpeg. A scene is described
+in Python: mobjects are vector objects with points, fills and strokes, and
+animations interpolate between them. \manim{} renders via a CPU rasterizer
+into an MP4 (or PNG/GIF/transparent MOV). It requires Python~3.8+, the
+\texttt{manim} package with about twenty compiled dependencies, LaTeX (for
+math typesetting), and FFmpeg.
+
+\paragraph{rnim.}
+\rnim{} is a from-scratch Rust re-implementation of the \manim{}~CE~0.19-era
+API surface. It is organized as eleven crates: \texttt{rnim-core} (math,
+colors, rate functions, config), \texttt{rnim-mobject} (object model,
+geometry), \texttt{rnim-text} (Pango-free text shaping via bundled TrueType
+fonts), \texttt{rnim-tex} (a native TeX math layout engine), \texttt{rnim-scene},
+\texttt{rnim-anim}, \texttt{rnim-camera}, \texttt{rnim-render} (CPU
+rasterizer), \texttt{rnim-encode} (MP4/GIF/WebM/MOV/PNG via FFmpeg or pure
+Rust encoders), \texttt{rnim-cli}, and the \texttt{rnim} facade crate.
+The goal is API compatibility for the common parts of \manim{} without any
+Python, LaTeX, or Cairo dependency.
+
+\paragraph{Why compare?}
+Both libraries target the same user: someone writing an animation as a
+program. The interesting questions are (a) how much of \manim{}'s API
+surface the clone covers, (b) whether the native engine produces visually
+equivalent output, (c) how much faster and leaner a systems-language
+implementation actually is, and (d) what it costs the user in developer
+ergonomics. This report answers all four with measurements rather than
+opinions.
+
+\section{Scope}
+
+\begin{itemize}
+  \item \rnim{} is a pure Manim clone. Everything compared here concerns
+        scene description, rendering, and output --- the animation pipeline
+        itself. No auxiliary tooling (education packs, narration, AI) is
+        in scope for either library.
+  \item Versions pinned: \manim{}~CE~0.18.0 (Python 3.10.12) and
+        \rnim{}~0.1.0 (Rust 1.99.0), both run locally.
+  \item All 3D content (\texttt{ThreeDScene}, surfaces, camera motion) is
+        reported as a documented gap of \rnim{}, not approximated.
+  \item Anti-aliasing and glyph metrics differ by design (Cairo/FreeType vs.\
+        an in-repo TrueType rasterizer); visual comparisons therefore use
+        perceptual and pixel metrics rather than exact equality.
+\end{itemize}
+
+\section{Methodology}
+
+\subsection{Reference machine}
+All numbers in this report were produced on one machine, shown in
+Table~\ref{tab:machine}. Timing uses \texttt{/usr/bin/time -v} (GNU time)
+for wall-clock, CPU percentage and peak resident set size; frame counts and
+durations use \texttt{ffprobe}; pixel statistics use Python~3.10 with
+NumPy~2.2.6 and Pillow.
+
+\begin{table}[H]
+  \centering
+  \caption{Reference machine.}
+  \label{tab:machine}
+  \begin{tabular}{@{}lL{8.5cm}@{}}
+    \toprule
+    Property & Value \\
+    \midrule
+    CPU              & Intel Core i3-8130U @ 2.20\,GHz, 2 cores / 4 threads, Kaby Lake \\
+    Memory           & 3.7\,GiB DDR4 \\
+    Storage          & SATA SSD \\
+    OS               & Zorin OS 17.3 (Ubuntu 22.04 base), Linux x86\_64 \\
+    Kernel           & 6.x series (Linux) \\
+    Rust toolchain   & rustc/cargo 1.99.0 (2026-09-28) \\
+    Python           & 3.10.12 \\
+    Manim CE         & 0.18.0 (pip, user install) \\
+    FFmpeg           & 4.4.2-0ubuntu0.22.04.1 \\
+    LaTeX engine     & pdf\TeX\ 3.141592653 (TeX Live 2022/dev/Debian) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Software versions}
+\begin{table}[H]
+  \centering
+  \caption{Library versions used throughout this report.}
+  \label{tab:versions}
+  \begin{tabular}{@{}lL{7cm}l@{}}
+    \toprule
+    Component & Version & Source \\
+    \midrule
+    \manim{} CE          & 0.18.0                      & \texttt{pip install manim} \\
+    NumPy (runtime dep)  & 2.2.6                       & pip \\
+    \rnim{}              & 0.1.0 (workspace)           & local Git workspace \\
+    Rust edition         & 2021                        & \texttt{Cargo.toml} \\
+    \rnim{} renderer     & CPU rasterizer, 4 threads   & \texttt{rnim-render} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{How benchmarks were run}
+Every benchmark configuration was executed five times; tables report the
+mean and the sample standard deviation. Between runs the output file was
+deleted so encoders always write cold. Manim renders used the CLI
+(\texttt{manim -q\{l,m,h\} --disable\_caching}), i.e.\ the path a real user
+takes, including Python startup; \rnim{} renders used the compiled example
+binaries, including process startup. Peak RSS is the maximum over the whole
+process lifetime, which for \manim{} includes the interpreter.
+
+\subsection{How correctness was measured}
+The 55-item checklist (Chapter~\ref{sec:scenes}) asserts, per feature:
+the scene builds without error, renders a non-blank frame, has the expected
+duration, and (for geometric features) matches an expected numeric property.
+Cross-library frame similarity uses mean absolute RGB difference (MAD,
+0--255 scale) and global SSIM on luma between frames pulled at the same
+normalized timestamps from both libraries' videos.
+
+\section{How to read this report}
+
+Chapters~\ref{sec:arch}--\ref{sec:api} are qualitative but grounded in the
+source trees of both libraries. Chapter~\ref{sec:scenes} shows the same
+scenes written twice, with rendered frames underneath. Chapter~\ref{sec:perf}
+is the benchmark core. Chapter~\ref{sec:scenes} is the evidence base for
+the feature matrix. Chapters~\ref{sec:devex}--\ref{sec:conclusion} interpret.
+Figures and tables are numbered and cross-referenced; all charts are vector
+graphics generated from the raw CSV files listed in Appendix~\ref{sec:rawdata}.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \node[fill=manimcolor!25,draw=manimcolor,thick,rounded corners,minimum width=3.4cm,minimum height=1.0cm] (m) at (0,0) {\manim{} (Python)};
+    \node[fill=rnimcolor!25,draw=rnimcolor,thick,rounded corners,minimum width=3.4cm,minimum height=1.0cm] (r) at (8,0) {\rnim{} (Rust)};
+    \draw[-{Latex},very thick,manimcolor] (m) -- node[above,midway]{this report} (r);
+  \end{tikzpicture}
+  \caption{Reading guide: Manim colour (blue) marks Manim measurements, rnim
+    colour (green) marks rnim measurements --- consistently on every chart.}
+  \label{fig:reading}
+\end{figure}
+
+\section{Limitations of the study}
+
+\begin{itemize}
+  \item Single machine, thermal-limited (4 threads). Absolute times are
+        machine-specific; the ratios between libraries are the transferable
+        result.
+  \item \manim{}'s caching was disabled to force real renders. With caching
+        and LaTeX reuse, repeated renders of unchanged scenes are faster;
+        cold-start behaviour, as measured here, is the common case.
+  \item Scene coverage is broad but not exhaustive: 13 scene families and
+        one scaling workload stand in for the API surface.
+  \item SSIM is computed globally on luma; small layout differences weight
+        the metric more heavily than a human would. MAD and SSIM are always
+        read together with the frames themselves (Chapter~\ref{sec:scenes}).
+  \item The \rnim{} revision used is the workspace revision of November 2026;
+        bugs found during the study (Chapter~\ref{sec:scenes}) were fixed
+        in that revision, so the numbers reflect the fixed state.
+\end{itemize}

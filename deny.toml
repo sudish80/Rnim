@@ -1,0 +1,38 @@
+# cargo-deny configuration: `cargo deny check`.
+# See https://embarkstudios.github.io/cargo-deny/
+
+[advisories]
+# Unmaintained transitives we knowingly depend on (core text stack, CLI bar,
+# image encoder): tracked, not fatal.
+ignore = [
+    "RUSTSEC-2026-0192", # ttf-parser unmaintained
+    "RUSTSEC-2026-0206", # rustybuzz unmaintained
+    "RUSTSEC-2025-0119", # number_prefix unmaintained (indicatif)
+    "RUSTSEC-2024-0436", # paste unmaintained (rav1e via image)
+]
+
+[licenses]
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "ISC",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "Zlib",
+    "Unlicense",
+    "CC0-1.0",
+    "MPL-2.0",
+    "Unicode-DFS-2016",
+    "Unicode-3.0",
+    "NCSA",
+]
+confidence-threshold = 0.8
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+deny = []
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

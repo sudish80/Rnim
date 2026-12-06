@@ -1,0 +1,61 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/rnim-core",
+    "crates/rnim-mobject",
+    "crates/rnim-text",
+    "crates/rnim-camera",
+    "crates/rnim-render",
+    "crates/rnim-scene",
+    "crates/rnim-anim",
+    "crates/rnim-tex",
+    "crates/rnim-encode",
+    "crates/rnim-cli",
+    "crates/rnim",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/rnim/rnim"
+authors = ["rnim contributors"]
+keywords = ["manim", "animation", "math", "education", "video", "rendering"]
+categories = ["multimedia::video", "mathematics", "rendering", "visualization"]
+
+[workspace.dependencies]
+glam = "0.29"
+slotmap = "1"
+thiserror = "2"
+tiny-skia = "0.11"
+png = "0.17"
+quick-xml = "0.42"
+image = "0.25"
+clap = { version = "4", features = ["derive"] }
+proptest = "1"
+rand = "0.8"
+rnim-core = { path = "crates/rnim-core", version = "0.1.0" }
+rnim-mobject = { path = "crates/rnim-mobject", version = "0.1.0" }
+rnim-text = { path = "crates/rnim-text", version = "0.1.0" }
+rnim-camera = { path = "crates/rnim-camera", version = "0.1.0" }
+rnim-render = { path = "crates/rnim-render", version = "0.1.0" }
+rnim-scene = { path = "crates/rnim-scene", version = "0.1.0" }
+rnim-anim = { path = "crates/rnim-anim", version = "0.1.0" }
+rnim-tex = { path = "crates/rnim-tex", version = "0.1.0" }
+rnim-encode = { path = "crates/rnim-encode", version = "0.1.0" }
+rnim-cli = { path = "crates/rnim-cli", version = "0.1.0" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+# Keep build output small: line tables are enough for backtraces.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.test]
+debug = "line-tables-only"

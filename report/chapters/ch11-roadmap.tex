@@ -1,0 +1,76 @@
+\chapter{Roadmap to v1.0}
+\label{sec:roadmap}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[x=0.115cm,
+    month/.style={font=\scriptsize, themegrey!60!black},
+    phase/.style={draw=rnimcolor!60!black, fill=rnimcolor!25, rounded corners=2pt, minimum height=0.55cm, font=\scriptsize, align=center},
+    dep/.style={-{Latex}, themegrey},
+  ]
+    % timeline: 10 months, each ~4.6cm... x=0.115cm * 4 weeks/month
+    \draw[themegrey] (0,0) -- (460,0);
+    \foreach \m [count=\i from 0] in {Nov,Dec,Jan,Feb,Mar,Apr,May,Jun,Jul,Aug} {
+      \node[month, anchor=south] at (\i*46+23,0.35) {\m};
+    }
+    \foreach \i in {1,...,9} { \draw[themegrey!40] (\i*46, -0.12) -- (\i*46, 0.12); }
+    % phase bars
+    \node[phase, fill=manimcolor!30, anchor=west, minimum width=9pt] (a) at (2,1.4) {};
+    \draw[dep] (a.east) ++(2,0) -- ++(130,0) node[midway, above, font=\scriptsize, themegrey!60!black] {v0.1 -- current scope (this report)};
+    \node[phase, fill=rnimcolor!40, anchor=west] (b) at (140,2.2) {Axes + labels};
+    \node[phase, fill=rnimcolor!40, anchor=west] (c) at (230,1.4) {Complex shaping};
+    \node[phase, fill=rnimcolor!40, anchor=west] (d) at (320,2.2) {SVG import};
+    \node[phase, fill=rnimcolor!40, anchor=west] (e) at (370,1.4) {ImageMob + BarChart};
+    \node[phase, fill=rnimcolor!40, anchor=west] (f) at (60,0.6) {CI + crates.io};
+    \draw[dep] (b) -- (d);
+    \draw[dep] (c) -- (d);
+  \end{tikzpicture}
+  \caption{Roadmap timeline (v0.1 = the engine measured in this report).}
+  \label{fig:roadmap-timeline}
+\end{figure}
+
+\section{Priority list}
+
+\begin{enumerate}
+  \item \textbf{Axes upgrade} (P0): configurable lengths, tick labels,
+    axis numbers, \texttt{c2p} parity --- closes the Graphs-scene gap
+    (SSIM 0.278 $\rightarrow$ target $>$0.9).
+  \item \textbf{3D + camera} (P1): \texttt{ThreeDScene}-lite with
+    perspective projection of existing bezier surfaces; no OpenGL.
+  \item \textbf{Complex text shaping} (P1): HarfBuzz integration behind
+    a feature flag for CJK/complex scripts.
+  \item \textbf{SVG import} (P2): \texttt{SVGMobject} for icons and
+    braces; unblocks \texttt{Brace} upgrades.
+  \item \textbf{Missing mobjects} (P2): \texttt{ImageMobject},
+    \texttt{BarChart}, \texttt{MarkupText}, \texttt{Code},
+    \texttt{Paragraph}, \texttt{Variable}.
+  \item \textbf{Effects} (P3): \texttt{ApplyWave}/homotopy family,
+    \texttt{Wiggle}, \texttt{SpiralIn}.
+  \item \textbf{Sound} (P3): \texttt{add\_sound} + audio muxing through
+    the encoder.
+  \item \textbf{Packaging} (P2): publish \texttt{rnim} on crates.io,
+    GitHub CI (test + render smoke), prebuilt binaries.
+\end{enumerate}
+
+\section{Explicitly out of scope}
+
+\begin{itemize}
+  \item Interactive WebGL preview (needs a runtime; the renderer stays
+    batch).
+  \item Full \manim{}-Mobject-compatible binary serialization (the
+    Python ecosystem owns that interchange).
+  \item GPU rasterization while CPU fill meets the frame budget on the
+    1080p target.
+\end{itemize}
+
+\section{Acceptance criteria for v1.0}
+
+\begin{itemize}
+  \item All 13 paired scenes at SSIM $\ge 0.9$ (font-gap scenes
+    included).
+  \item Feature checklist 55/55 with the 3 N/I items replaced by real
+    checks on machines with LaTeX present.
+  \item Startup $<$ 10\,ms, 720p30 54-frame render $\le 5$\,s on the
+    reference machine.
+  \item crates.io release + CI green + guide updated.
+\end{itemize}

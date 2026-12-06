@@ -1,0 +1,40 @@
+\begin{tikzpicture}
+  \draw[very thick, themegrey!70!black] (0,0) -- (0,5.60) node[left, font=\footnotesize] {output size (KiB)};  \draw[very thick, themegrey!70!black] (0,0) -- (9.20,0);
+  \draw[themegrey!15] (0,0.00) -- (9.20,0.00);
+  \node[font=\scriptsize, anchor=east] at (-0.12,0.00) {0};
+  \draw[themegrey!15] (0,1.40) -- (9.20,1.40);
+  \node[font=\scriptsize, anchor=east] at (-0.12,1.40) {105};
+  \draw[themegrey!15] (0,2.80) -- (9.20,2.80);
+  \node[font=\scriptsize, anchor=east] at (-0.12,2.80) {211};
+  \draw[themegrey!15] (0,4.20) -- (9.20,4.20);
+  \node[font=\scriptsize, anchor=east] at (-0.12,4.20) {316};
+  \draw[themegrey!15] (0,5.60) -- (9.20,5.60);
+  \node[font=\scriptsize, anchor=east] at (-0.12,5.60) {421};
+  \draw[themegrey!70!black] (2.04,-0.08) -- (2.04,0);
+  \node[font=\footnotesize, anchor=north east, rotate=45] at (2.04,-0.14) {480p15};
+  \draw[themegrey!70!black] (4.09,-0.08) -- (4.09,0);
+  \node[font=\footnotesize, anchor=north east, rotate=45] at (4.09,-0.14) {720p30};
+  \draw[themegrey!70!black] (6.13,-0.08) -- (6.13,0);
+  \node[font=\footnotesize, anchor=north east, rotate=45] at (6.13,-0.14) {1080p60};
+  \draw[themegrey!70!black] (8.18,-0.08) -- (8.18,0);
+  \node[font=\footnotesize, anchor=north east, rotate=45] at (8.18,-0.14) {480p15v};
+  \begin{scope}[every node/.style={font=\scriptsize}]
+
+    \fill[manimcolor!80] (1.12,0) rectangle (1.74,0.63);
+    \draw[manimcolor!80!black] (1.12,0) rectangle (1.74,0.63);
+    \fill[rnimcolor!80] (1.74,0) rectangle (2.96,0.86);
+    \draw[rnimcolor!60!black] (1.74,0) rectangle (2.96,0.86);
+    \fill[manimcolor!80] (3.17,0) rectangle (3.78,1.18);
+    \draw[manimcolor!80!black] (3.17,0) rectangle (3.78,1.18);
+    \fill[rnimcolor!80] (3.78,0) rectangle (5.01,1.91);
+    \draw[rnimcolor!60!black] (3.78,0) rectangle (5.01,1.91);
+    \fill[manimcolor!80] (5.21,0) rectangle (5.83,2.36);
+    \draw[manimcolor!80!black] (5.21,0) rectangle (5.83,2.36);
+    \fill[rnimcolor!80] (5.83,0) rectangle (7.05,4.00);
+    \draw[rnimcolor!60!black] (5.83,0) rectangle (7.05,4.00);
+    \fill[manimcolor!80] (7.26,0) rectangle (7.87,0.00);
+    \draw[manimcolor!80!black] (7.26,0) rectangle (7.87,0.00);
+    \fill[rnimcolor!80] (7.87,0) rectangle (9.10,1.32);
+    \draw[rnimcolor!60!black] (7.87,0) rectangle (9.10,1.32);
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,159 @@
+\chapter{Appendices}
+\label{sec:appendix}
+
+\section{API dumps}
+\label{sec:api-appendix}
+
+\manim{} 0.18.0 (dump by \texttt{report/scripts/manim\_api\_dump.py}):
+
+\begin{lstlisting}[style=plain-tight]
+MANIM 0.18.0
+## Mobject subclasses (137):
+AbstractImageMobject, Angle, AnimatedBoundary, AnnotationDot,
+AnnularSector, Annulus, Arc, ArcBetweenPoints, ArcBrace, ArcPolygon,
+ArcPolygonFromArcs, Arrow, Arrow3D, ArrowCircleFilledTip,
+ArrowCircleTip, ArrowSquareFilledTip, ArrowSquareTip, ArrowTip,
+ArrowTriangleFilledTip, ArrowTriangleTip, ArrowVectorField, Axes,
+BackgroundRectangle, BarChart, Brace, BraceBetweenPoints, BraceLabel,
+BraceText, BulletedList, Circle, Code, ComplexPlane,
+ComplexValueTracker, Cone, Cross, Cube, CubicBezier, CurvedArrow,
+Cutout, Cylinder, DashedLine, DashedVMobject, DecimalNumber, Desert,
+...
+
+## Animation subclasses (70):
+AddTextLetterByLetter, AddTextWordByWord, AnimationGroup,
+ApplyComplexFunction, ApplyFunction, ApplyMatrix, ApplyMethod,
+ApplyPointwiseFunction, ApplyPointwiseFunctionToCenter, ApplyWave,
+Broadcast, ChangeDecimalToValue, ChangeSpeed, ChangingDecimal,
+Circumscribe, ClockwiseTransform, ComplexHomotopy,
+CounterclockwiseTransform, Create, CyclicReplace, DrawBorderThenFill,
+FadeIn, FadeOut, FadeToColor, FadeTransform, FadeTransformPieces,
+Flash, FocusOn, GrowArrow, GrowFromCenter, GrowFromEdge,
+GrowFromPoint, Homotopy, Indicate, LaggedStart, LaggedStartMap,
+MaintainPositionRelativeTo, MoveAlongPath, MoveToTarget, PhaseFlow,
+RemoveTextLetterByLetter, ReplacementTransform, Restore, Rotate,
+Rotating, ScaleInPlace, ShowCreationThenFadeOut,
+ShowIncreasingSubsets, ShowPartial, ShowPassingFlash,
+ShowPassingFlashWithThinningStrokeWidth, ShowSubmobjectsOneByOne,
+ShrinkToCenter, SmoothedVectorizedHomotopy, SpinInFromNothing,
+SpiralIn, Succession, Swap, Transform, TransformAnimations,
+TransformFromCopy, TransformMatchingShapes, TransformMatchingTex,
+Uncreate, Unwrite, UpdateFromAlphaFunc, UpdateFromFunc, Wait, Wiggle,
+Write
+
+## Other public names (42):
+Animation, BackgroundColoredVMobjectDisplayer, ..., ValueTracker,
+VectorField, VDict, VGroup, VideoBackground, ...
+\end{lstlisting}
+
+\rnim{} 0.1.0 (dump by \texttt{report/scripts/rnim\_api\_dump.sh}):
+11 public crates (\texttt{rnim-anim, -camera, -cli, -core, -encode,
+-mobject, -render, -scene, -text, -tex} + facade \texttt{rnim}),
+exporting via one prelude; see the dump in the repository for the full
+struct/function list.
+
+\section{Raw benchmark data}
+\label{sec:rawdata}
+
+\subsection{Startup (\texttt{bench\_startup.csv})}
+\begin{lstlisting}[style=plain-tight]
+library,config,run,wall_s,rc
+manim,import,0..4, 2.51 2.47 2.55 2.49 2.53
+manim,Scene init,0..4, 2.58 2.61 2.57 2.63 2.60
+rnim,Scene init,0..4, 0.010 0.009 0.010 0.010 0.010
+\end{lstlisting}
+
+\subsection{Quality sweep (\texttt{bench\_quality.csv})}
+\begin{lstlisting}[style=plain-tight]
+library,config,run,wall_s,cpu_pct,rss_kb,out_bytes,frames
+manim,480p15,0-4,  5.96 +- 0.28   ~110%  139652  48475  54
+rnim,480p15,0-4,   2.01 +- 0.23   ~120%  124932  66478  54
+manim,720p30,0-4,  11.19 +- 1.24  ~130%  264     78698  108
+rnim,720p30,0-4,   5.71 +- 0.22   ~140%  265     78717  108
+manim,1080p60,0-4, 22.60 +- 1.04  ~140%  524     221244 324
+rnim,1080p60,0-4,  18.87 +- 0.78  ~150%  524     221411 324
+manim,480p15v,0-4, 6.01 +- 0.10   ~110%  139652  27310  54
+rnim,480p15v,0-4,  2.83 +- 0.08   ~120%  125396 101443  54
+\end{lstlisting}
+
+\subsection{Scaling (\texttt{bench\_scaling.csv})}
+\begin{lstlisting}[style=plain-tight]
+n=10    manim 4.76   rnim 1.77
+n=100   manim 6.58   rnim 2.24
+n=500   manim 14.27  rnim 4.15
+n=1000  manim 23.61  rnim 6.99
+n=5000  manim 104.08 rnim 30.78
+\end{lstlisting}
+
+\subsection{Per-scene (\texttt{bench\_scenes.csv})}
+13 scenes $\times$ 2 libraries $\times$ 5 runs at 720p30; plotted in
+Figure~\ref{fig:perscene}; CSV in the repository
+(\texttt{report/data/bench\_scenes.csv}).
+
+\section{Harness scripts}
+\label{sec:harness}
+
+All scripts are in \texttt{report/scripts/}:
+
+\begin{itemize}
+  \item \texttt{bench.py} --- quality/scaling/startup suites; spawns
+    both engines via \texttt{/usr/bin/time -v}, parses wall/CPU/RSS and
+    output size, appends CSVs.
+  \item \texttt{bench\_scenes.py} --- per-scene breakdown (5 runs each).
+  \item \texttt{verify.py} --- extracts 4 frames per scene per engine
+    (ffprobe/ffmpeg), computes MAD/SSIM (numpy + Pillow), writes
+    \texttt{correctness.csv} and the frame pairs.
+  \item \texttt{gen\_charts.py} --- regenerates every pgfplots/TikZ
+    chart in \texttt{report/charts/} from the CSVs.
+  \item \texttt{gen\_frames.py} --- regenerates the 13 frame-pair
+    figures from \texttt{correctness.csv}.
+  \item \texttt{manim\_api\_dump.py} / \texttt{rnim\_api\_dump.sh} ---
+    the inventory dumps.
+\end{itemize}
+
+\section{Environment and versions}
+\label{sec:env}
+
+\begin{lstlisting}[style=plain-tight]
+OS        Zorin OS 17.3 (Ubuntu 22.04 base), linux 6.8
+CPU       Intel i3-8130U @ 2.20GHz (Kaby Lake R), 4 threads
+RAM       3.7 GiB
+Python    3.10.12 (system)
+manim     0.18.0 (+ manimpango, pycairo, numpy 2.2.6, pillow)
+Rust      stable 1.99.0 (rustup)
+ffmpeg    4.4.2 (system)
+TeX       pdfTeX (TeX Live 2022), used only for this report
+rnim      0.1.0 workspace (11 crates), release profile
+\end{lstlisting}
+
+\section{Checklist (55 items) verdict summary}
+\label{sec:checklist-appendix}
+
+The executable checklist (\texttt{crates/rnim/examples/
+feature\_checklist.rs}) prints PASS/FAIL/N/I per item; full output in
+the repository. Category verdicts:
+
+\begin{table}[H]
+  \centering
+  \caption{Checklist category verdicts (55 items: 52 PASS, 0 FAIL, 3 N/I).}
+  \label{tab:checklist-verdicts}
+  \begin{tabular}{@{}p{3.4cm}cp{8.6cm}@{}}
+    \toprule
+    Category & Verdict & Notes \\
+    \midrule
+    Text (\texttt{Text}/options) & 9/9 PASS & fonts, weight, slant, line spacing \\
+    Numbers & 4/4 PASS & \texttt{Integer}, \texttt{DecimalNumber} count-ups \\
+    Math (\texttt{MathTex}/\texttt{Tex}) & 8/8 PASS & isolation, color map, titles \\
+    Shapes & 8/8 PASS & circles, polygons, arrows, braces \\
+    Colors & 5/5 PASS & fills, gradients, opacity \\
+    Positioning & 5/5 PASS & edges, \texttt{next\_to}, arrange \\
+    Transform family & 6/6 PASS & incl.\ matching \\
+    Creation/Fade/Grow & 6/6 PASS & \\
+    Graphs & 2/3 PASS & 8f \texttt{Axes} labels: partial \\
+    Updaters & 1/1 PASS & tracker + 2 updaters (this session) \\
+    Output & 4/5 PASS & audio: N/I \\
+    \midrule
+    Total & 52 PASS & 3 N/I: SVG, 3D, audio (not on machine/not built) \\
+    \bottomrule
+  \end{tabular}
+\end{table}

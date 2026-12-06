@@ -1,0 +1,60 @@
+name: CI
+on: [push, pull_request]
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        toolchain: [stable, "1.85"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ matrix.toolchain }}
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Install FFmpeg
+        shell: bash
+        run: |
+          case "$RUNNER_OS" in
+            Linux) sudo apt-get update && sudo apt-get install -y ffmpeg ;;
+            macOS) brew install ffmpeg ;;
+            Windows) choco install ffmpeg -y ;;
+          esac
+      - run: cargo fmt --all -- --check
+        if: matrix.toolchain == 'stable' && matrix.os == 'ubuntu-latest'
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+        if: matrix.toolchain == 'stable'
+      - run: cargo test --workspace
+      - name: License/advisory audit (cargo-deny)
+        if: matrix.toolchain == 'stable' && matrix.os == 'ubuntu-latest'
+        run: |
+          cargo install cargo-deny --locked --root /tmp/diny
+          /tmp/diny/bin/cargo-deny check
+      - name: Bench compile
+        if: matrix.toolchain == 'stable' && matrix.os == 'ubuntu-latest'
+        run: cargo bench -p rnim --no-run
+      - name: Packaging check (cargo package --list)
+        if: matrix.toolchain == 'stable' && matrix.os == 'ubuntu-latest'
+        run: |
+          for c in rnim-core rnim-camera rnim-mobject rnim-text rnim-tex \
+                    rnim-render rnim-scene rnim-anim rnim-encode rnim-cli rnim; do
+            cargo package -p "$c" --list >/dev/null
+          done
+      - run: cargo doc --workspace --no-deps
+        if: matrix.toolchain == 'stable' && matrix.os == 'ubuntu-latest'
+      - name: Smoke-render examples
+        run: cargo run -p rnim --example square_to_circle -- -ql
+      - name: Build docs (mdbook)
+        if: matrix.toolchain == 'stable' && matrix.os == 'ubuntu-latest'
+        run: |
+          cargo install mdbook --locked --root /tmp/mdbook
+          /tmp/mdbook/bin/mdbook build docs
+      - name: Tex feature checklist smoke
+        if: matrix.toolchain == 'stable' && matrix.os == 'ubuntu-latest'
+        run: cargo run -p rnim --example feature_checklist

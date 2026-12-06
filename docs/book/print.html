@@ -1,0 +1,1071 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>rnim</title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="highlight.css">
+        <link rel="stylesheet" href="tomorrow-night.css">
+        <link rel="stylesheet" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('light')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item expanded "><a href="introduction.html"><strong aria-hidden="true">1.</strong> Introduction</a></li><li class="chapter-item expanded "><a href="installation.html"><strong aria-hidden="true">2.</strong> Installation</a></li><li class="chapter-item expanded "><a href="quickstart.html"><strong aria-hidden="true">3.</strong> Quickstart</a></li><li class="chapter-item expanded "><a href="coordinate-system.html"><strong aria-hidden="true">4.</strong> Coordinate system and frame</a></li><li class="chapter-item expanded "><a href="tutorials/animations.html"><strong aria-hidden="true">5.</strong> Animations tutorial</a></li><li class="chapter-item expanded "><a href="guides/transform-cookbook.html"><strong aria-hidden="true">6.</strong> Transform cookbook</a></li><li class="chapter-item expanded "><a href="scenes.html"><strong aria-hidden="true">7.</strong> Scenes, timeline and frames</a></li><li class="chapter-item expanded "><a href="architecture/transform.html"><strong aria-hidden="true">8.</strong> How Transform works</a></li><li class="chapter-item expanded affix "><li class="part-title">Reference</li><li class="chapter-item expanded "><a href="reference/geometry.html"><strong aria-hidden="true">9.</strong> mobject.geometry</a></li><li class="chapter-item expanded "><a href="reference/text.html"><strong aria-hidden="true">10.</strong> Text</a></li><li class="chapter-item expanded "><a href="reference/tex.html"><strong aria-hidden="true">11.</strong> Tex / MathTex</a></li><li class="chapter-item expanded "><a href="reference/rate_functions.html"><strong aria-hidden="true">12.</strong> utils.rate_functions</a></li><li class="chapter-item expanded "><a href="reference/cli.html"><strong aria-hidden="true">13.</strong> CLI</a></li><li class="chapter-item expanded affix "><li class="part-title">Downloads</li><li class="chapter-item expanded "><a href="downloads.html"><strong aria-hidden="true">14.</strong> Demo video and stills</a></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">rnim</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="rnim"><a class="header" href="#rnim">rnim</a></h1>
+<p>rnim is a Rust re-implementation of <a href="https://www.manim.community/">Manim Community Edition</a>:
+the same mobjects, defaults and mental model, with no Python, Cairo, Pango or LaTeX.
+FFmpeg is the only external binary (needed from Phase 3, when video output lands).</p>
+<p>Status: <strong>Phase 1</strong>: core math, the mobject tree, basic shapes, the CPU renderer and
+single-frame PNG output. See <a href="../PARITY.html"><code>PARITY.md</code></a> for exact coverage.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="installation"><a class="header" href="#installation">Installation</a></h1>
+<ol>
+<li><strong>Rust</strong> (1.85 or newer): <a href="https://rustup.rs">https://rustup.rs</a>.</li>
+<li><strong>FFmpeg</strong>, only needed once video output is available (Phase 3):
+<ul>
+<li>Linux: <code>sudo apt install ffmpeg</code></li>
+<li>macOS: <code>brew install ffmpeg</code></li>
+<li>Windows: <code>winget install Gyan.FFmpeg</code> (or <code>scoop install ffmpeg</code>)</li>
+</ul>
+</li>
+<li>Check out the repository and verify:</li>
+</ol>
+<pre><code class="language-sh">cargo test --workspace
+cargo run -p rnim --example square_to_circle -- -s -ql
+</code></pre>
+<p>The second command writes <code>media/images/square_to_circle/SquareToCircle.png</code>.</p>
+<p><code>rnim checkhealth</code> arrives with the CLI work in Phase 11.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="quickstart"><a class="header" href="#quickstart">Quickstart</a></h1>
+<p>Create <code>examples/hello.rs</code> in a crate that depends on <code>rnim</code>:</p>
+<pre><code class="language-rust ignore">use rnim::prelude::*;
+
+struct Hello;
+
+impl Construct for Hello {
+    fn construct(&amp;self, scene: &amp;mut Scene) {
+        scene.add(Circle::new().set_fill(PINK, 0.5));
+        scene.add(Square::new().rotate(PI / 4.0));
+    }
+}
+
+rnim::main!(Hello);</code></pre>
+<p>Render the last frame at low quality:</p>
+<pre><code class="language-sh">cargo run --example hello -- -s -ql
+</code></pre>
+<p>or, from the workspace, <code>cargo run -p rnim-cli -- render -s -ql hello</code>.</p>
+<h2 id="flags-phase-1"><a class="header" href="#flags-phase-1">Flags (Phase 1)</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Flag</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>-s</code>, <code>--save_last_frame</code></td><td>write the final frame as PNG</td></tr>
+<tr><td><code>-q l|m|h|p|k</code></td><td>quality preset (480p15 ... 2160p60); default <code>h</code></td></tr>
+<tr><td><code>-r W,H</code></td><td>explicit resolution</td></tr>
+<tr><td><code>-o NAME</code></td><td>output file name</td></tr>
+<tr><td><code>--media_dir DIR</code></td><td>output root (default <code>media</code>)</td></tr>
+<tr><td><code>-c COLOR</code></td><td>background color (hex or Manim name)</td></tr>
+<tr><td><code>-t</code></td><td>transparent background</td></tr>
+</tbody></table>
+</div>
+<h2 id="builder-api"><a class="header" href="#builder-api">Builder API</a></h2>
+<p>Mobject constructors return a chainable <code>Mobject</code> builder:
+<code>Circle::new().set_fill(PINK, 0.5).shift(LEFT * 2.0).scale(0.5)</code>.
+<code>scene.add(...)</code> moves it into the scene's arena and returns a <code>MobjectId</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="coordinate-system-and-frame"><a class="header" href="#coordinate-system-and-frame">Coordinate system and frame</a></h1>
+<p>rnim uses Manim's conventions.</p>
+<ul>
+<li>Right-handed axes: <code>RIGHT = +x</code>, <code>UP = +y</code>, <code>OUT = +z</code> (toward the viewer).</li>
+<li>Frame height is <strong>8 units</strong>; frame width is <code>8 * pixel_width / pixel_height</code>
+(14.222 for 16:9). The origin is the frame center.</li>
+<li><code>to_edge</code> / <code>to_corner</code> default to a 0.5 unit buffer from the frame edge. The builder's <code>next_to(other, direction, buff)</code> takes the buffer explicitly (Manim default: 0.25).</li>
+<li>Pixels: <code>px = (x - (cx - fw/2)) / fw * pixel_width</code>, <code>py = pixel_height - (y - (cy - fh/2)) / fh * pixel_height</code>.</li>
+<li>Stroke width is in Manim units: <code>stroke_width * 0.01</code> scene units wide (default 4).</li>
+</ul>
+<h2 id="critical-points"><a class="header" href="#critical-points">Critical points</a></h2>
+<p><code>get_critical_point(direction)</code> returns, per axis, the min (component <code>&lt; 0</code>), middle (<code>= 0</code>)
+or max (<code>&gt; 0</code>) of the bounding box. <code>get_center</code>, <code>get_top</code>, <code>get_corner(UR)</code> all derive from it.
+For vectorized mobjects the bounding box uses anchor points; <code>width</code>/<code>height</code> use all
+control points, as in Manim.</p>
+<h2 id="bezier-point-model"><a class="header" href="#bezier-point-model">Bezier point model</a></h2>
+<p>A vectorized mobject stores <code>points</code>: four per cubic curve (anchor, handle, handle, anchor).
+A <code>Circle</code> has 8 curves (32 points); a <code>Square</code> has 4 curves (16 points).</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="animations"><a class="header" href="#animations">Animations</a></h1>
+<p>This tutorial follows Manim's quickstart. Every example is a complete scene; render with
+<code>cargo run -p rnim --example square_to_circle -- -pql</code> (<code>-p</code> previews, <code>-ql</code> is 480p15).</p>
+<h2 id="your-first-animation"><a class="header" href="#your-first-animation">Your first animation</a></h2>
+<pre><code class="language-rust ignore">use rnim::prelude::*;
+
+struct SquareToCircle;
+
+impl Construct for SquareToCircle {
+    fn construct(&amp;self, scene: &amp;mut Scene) -&gt; rnim::core::error::Result&lt;()&gt; {
+        let circle = scene.insert(Circle::new().set_fill(PINK, 0.5));
+        let square = scene.insert(Square::new().rotate(PI / 4.0));
+        scene.play(Create::new(square))?;
+        scene.play(Transform::new(square, circle))?;
+        scene.play(square.animate().set_fill(PINK, 0.5))?;
+        scene.play(FadeOut::new(square))?;
+        scene.wait(1.0)
+    }
+}
+
+rnim::main!(SquareToCircle);</code></pre>
+<p>Differences from Python Manim you will notice:</p>
+<ul>
+<li>Mobjects are created as <em>builders</em> (<code>Square::new().rotate(..)</code>) and moved into the scene's
+arena with <code>scene.add(m)</code> (shown immediately) or <code>scene.insert(m)</code> (not shown until an
+animation such as <code>Create</code> introduces it). Both return a <code>Copy</code> handle, <code>MobjectId</code>.</li>
+<li>Animations are constructed with <code>Create::new(id)</code> and options chain as methods:
+<code>Create::new(id).run_time(2.0).rate_func(rate_functions::linear)</code>.</li>
+<li><code>scene.play(...)</code> returns a <code>Result</code>; use <code>?</code>.</li>
+</ul>
+<h2 id="animations-that-need-the-scene"><a class="header" href="#animations-that-need-the-scene">Animations that need the scene</a></h2>
+<p>Constructors that create mobjects of their own (<code>Flash</code>, <code>Circumscribe</code>, <code>Broadcast</code>, <code>FocusOn</code>,
+<code>Swap</code>, <code>FadeTransform</code>, <code>TransformMatchingShapes</code>, ...) take <code>&amp;mut Scene</code>. Inside <code>play</code> that
+would borrow the scene twice, so use <code>play_with</code> / <code>try_play_with</code>:</p>
+<pre><code class="language-rust ignore">scene.play_with(|s| Flash::new(s, point))?;
+scene.try_play_with(|s| TransformMatchingShapes::new(s, a, b))?;</code></pre>
+<p>Like Manim, <code>play</code> shows the mobject of every animation that is not an introducer if it is not
+already in the scene (<code>Scene.add_mobjects_from_animations</code>), and removing a mobject nested in a
+group dissolves the group into its remaining members.</p>
+<h2 id="options-on-every-animation"><a class="header" href="#options-on-every-animation">Options on every animation</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Method</th><th>Manim argument</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>.run_time(secs)</code></td><td><code>run_time</code></td><td>1 (<code>Rotating</code> 5, <code>DrawBorderThenFill</code> 2, <code>Homotopy</code> 3)</td></tr>
+<tr><td><code>.rate_func(f)</code></td><td><code>rate_func</code></td><td><code>smooth</code></td></tr>
+<tr><td><code>.lag_ratio(r)</code></td><td><code>lag_ratio</code></td><td>0 (<code>Create</code> 1)</td></tr>
+<tr><td><code>.reverse_rate_function(b)</code></td><td><code>reverse_rate_function</code></td><td>false</td></tr>
+<tr><td><code>.name(s)</code></td><td><code>name</code></td><td><code>Class(mobject)</code></td></tr>
+<tr><td><code>.remover(b)</code> / <code>.introducer(b)</code></td><td><code>remover</code> / <code>introducer</code></td><td>per class</td></tr>
+</tbody></table>
+</div>
+<p>See the <a href="tutorials/../reference/rate_functions.html">rate function gallery</a> for all curves.</p>
+<h2 id="animate"><a class="header" href="#animate"><code>.animate</code></a></h2>
+<p><code>id.animate()</code> records mobject operations and plays them as an animation from the current
+state to the resulting state:</p>
+<pre><code class="language-rust ignore">scene.play(square.animate().shift(RIGHT * 2.0).scale(0.5).set_color(RED).run_time(2.0))?;
+scene.play(a.animate().next_to(b, RIGHT, 0.25).to_edge(UP))?;</code></pre>
+<p>Operations are applied when the animation <em>begins</em>, so sequential <code>animate()</code> calls on the same
+mobject compose naturally. (Python Manim evaluates <code>.animate</code> eagerly, so two animations of the
+same mobject built up front both start from the original state. See <code>docs/decisions.md</code>.)</p>
+<p><code>.apply(|tree, id| ...)</code> and <code>.apply_function(..)</code> accept arbitrary code; such animations are
+not cached.</p>
+<h2 id="targets-and-saved-states"><a class="header" href="#targets-and-saved-states">Targets and saved states</a></h2>
+<pre><code class="language-rust ignore">let target = scene.tree.generate_target(square)?;   // a copy stored as square's target
+scene.tree.shift(target, UP * 2.0);
+scene.tree.set_color(target, GREEN, true);
+scene.play(MoveToTarget::new(square))?;
+
+scene.tree.save_state(square)?;
+scene.tree.shift(square, RIGHT * 4.0);
+scene.play(Restore::new(square))?;</code></pre>
+<h2 id="composition"><a class="header" href="#composition">Composition</a></h2>
+<pre><code class="language-rust ignore">scene.play(AnimationGroup::new(anims![FadeIn::new(a), Create::new(b)]).lag_ratio(0.5))?;
+scene.play(Succession::new(anims![FadeIn::new(a), FadeOut::new(a)]))?;
+scene.play(LaggedStart::new(anims![FadeIn::new(a), FadeIn::new(b), FadeIn::new(c)]))?;
+scene.play(LaggedStartMap::new(&amp;dots, |id| Box::new(FadeIn::new(id))))?;</code></pre>
+<p><code>AnimationGroup</code> runs animations together (offset by <code>lag_ratio</code> of each duration), <code>Succession</code>
+one after another, <code>LaggedStart</code> with <code>lag_ratio = 0.05</code>.</p>
+<h2 id="what-happens-each-frame"><a class="header" href="#what-happens-each-frame">What happens each frame</a></h2>
+<ol>
+<li><code>setup_scene</code> (introducers add their mobject), <code>begin</code> (copies the starting state,
+aligns structure for transforms), <code>interpolate(0)</code>.</li>
+<li>For <code>t</code> in <code>0, 1/fps, ...</code> (fewer than <code>run_time * fps</code>): <code>interpolate(t / run_time)</code>, render.</li>
+<li><code>finish</code> (<code>interpolate(1)</code>), <code>clean_up</code> (removers remove; <code>FadeOut</code> restores its look).</li>
+</ol>
+<h2 id="caching"><a class="header" href="#caching">Caching</a></h2>
+<p>Each <code>play</code>/<code>wait</code> is hashed from the whole scene state, the animation parameters and the
+camera/config. A repeated render reuses the encoded partial movie files, so only changed
+animations are re-rendered. <code>--disable_caching</code> ignores the cache, <code>--flush_cache</code> deletes it.
+Animations containing closures (<code>Homotopy</code>, <code>.apply</code>) are never cached.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="transform-cookbook"><a class="header" href="#transform-cookbook">Transform cookbook</a></h1>
+<p>All snippets assume <code>use rnim::prelude::*;</code> and <code>scene: &amp;mut Scene</code>.</p>
+<h2 id="morph-one-shape-into-another"><a class="header" href="#morph-one-shape-into-another">Morph one shape into another</a></h2>
+<pre><code class="language-rust ignore">let circle = scene.add(Circle::new());
+let square = scene.insert(Square::new());           // target, not shown
+scene.play(Transform::new(circle, square))?;</code></pre>
+<h2 id="swap-the-shape-for-good"><a class="header" href="#swap-the-shape-for-good">Swap the shape for good</a></h2>
+<p><code>ReplacementTransform</code> puts the target in the scene afterwards, so you can keep transforming it:</p>
+<pre><code class="language-rust ignore">scene.play(ReplacementTransform::new(circle, square))?;
+scene.play(square.animate().shift(RIGHT))?;</code></pre>
+<h2 id="move-along-arcs"><a class="header" href="#move-along-arcs">Move along arcs</a></h2>
+<pre><code class="language-rust ignore">scene.play(ClockwiseTransform::new(a, b))?;
+scene.play(Transform::new(a, b).path_arc(PI / 2.0))?;</code></pre>
+<h2 id="exchange-positions"><a class="header" href="#exchange-positions">Exchange positions</a></h2>
+<pre><code class="language-rust ignore">scene.play_with(|s| Swap::new(s, a, b))?;
+scene.play_with(|s| CyclicReplace::new(s, &amp;[a, b, c]))?;</code></pre>
+<h2 id="cross-fade-into-another-mobject"><a class="header" href="#cross-fade-into-another-mobject">Cross-fade into another mobject</a></h2>
+<pre><code class="language-rust ignore">scene.play_with(|s| FadeTransform::new(s, old, new))?;      // `new` ends up in the scene</code></pre>
+<h2 id="morph-matching-parts-of-two-figures"><a class="header" href="#morph-matching-parts-of-two-figures">Morph matching parts of two figures</a></h2>
+<pre><code class="language-rust ignore">scene.try_play_with(|s| TransformMatchingShapes::new(s, old, new))?;</code></pre>
+<p>Equal shapes (up to translation and scale) morph into each other; the rest fade out and in.
+Use <code>MatchingOptions { transform_mismatches: true, .. }</code> to morph the leftovers too.</p>
+<h2 id="apply-a-function-to-every-point"><a class="header" href="#apply-a-function-to-every-point">Apply a function to every point</a></h2>
+<pre><code class="language-rust ignore">scene.play(ApplyPointwiseFunction::new(m, |p| Vec3::new(p.x, p.y + 0.5 * (p.x).sin(), p.z)))?;
+scene.play(ApplyComplexFunction::new(m, |(x, y)| (x * x - y * y, 2.0 * x * y)))?;   // z -&gt; z^2
+scene.play(ApplyMatrix::new2(m, [[1.0, 0.5], [0.0, 1.0]], ORIGIN))?;                 // shear</code></pre>
+<h2 id="draw-attention"><a class="header" href="#draw-attention">Draw attention</a></h2>
+<pre><code class="language-rust ignore">scene.play(Indicate::new(m))?;
+scene.play_with(|s| Circumscribe::new(s, m))?;
+scene.play_with(|s| Flash::new(s, point))?;
+scene.play_with(|s| FocusOn::new(s, point))?;
+scene.play(Wiggle::new(m))?;
+scene.play_with(|s| ApplyWave::new(s, m))?;</code></pre>
+<h2 id="reveal-pieces-one-at-a-time"><a class="header" href="#reveal-pieces-one-at-a-time">Reveal pieces one at a time</a></h2>
+<pre><code class="language-rust ignore">scene.play(ShowIncreasingSubsets::new(group))?;
+scene.play_with(|s| ShowSubmobjectsOneByOne::new(s, &amp;ids))?;
+scene.play(SpiralIn::new(group))?;</code></pre>
+<h2 id="change-the-speed-mid-animation"><a class="header" href="#change-the-speed-mid-animation">Change the speed mid-animation</a></h2>
+<pre><code class="language-rust ignore">scene.play(ChangeSpeed::new(Create::new(m), &amp;[(0.3, 1.0), (0.4, 0.1), (0.6, 0.1), (1.0, 1.0)], Some(RateFunc::new(rate_functions::linear)))?)?;</code></pre>
+<p>Speeds are relative playback speeds at progress nodes; the run time scales to match.</p>
+<h2 id="run-arbitrary-per-frame-code"><a class="header" href="#run-arbitrary-per-frame-code">Run arbitrary per-frame code</a></h2>
+<pre><code class="language-rust ignore">scene.play(UpdateFromAlphaFunc::new(m, |tree, id, alpha| tree.set_opacity(id, alpha, true)))?;</code></pre>
+<p>Animations built from closures are never cached.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="scenes-timeline-and-frames"><a class="header" href="#scenes-timeline-and-frames">Scenes, timeline and frames</a></h1>
+<p><code>Scene</code> owns the mobject arena, the camera, a renderer, an optional frame sink and a
+<code>Timeline</code>. Everything the scene does is recorded as a <em>segment</em>.</p>
+<div class="table-wrapper"><table><thead><tr><th>Call</th><th>Segment</th><th>Frames</th></tr></thead><tbody>
+<tr><td><code>scene.play(anim)</code></td><td><code>Play(name)</code></td><td><code>ceil(run_time * fps)</code>, one rendered frame each</td></tr>
+<tr><td><code>scene.wait(d)</code></td><td><code>Wait</code></td><td><code>ceil(d * fps)</code>, <strong>one</strong> rendered frame repeated</td></tr>
+<tr><td><code>scene.pause(d)</code></td><td><code>Pause</code></td><td>same as <code>wait</code>, updaters frozen</td></tr>
+<tr><td><code>scene.wait_until(cond, max)</code></td><td><code>Wait</code></td><td>one frame per tick until <code>cond</code> is true</td></tr>
+<tr><td><code>scene.next_section(name, skip)</code></td><td>starts a section</td><td>none</td></tr>
+</tbody></table>
+</div>
+<p>Frame times follow NumPy's <code>arange(0, run_time, 1/fps)</code>, so a 0.5 s animation at 15 fps has
+8 frames, and the last frame has <code>alpha = 7/8</code>, never 1. <code>finish()</code> then sets the final state.</p>
+<h2 id="the-animation-contract"><a class="header" href="#the-animation-contract">The animation contract</a></h2>
+<p><code>Scene::play</code> takes any <code>Animation</code> (trait in <code>rnim-scene</code>; the concrete animations live in
+<code>rnim-anim</code>):</p>
+<pre><code class="language-text">setup_scene -&gt; begin -&gt; interpolate(alpha)* -&gt; finish -&gt; clean_up
+</code></pre>
+<p><code>begin</code>, <code>interpolate</code>, <code>finish</code> and <code>clean_up</code> return <code>Result</code>, so invalid input (e.g. <code>Create</code>
+on a mobject without a vectorized family) is reported before any frame is written.</p>
+<p>With <code>skip_animations</code> (or inside a section started with <code>skip = true</code>) the loop skips
+rendering but still runs <code>begin</code> and <code>finish</code>, so state advances exactly as if rendered.</p>
+<h2 id="frame-sinks"><a class="header" href="#frame-sinks">Frame sinks</a></h2>
+<p>Install a <code>FrameSink</code> to receive every output frame in order. <code>rnim-encode</code>'s <code>MovieWriter</code>
+is the sink the CLI uses; <code>MemorySink</code> keeps frames in memory for tests. A sink is also told
+when each segment starts (<code>begin_segment</code>, with the segment's content hash) and can answer
+<code>Skip</code> on a cache hit; the animation then runs without rendering.</p>
+<h2 id="determinism"><a class="header" href="#determinism">Determinism</a></h2>
+<p>No wall clock, no unseeded randomness: running the same scene twice yields byte-identical
+frames (tested).</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="how-transform-works"><a class="header" href="#how-transform-works">How Transform works</a></h1>
+<p><code>Transform(a, b)</code> morphs mobject <code>a</code> into the look of <code>b</code>. Everything happens by interpolating
+control points and colors, so the first job is making <code>a</code> and <code>b</code> <em>comparable</em>.</p>
+<pre><code class="language-mermaid">flowchart TD
+    A[begin] --&gt; B[target = create_target]
+    B --&gt; C[target_copy = copy of target]
+    C --&gt; D[align_data a, target_copy]
+    D --&gt; E[starting = copy of aligned a]
+    E --&gt; F{each frame}
+    F --&gt; G[for each family member with points:&lt;br/&gt;points = path_func starting, target_copy, alpha&lt;br/&gt;style = lerp]
+    G --&gt; F
+    F --&gt; H[finish: interpolate 1]
+    H --&gt; I[clean_up: remover / replace]
+</code></pre>
+<h2 id="the-point-model"><a class="header" href="#the-point-model">The point model</a></h2>
+<p>A vectorized mobject is a list of cubic Bezier curves, four points each (anchor, handle,
+handle, anchor). Two mobjects can be interpolated point by point only if they have the same
+number of points in the same structure.</p>
+<h2 id="align_data"><a class="header" href="#align_data"><code>align_data</code></a></h2>
+<p><code>MobjectTree::align_data(a, b)</code> (Manim's <code>Mobject.align_data</code>) makes both sides match:</p>
+<ol>
+<li><strong><code>null_point_align</code></strong>: if one mobject has no points but the other has, the other pushes its
+points into a submobject copy of itself so both are groups.</li>
+<li><strong><code>align_submobjects</code></strong>: the shorter list of submobjects is extended
+(<code>add_n_more_submobjects</code>): existing submobjects are split into invisible copies
+(<code>fade(1)</code>), or, for an empty mobject, replaced by <code>VectorizedPoint</code>s at its center.</li>
+<li><strong><code>align_points</code></strong> (vectorized mobjects): colors are stretched to equal length, then each
+subpath is padded with extra curves with <code>insert_n_curves</code>, which subdivides existing
+curves with <code>bezier_remap</code> so the shape does not change.</li>
+<li>Recurse into corresponding submobjects.</li>
+</ol>
+<p>Because padding only subdivides, <code>a</code> looks exactly the same after alignment, which is why a
+<code>Transform</code> begins without a visible jump.</p>
+<h2 id="interpolation-and-lag"><a class="header" href="#interpolation-and-lag">Interpolation and lag</a></h2>
+<p>For the aligned families <code>[mobject, starting, target_copy]</code> (zipped over members with
+points), member <code>i</code> of <code>n</code> uses the sub-alpha</p>
+<pre><code class="language-text">full_length = (n - 1) * lag_ratio + 1
+sub_alpha   = rate_func(alpha * full_length - i * lag_ratio)        # or 1 - ... if reversed
+</code></pre>
+<p>and <code>points = path_func(start.points, target.points, sub_alpha)</code>; colors, stroke widths and
+sheen are linearly interpolated. <code>path_func</code> is <code>straight_path</code> unless you pass <code>path_arc</code>
+(arcs), use <code>ClockwiseTransform</code>/<code>CounterclockwiseTransform</code>, or give your own <code>PathFunc</code>.</p>
+<h2 id="subclasses"><a class="header" href="#subclasses">Subclasses</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Animation</th><th>What changes</th></tr></thead><tbody>
+<tr><td><code>ReplacementTransform</code></td><td>after finishing, the target replaces the mobject in the scene</td></tr>
+<tr><td><code>TransformFromCopy</code></td><td><code>Transform(target, mobject)</code> played backwards</td></tr>
+<tr><td><code>ApplyMethod</code> family (<code>ScaleInPlace</code>, <code>FadeToColor</code>, <code>ApplyMatrix</code>, ...)</td><td>the target is a copy with an operation applied</td></tr>
+<tr><td><code>FadeIn</code> / <code>FadeOut</code> / <code>Grow*</code></td><td>the <em>starting</em> state is a faded or shrunken copy</td></tr>
+<tr><td><code>Rotate</code></td><td>path along circles around the pivot</td></tr>
+<tr><td><code>.animate</code></td><td>the target is a copy with the recorded operations applied</td></tr>
+<tr><td><code>FadeTransform</code></td><td>no alignment: the two mobjects are ghosted onto each other and cross-faded</td></tr>
+<tr><td><code>TransformMatchingShapes</code></td><td>parts with equal shape keys transform into each other</td></tr>
+</tbody></table>
+</div>
+<h2 id="why-shapes-may-twist"><a class="header" href="#why-shapes-may-twist">Why shapes may twist</a></h2>
+<p>Alignment decides <em>which</em> curve of <code>a</code> goes to which curve of <code>b</code>; it does not search for the
+best pairing. Shapes with different starting points or orientation therefore twist during the
+morph. Rotate or reorder the target (<code>reverse_direction</code>, <code>rotate</code>), or use
+<code>ClockwiseTransform</code> / <code>path_arc</code> to control how the points travel.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="mobjectgeometry"><a class="header" href="#mobjectgeometry">mobject.geometry</a></h1>
+<p>Every class below has a rendered thumbnail (320x180, produced by the CPU renderer) and a golden-image test. Constructors return a chainable <code>Mobject</code> builder. Regenerate with <code>cargo run -p rnim --example geometry_gallery</code>.</p>
+<h2 id="arc"><a class="header" href="#arc">Arc</a></h2>
+<p>Circular arc.</p>
+<pre><code class="language-rust ignore">scene.add(Arc::new(1.5, 0.0, TAU * 0.6).set_color(TEAL));</code></pre>
+<p><img src="reference/images/geometry/Arc.png" alt="Arc" /></p>
+<h2 id="arcbetweenpoints"><a class="header" href="#arcbetweenpoints">ArcBetweenPoints</a></h2>
+<p>Arc through two points.</p>
+<pre><code class="language-rust ignore">scene.add(ArcBetweenPoints::new(LEFT * 2.0, RIGHT * 2.0, TAU / 3.0).set_color(TEAL));</code></pre>
+<p><img src="reference/images/geometry/ArcBetweenPoints.png" alt="ArcBetweenPoints" /></p>
+<h2 id="curvedarrow"><a class="header" href="#curvedarrow">CurvedArrow</a></h2>
+<p>Arc with a tip.</p>
+<pre><code class="language-rust ignore">scene.add(CurvedArrow::new(LEFT * 2.0, RIGHT * 2.0));</code></pre>
+<p><img src="reference/images/geometry/CurvedArrow.png" alt="CurvedArrow" /></p>
+<h2 id="curveddoublearrow"><a class="header" href="#curveddoublearrow">CurvedDoubleArrow</a></h2>
+<p>Arc with tips at both ends.</p>
+<pre><code class="language-rust ignore">scene.add(CurvedDoubleArrow::new(LEFT * 2.0, RIGHT * 2.0));</code></pre>
+<p><img src="reference/images/geometry/CurvedDoubleArrow.png" alt="CurvedDoubleArrow" /></p>
+<h2 id="circle"><a class="header" href="#circle">Circle</a></h2>
+<p>Circle, red by default.</p>
+<pre><code class="language-rust ignore">scene.add(Circle::new().set_fill(PINK, 0.5));</code></pre>
+<p><img src="reference/images/geometry/Circle.png" alt="Circle" /></p>
+<h2 id="dot"><a class="header" href="#dot">Dot</a></h2>
+<p>Small filled circle.</p>
+<pre><code class="language-rust ignore">scene.add(Dot::at(ORIGIN));</code></pre>
+<p><img src="reference/images/geometry/Dot.png" alt="Dot" /></p>
+<h2 id="smalldot"><a class="header" href="#smalldot">SmallDot</a></h2>
+<p>Dot with radius 0.04.</p>
+<pre><code class="language-rust ignore">scene.add(SmallDot::new());</code></pre>
+<p><img src="reference/images/geometry/SmallDot.png" alt="SmallDot" /></p>
+<h2 id="largedot"><a class="header" href="#largedot">LargeDot</a></h2>
+<p>Dot with radius 0.16.</p>
+<pre><code class="language-rust ignore">scene.add(LargeDot::new());</code></pre>
+<p><img src="reference/images/geometry/LargeDot.png" alt="LargeDot" /></p>
+<h2 id="annotationdot"><a class="header" href="#annotationdot">AnnotationDot</a></h2>
+<p>Blue dot with white outline.</p>
+<pre><code class="language-rust ignore">scene.add(AnnotationDot::new());</code></pre>
+<p><img src="reference/images/geometry/AnnotationDot.png" alt="AnnotationDot" /></p>
+<h2 id="ellipse"><a class="header" href="#ellipse">Ellipse</a></h2>
+<p>Stretched circle.</p>
+<pre><code class="language-rust ignore">scene.add(Ellipse::new(4.0, 2.0).set_color(ORANGE));</code></pre>
+<p><img src="reference/images/geometry/Ellipse.png" alt="Ellipse" /></p>
+<h2 id="annularsector"><a class="header" href="#annularsector">AnnularSector</a></h2>
+<p>Ring segment.</p>
+<pre><code class="language-rust ignore">scene.add(AnnularSector::new(1.0, 2.0, TAU / 4.0, 0.0).set_color(GOLD));</code></pre>
+<p><img src="reference/images/geometry/AnnularSector.png" alt="AnnularSector" /></p>
+<h2 id="sector"><a class="header" href="#sector">Sector</a></h2>
+<p>Pie slice.</p>
+<pre><code class="language-rust ignore">scene.add(Sector::new(2.0, TAU / 3.0, 0.0).set_color(MAROON));</code></pre>
+<p><img src="reference/images/geometry/Sector.png" alt="Sector" /></p>
+<h2 id="annulus"><a class="header" href="#annulus">Annulus</a></h2>
+<p>Ring.</p>
+<pre><code class="language-rust ignore">scene.add(Annulus::new(1.0, 2.0).set_color(PURPLE));</code></pre>
+<p><img src="reference/images/geometry/Annulus.png" alt="Annulus" /></p>
+<h2 id="cubicbezier"><a class="header" href="#cubicbezier">CubicBezier</a></h2>
+<p>Single cubic curve.</p>
+<pre><code class="language-rust ignore">scene.add(CubicBezier::new(LEFT * 2.0, LEFT + UP * 3.0, RIGHT + DOWN * 3.0, RIGHT * 2.0).set_color(GREEN));</code></pre>
+<p><img src="reference/images/geometry/CubicBezier.png" alt="CubicBezier" /></p>
+<h2 id="arcpolygon"><a class="header" href="#arcpolygon">ArcPolygon</a></h2>
+<p>Vertices joined by arcs.</p>
+<pre><code class="language-rust ignore">scene.add(ArcPolygon::new(&amp;[UP * 1.5, DL * 1.5, DR * 1.5], PI / 4.0).set_color(TEAL));</code></pre>
+<p><img src="reference/images/geometry/ArcPolygon.png" alt="ArcPolygon" /></p>
+<h2 id="arcpolygonfromarcs"><a class="header" href="#arcpolygonfromarcs">ArcPolygonFromArcs</a></h2>
+<p>Arcs joined by connecting lines.</p>
+<pre><code class="language-rust ignore">scene.add(ArcPolygonFromArcs::new(vec![ArcBetweenPoints::new(LEFT * 2.0, RIGHT * 2.0, PI / 4.0), ArcBetweenPoints::new(RIGHT * 2.0 + UP, LEFT * 2.0 + UP, PI / 4.0)]));</code></pre>
+<p><img src="reference/images/geometry/ArcPolygonFromArcs.png" alt="ArcPolygonFromArcs" /></p>
+<h2 id="line"><a class="header" href="#line">Line</a></h2>
+<p>Straight line.</p>
+<pre><code class="language-rust ignore">scene.add(Line::new(LEFT * 3.0 + DOWN, RIGHT * 3.0 + UP));</code></pre>
+<p><img src="reference/images/geometry/Line.png" alt="Line" /></p>
+<h2 id="dashedline"><a class="header" href="#dashedline">DashedLine</a></h2>
+<p>Dashed line.</p>
+<pre><code class="language-rust ignore">scene.add(DashedLine::new(LEFT * 3.0, RIGHT * 3.0));</code></pre>
+<p><img src="reference/images/geometry/DashedLine.png" alt="DashedLine" /></p>
+<h2 id="tangentline"><a class="header" href="#tangentline">TangentLine</a></h2>
+<p>Tangent to a curve.</p>
+<pre><code class="language-rust ignore">scene.add(TangentLine::new(&amp;circle, 0.125, 3.0, 1e-6).unwrap().set_color(YELLOW));</code></pre>
+<p><img src="reference/images/geometry/TangentLine.png" alt="TangentLine" /></p>
+<h2 id="elbow"><a class="header" href="#elbow">Elbow</a></h2>
+<p>L-shaped marker.</p>
+<pre><code class="language-rust ignore">scene.add(Elbow::new(1.0, 0.0));</code></pre>
+<p><img src="reference/images/geometry/Elbow.png" alt="Elbow" /></p>
+<h2 id="arrow"><a class="header" href="#arrow">Arrow</a></h2>
+<p>Line with a triangle tip.</p>
+<pre><code class="language-rust ignore">scene.add(Arrow::new(LEFT * 3.0, RIGHT * 3.0));</code></pre>
+<p><img src="reference/images/geometry/Arrow.png" alt="Arrow" /></p>
+<h2 id="vector"><a class="header" href="#vector">Vector</a></h2>
+<p>Arrow from the origin.</p>
+<pre><code class="language-rust ignore">scene.add(Vector::new(RIGHT * 2.0 + UP * 2.0));</code></pre>
+<p><img src="reference/images/geometry/Vector.png" alt="Vector" /></p>
+<h2 id="doublearrow"><a class="header" href="#doublearrow">DoubleArrow</a></h2>
+<p>Tips at both ends.</p>
+<pre><code class="language-rust ignore">scene.add(DoubleArrow::new(LEFT * 3.0, RIGHT * 3.0));</code></pre>
+<p><img src="reference/images/geometry/DoubleArrow.png" alt="DoubleArrow" /></p>
+<h2 id="angle"><a class="header" href="#angle">Angle</a></h2>
+<p>Angle between two lines.</p>
+<pre><code class="language-rust ignore">scene.add(Angle::new(&amp;l1, &amp;l2, AngleOptions { radius: Some(0.8), ..Default::default() }).unwrap());</code></pre>
+<p><img src="reference/images/geometry/Angle.png" alt="Angle" /></p>
+<h2 id="rightangle"><a class="header" href="#rightangle">RightAngle</a></h2>
+<p>Right-angle marker.</p>
+<pre><code class="language-rust ignore">scene.add(RightAngle::new(&amp;l1, &amp;l2, Some(0.6)).unwrap());</code></pre>
+<p><img src="reference/images/geometry/RightAngle.png" alt="RightAngle" /></p>
+<h2 id="polygon"><a class="header" href="#polygon">Polygon</a></h2>
+<p>Closed polygon.</p>
+<pre><code class="language-rust ignore">scene.add(Polygon::new(&amp;[ORIGIN, RIGHT * 2.0, UP * 2.0, LEFT]).set_fill(GREEN, 0.7));</code></pre>
+<p><img src="reference/images/geometry/Polygon.png" alt="Polygon" /></p>
+<h2 id="regularpolygon"><a class="header" href="#regularpolygon">RegularPolygon</a></h2>
+<p>Regular n-gon.</p>
+<pre><code class="language-rust ignore">scene.add(RegularPolygon::new(6).set_fill(BLUE, 0.5));</code></pre>
+<p><img src="reference/images/geometry/RegularPolygon.png" alt="RegularPolygon" /></p>
+<h2 id="triangle"><a class="header" href="#triangle">Triangle</a></h2>
+<p>Equilateral triangle.</p>
+<pre><code class="language-rust ignore">scene.add(Triangle::new().set_fill(RED, 0.5));</code></pre>
+<p><img src="reference/images/geometry/Triangle.png" alt="Triangle" /></p>
+<h2 id="star"><a class="header" href="#star">Star</a></h2>
+<p>n-pointed star.</p>
+<pre><code class="language-rust ignore">scene.add(Star::new(5).unwrap().set_fill(YELLOW, 0.8));</code></pre>
+<p><img src="reference/images/geometry/Star.png" alt="Star" /></p>
+<h2 id="polygram"><a class="header" href="#polygram">Polygram</a></h2>
+<p>Several closed loops.</p>
+<pre><code class="language-rust ignore">scene.add(Polygram::new(&amp;[vec![UL, UR, DR], vec![DL * 0.5, UR * 0.5, UL * 0.5]]));</code></pre>
+<p><img src="reference/images/geometry/Polygram.png" alt="Polygram" /></p>
+<h2 id="regularpolygram"><a class="header" href="#regularpolygram">RegularPolygram</a></h2>
+<p>Star polygon {6/2}.</p>
+<pre><code class="language-rust ignore">scene.add(RegularPolygram::new(6, 2));</code></pre>
+<p><img src="reference/images/geometry/RegularPolygram.png" alt="RegularPolygram" /></p>
+<h2 id="rectangle"><a class="header" href="#rectangle">Rectangle</a></h2>
+<p>Rectangle.</p>
+<pre><code class="language-rust ignore">scene.add(Rectangle::with(RectangleOptions { grid_xstep: Some(1.0), grid_ystep: Some(1.0), ..Default::default() }));</code></pre>
+<p><img src="reference/images/geometry/Rectangle.png" alt="Rectangle" /></p>
+<h2 id="square"><a class="header" href="#square">Square</a></h2>
+<p>Square.</p>
+<pre><code class="language-rust ignore">scene.add(Square::new().set_fill(BLUE, 0.5));</code></pre>
+<p><img src="reference/images/geometry/Square.png" alt="Square" /></p>
+<h2 id="roundedrectangle"><a class="header" href="#roundedrectangle">RoundedRectangle</a></h2>
+<p>Rectangle with rounded corners.</p>
+<pre><code class="language-rust ignore">scene.add(RoundedRectangle::new(4.0, 2.0, 0.5).set_fill(PURPLE, 0.5));</code></pre>
+<p><img src="reference/images/geometry/RoundedRectangle.png" alt="RoundedRectangle" /></p>
+<h2 id="cutout"><a class="header" href="#cutout">Cutout</a></h2>
+<p>Shape with holes.</p>
+<pre><code class="language-rust ignore">scene.add(Cutout::new(&amp;Square::with_side(4.0), &amp;[Circle::new()]).set_fill(BLUE, 0.8));</code></pre>
+<p><img src="reference/images/geometry/Cutout.png" alt="Cutout" /></p>
+<h2 id="arrowtrianglefilledtip"><a class="header" href="#arrowtrianglefilledtip">ArrowTriangleFilledTip</a></h2>
+<p>Default tip.</p>
+<pre><code class="language-rust ignore">scene.add(Arrow::with(LEFT * 2.0, RIGHT * 2.0, ArrowOptions { tip_shape: TipShape::TriangleFilled, ..Default::default() }));</code></pre>
+<p><img src="reference/images/geometry/ArrowTriangleFilledTip.png" alt="ArrowTriangleFilledTip" /></p>
+<h2 id="arrowtriangletip"><a class="header" href="#arrowtriangletip">ArrowTriangleTip</a></h2>
+<p>Outlined triangle tip.</p>
+<pre><code class="language-rust ignore">scene.add(Arrow::with(LEFT * 2.0, RIGHT * 2.0, ArrowOptions { tip_shape: TipShape::Triangle, ..Default::default() }));</code></pre>
+<p><img src="reference/images/geometry/ArrowTriangleTip.png" alt="ArrowTriangleTip" /></p>
+<h2 id="arrowcirclefilledtip"><a class="header" href="#arrowcirclefilledtip">ArrowCircleFilledTip</a></h2>
+<p>Filled circle tip.</p>
+<pre><code class="language-rust ignore">scene.add(Arrow::with(LEFT * 2.0, RIGHT * 2.0, ArrowOptions { tip_shape: TipShape::CircleFilled, ..Default::default() }));</code></pre>
+<p><img src="reference/images/geometry/ArrowCircleFilledTip.png" alt="ArrowCircleFilledTip" /></p>
+<h2 id="arrowcircletip"><a class="header" href="#arrowcircletip">ArrowCircleTip</a></h2>
+<p>Circle tip.</p>
+<pre><code class="language-rust ignore">scene.add(Arrow::with(LEFT * 2.0, RIGHT * 2.0, ArrowOptions { tip_shape: TipShape::Circle, ..Default::default() }));</code></pre>
+<p><img src="reference/images/geometry/ArrowCircleTip.png" alt="ArrowCircleTip" /></p>
+<h2 id="arrowsquarefilledtip"><a class="header" href="#arrowsquarefilledtip">ArrowSquareFilledTip</a></h2>
+<p>Filled square tip.</p>
+<pre><code class="language-rust ignore">scene.add(Arrow::with(LEFT * 2.0, RIGHT * 2.0, ArrowOptions { tip_shape: TipShape::SquareFilled, ..Default::default() }));</code></pre>
+<p><img src="reference/images/geometry/ArrowSquareFilledTip.png" alt="ArrowSquareFilledTip" /></p>
+<h2 id="arrowsquaretip"><a class="header" href="#arrowsquaretip">ArrowSquareTip</a></h2>
+<p>Square tip.</p>
+<pre><code class="language-rust ignore">scene.add(Arrow::with(LEFT * 2.0, RIGHT * 2.0, ArrowOptions { tip_shape: TipShape::Square, ..Default::default() }));</code></pre>
+<p><img src="reference/images/geometry/ArrowSquareTip.png" alt="ArrowSquareTip" /></p>
+<h2 id="stealthtip"><a class="header" href="#stealthtip">StealthTip</a></h2>
+<p>Stealth tip.</p>
+<pre><code class="language-rust ignore">scene.add(Arrow::with(LEFT * 2.0, RIGHT * 2.0, ArrowOptions { tip_shape: TipShape::Stealth, ..Default::default() }));</code></pre>
+<p><img src="reference/images/geometry/StealthTip.png" alt="StealthTip" /></p>
+<h2 id="brace"><a class="header" href="#brace">Brace</a></h2>
+<p>Curly brace under a mobject.</p>
+<pre><code class="language-rust ignore">scene.add(Mobject::vgroup(vec![sq(), Brace::new(&amp;sq())]));</code></pre>
+<p><img src="reference/images/geometry/Brace.png" alt="Brace" /></p>
+<h2 id="bracebetweenpoints"><a class="header" href="#bracebetweenpoints">BraceBetweenPoints</a></h2>
+<p>Brace between two points.</p>
+<pre><code class="language-rust ignore">scene.add(BraceBetweenPoints::new(LEFT * 2.0 + DOWN, RIGHT * 2.0 + UP, None));</code></pre>
+<p><img src="reference/images/geometry/BraceBetweenPoints.png" alt="BraceBetweenPoints" /></p>
+<h2 id="bracelabel"><a class="header" href="#bracelabel">BraceLabel</a></h2>
+<p>Brace with a label.</p>
+<pre><code class="language-rust ignore">scene.add(Mobject::vgroup(vec![sq(), BraceLabel::new(&amp;sq(), label(), DOWN, 0.2)]));</code></pre>
+<p><img src="reference/images/geometry/BraceLabel.png" alt="BraceLabel" /></p>
+<h2 id="arcbrace"><a class="header" href="#arcbrace">ArcBrace</a></h2>
+<p>Brace around an arc.</p>
+<pre><code class="language-rust ignore">scene.add(Mobject::vgroup(vec![Arc::new(2.0, 0.0, PI / 2.0).set_color(TEAL), ArcBrace::new(&amp;Arc::new(2.0, 0.0, PI / 2.0), RIGHT)]));</code></pre>
+<p><img src="reference/images/geometry/ArcBrace.png" alt="ArcBrace" /></p>
+<h2 id="surroundingrectangle"><a class="header" href="#surroundingrectangle">SurroundingRectangle</a></h2>
+<p>Frame around a mobject.</p>
+<pre><code class="language-rust ignore">scene.add(Mobject::vgroup(vec![circle.clone(), SurroundingRectangle::new(&amp;circle)]));</code></pre>
+<p><img src="reference/images/geometry/SurroundingRectangle.png" alt="SurroundingRectangle" /></p>
+<h2 id="backgroundrectangle"><a class="header" href="#backgroundrectangle">BackgroundRectangle</a></h2>
+<p>Translucent box behind a mobject.</p>
+<pre><code class="language-rust ignore">scene.add(Mobject::vgroup(vec![BackgroundRectangle::new(&amp;circle, BLUE_E), circle.clone()]));</code></pre>
+<p><img src="reference/images/geometry/BackgroundRectangle.png" alt="BackgroundRectangle" /></p>
+<h2 id="cross"><a class="header" href="#cross">Cross</a></h2>
+<p>X over a mobject.</p>
+<pre><code class="language-rust ignore">scene.add(Cross::over(&amp;sq()));</code></pre>
+<p><img src="reference/images/geometry/Cross.png" alt="Cross" /></p>
+<h2 id="underline"><a class="header" href="#underline">Underline</a></h2>
+<p>Line under a mobject.</p>
+<pre><code class="language-rust ignore">scene.add(Mobject::vgroup(vec![circle.clone(), Underline::new(&amp;circle)]));</code></pre>
+<p><img src="reference/images/geometry/Underline.png" alt="Underline" /></p>
+<h2 id="label"><a class="header" href="#label">Label</a></h2>
+<p>Boxed label.</p>
+<pre><code class="language-rust ignore">scene.add(Label::new(&amp;label(), BLACK));</code></pre>
+<p><img src="reference/images/geometry/Label.png" alt="Label" /></p>
+<h2 id="labeleddot"><a class="header" href="#labeleddot">LabeledDot</a></h2>
+<p>Dot containing a label.</p>
+<pre><code class="language-rust ignore">scene.add(LabeledDot::with_label(label()));</code></pre>
+<p><img src="reference/images/geometry/LabeledDot.png" alt="LabeledDot" /></p>
+<h2 id="labeledline"><a class="header" href="#labeledline">LabeledLine</a></h2>
+<p>Line with a label.</p>
+<pre><code class="language-rust ignore">scene.add(LabeledLine::new(LEFT * 3.0, RIGHT * 3.0, &amp;label(), 0.5, BLACK));</code></pre>
+<p><img src="reference/images/geometry/LabeledLine.png" alt="LabeledLine" /></p>
+<h2 id="labeledarrow"><a class="header" href="#labeledarrow">LabeledArrow</a></h2>
+<p>Arrow with a label.</p>
+<pre><code class="language-rust ignore">scene.add(LabeledArrow::new(LEFT * 3.0, RIGHT * 3.0, &amp;label(), 0.5, BLACK));</code></pre>
+<p><img src="reference/images/geometry/LabeledArrow.png" alt="LabeledArrow" /></p>
+<h2 id="union"><a class="header" href="#union">Union</a></h2>
+<p>Union of shapes.</p>
+<pre><code class="language-rust ignore">scene.add(Union::new(&amp;[&amp;a(), &amp;b()]).unwrap().set_fill(GREEN, 0.7));</code></pre>
+<p><img src="reference/images/geometry/Union.png" alt="Union" /></p>
+<h2 id="intersection"><a class="header" href="#intersection">Intersection</a></h2>
+<p>Intersection of shapes.</p>
+<pre><code class="language-rust ignore">scene.add(Intersection::new(&amp;[&amp;a(), &amp;b()]).unwrap().set_fill(GREEN, 0.7));</code></pre>
+<p><img src="reference/images/geometry/Intersection.png" alt="Intersection" /></p>
+<h2 id="difference"><a class="header" href="#difference">Difference</a></h2>
+<p>First shape minus the second.</p>
+<pre><code class="language-rust ignore">scene.add(Difference::new(&amp;a(), &amp;b()).set_fill(GREEN, 0.7));</code></pre>
+<p><img src="reference/images/geometry/Difference.png" alt="Difference" /></p>
+<h2 id="exclusion"><a class="header" href="#exclusion">Exclusion</a></h2>
+<p>Symmetric difference.</p>
+<pre><code class="language-rust ignore">scene.add(Exclusion::new(&amp;[&amp;a(), &amp;b()]).unwrap().set_fill(GREEN, 0.7));</code></pre>
+<p><img src="reference/images/geometry/Exclusion.png" alt="Exclusion" /></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="text"><a class="header" href="#text">Text</a></h1>
+<p><code>rnim_text::Text</code> renders non-LaTeX text, mirroring Manim CE's
+<code>manim.mobject.text.text_mobject.Text</code>. It uses the bundled fonts (DejaVu Sans/Serif/Sans
+Mono, Noto Sans Devanagari, Noto Naskh Arabic), HarfBuzz shaping (via <code>rustybuzz</code>) and raw
+glyph outlines — no Pango, Cairo or system fonts are involved.</p>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use rnim::prelude::*;
+
+let hello = Text::new("Hello, world!", &amp;TextOptions::default());
+let title = Text::new("Title", &amp;TextOptions { font_size: 64.0, ..Default::default() });
+let bold = Text::new("Bold", &amp;TextOptions { weight: Weight::Bold, ..Default::default() });
+let deva = Text::new("नमस्ते", &amp;TextOptions { font: "Noto Sans Devanagari".into(), ..Default::default() });
+<span class="boring">}</span></code></pre></pre>
+<h2 id="options"><a class="header" href="#options">Options</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Manim parameter</th><th>rnim field</th><th>Default</th><th>Notes</th></tr></thead><tbody>
+<tr><td><code>font_size</code></td><td><code>font_size</code></td><td><code>48</code></td><td>Pango size is <code>font_size / 4.8</code> pt</td></tr>
+<tr><td><code>line_spacing</code></td><td><code>line_spacing</code></td><td><code>-1</code> (auto)</td><td>multiplier on <code>font_size</code></td></tr>
+<tr><td><code>font</code></td><td><code>font</code></td><td><code>""</code></td><td>default is <code>DejaVu Sans</code>; <code>sans-serif</code> maps to it</td></tr>
+<tr><td><code>slant</code></td><td><code>slant</code></td><td><code>Slant::Normal</code></td><td><code>Italic</code>/<code>Oblique</code> pick oblique faces</td></tr>
+<tr><td><code>weight</code></td><td><code>weight</code></td><td><code>Weight::Normal</code></td><td><code>Bold</code> picks bold faces</td></tr>
+<tr><td><code>tab_width</code></td><td><code>tab_width</code></td><td><code>4</code></td><td>tabs expand to spaces</td></tr>
+<tr><td><code>should_center</code></td><td><code>should_center</code></td><td><code>true</code></td><td>center at origin</td></tr>
+<tr><td><code>height</code>/<code>width</code></td><td><code>height</code>/<code>width</code></td><td><code>None</code></td><td>disable the 0.05 scale</td></tr>
+<tr><td><code>disable_ligatures</code></td><td><code>disable_ligatures</code></td><td><code>false</code></td><td></td></tr>
+<tr><td><code>color</code></td><td><code>color</code></td><td><code>WHITE</code></td><td></td></tr>
+<tr><td><code>gradient</code></td><td><code>gradient</code></td><td><code>None</code></td><td>whole-text gradient</td></tr>
+<tr><td><code>t2c</code></td><td><code>t2c</code></td><td>—</td><td>per-range colors (byte ranges)</td></tr>
+<tr><td><code>t2f</code>/<code>t2s</code>/<code>t2w</code></td><td>same</td><td>—</td><td>per-range font/slant/weight</td></tr>
+</tbody></table>
+</div>
+<h2 id="behavior"><a class="header" href="#behavior">Behavior</a></h2>
+<ul>
+<li><strong>Geometry parity.</strong> The point layout matches Manim CE 0.19.1 to sub-pixel accuracy
+(worst deviation &lt; 3e-3 Manim units across the fixture suite, see
+<code>rnim-text/tests/parity.rs</code>). This includes the vertical mirror, the per-submobject
+contour closing, centering and the <code>TEXT_MOB_SCALE_FACTOR</code> (0.05) scale.</li>
+<li><strong>Submobjects.</strong> One submobject per visible glyph (spaces produce none), in reading order,
+like Manim's <code>Text</code>.</li>
+<li><strong>Fonts.</strong> Families resolve to bundled faces; unknown families fall back to the default,
+as Pango does. Weight/slant pick the closest bundled face.</li>
+<li><strong>Scripts.</strong> Latin, Devanagari and Arabic shape with HarfBuzz exactly like Pango's
+default features; ligatures (<code>fi</code>, <code>fl</code>, <code>ffi</code>, ...) match Manim's output.</li>
+</ul>
+<h2 id="limitations-tracked"><a class="header" href="#limitations-tracked">Limitations (tracked)</a></h2>
+<ul>
+<li><code>MarkupText</code>, <code>Paragraph</code> and <code>CairoText</code> are not implemented.</li>
+<li>Word wrapping at the canvas width (1920 px) is not implemented; long lines do not wrap.</li>
+<li>Exact glyph positioning for fonts not in the bundle uses the bundle's fallback metrics.</li>
+<li>System fonts are not consulted (<code>system-fonts</code> feature planned).</li>
+<li><code>t2c</code>/gradients color glyphs by cluster; with ligatures this can differ from Manim's
+character-based mapping.</li>
+</ul>
+<h2 id="string-label-constructors"><a class="header" href="#string-label-constructors">String label constructors</a></h2>
+<p><code>rnim_text</code> also provides the string-taking label constructors that are blocked on the text
+engine in the geometry crate:</p>
+<ul>
+<li><code>Label::with_text(text, background, opts)</code></li>
+<li><code>LabeledDot::with_text(text, radius, buff, opts)</code> and <code>LabeledDot::with_label_text</code></li>
+<li><code>LabeledLine::with_text(start, end, text, label_position, background, opts)</code></li>
+<li><code>LabeledArrow::with_text(...)</code></li>
+<li><code>BraceText::new(text, direction, buff, opts)</code> and <code>BraceText::with_text</code></li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="tex--mathtex"><a class="header" href="#tex--mathtex">Tex / MathTex</a></h1>
+<p><code>rnim::prelude</code> re-exports <code>MathTex</code>, <code>Tex</code>, <code>MathTexOptions</code> and <code>TexOptions</code>.
+Both types render TeX markup with a native engine (no LaTeX, no external
+process, no Cairo) and return an <code>Mobject</code> whose submobjects are one
+<code>VMobject</code> per glyph, like Manim's <code>MathTex</code>/<code>Tex</code>.</p>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use rnim::prelude::*;
+
+let e = MathTex::new(&amp;[r"e^{i\pi} + 1 = 0"], &amp;MathTexOptions::default())?;
+let word = Tex::new("hello", &amp;TexOptions::default())?;
+<span class="boring">}</span></code></pre></pre>
+<h2 id="differences-from-manim"><a class="header" href="#differences-from-manim">Differences from Manim</a></h2>
+<ul>
+<li><strong>Fonts</strong>: bundled DejaVu Serif/Sans (upright, italic, bold, bold-italic)
+substitute for Computer Modern. Glyph metrics come from the fonts, so a
+formula measures slightly differently than under LaTeX, but spacing rules
+(σ tables, axis centering, script shifts, fraction shifts, limits, radical
+and accent geometry) follow TeX's <code>tex.web</code> formulas exactly and were
+verified against real TeX (<code>\showbox</code>).</li>
+<li><strong>Display math</strong>: <code>MathTex</code> typesets in <code>align*</code> (display style), as Manim
+does: <code>\sum</code>, <code>\int</code>, … render large and place <code>_</code>/<code>^</code> above/below.</li>
+<li><strong>No LaTeX macro system</strong>: <code>\newcommand</code>, <code>\begin{equation}</code>, packages, and
+full <code>amsmath</code> are not implemented. <code>\text</code>, <code>\mathbf</code>, <code>\mathbb</code>,
+<code>\mathcal</code>, <code>\mathrm</code>, <code>\mathsf</code>, <code>\boldsymbol</code>, <code>\mathit</code> are.</li>
+<li><strong><code>\overbrace</code>/<code>\underbrace</code></strong> approximate TeX's extensible braces with a
+rotated, stretched <code>{</code> glyph.</li>
+</ul>
+<h2 id="supported"><a class="header" href="#supported">Supported</a></h2>
+<ul>
+<li>Characters: letters (italic), digits (upright), punctuation, Greek
+(<code>\alpha</code> … <code>\omega</code>, caps upright), <code>\mathbb{R}</code>-style letters, <code>\ell</code>,
+<code>\Im</code>, <code>\Re</code>, <code>\aleph</code>, <code>\wp</code>, <code>\hbar</code>, <code>\partial</code>, <code>\nabla</code>, <code>\sum</code>,
+<code>\prod</code>, <code>\int</code> family, <code>\big</code> operators, arrows, relations, delimiters,
+<code>\vert</code>/<code>\Vert</code>/<code>\|</code>, dots (<code>\ldots</code>, <code>\cdots</code>, <code>\vdots</code>, <code>\ddots</code>).</li>
+<li>Scripts: <code>^</code>, <code>_</code>, primes (<code>'</code>), both at once, script/scriptscript sizes,
+tight spacing, <code>\limits</code>/<code>\nolimits</code>, rule-18e separation clamps.</li>
+<li>Fractions: <code>\frac</code>, <code>\dfrac</code>, <code>\tfrac</code>, <code>\binom</code> family, <code>\over</code>,
+<code>\choose</code>, <code>\atop</code>.</li>
+<li>Radicals: <code>\sqrt</code>, <code>\sqrt[n]</code>.</li>
+<li>Accents: <code>\hat</code>, <code>\widehat</code>, <code>\tilde</code>, <code>\widetilde</code>, <code>\bar</code>, <code>\vec</code>,
+<code>\dot</code>, <code>\ddot</code>, <code>\mathring</code>, <code>\breve</code>, <code>\check</code>, <code>\acute</code>, <code>\grave</code>.</li>
+<li><code>\overline</code>, <code>\underline</code>, <code>\overbrace</code>, <code>\underbrace</code>.</li>
+<li><code>\left … \right</code> with all delimiters, <code>\left.</code> / <code>\right.</code>,
+<code>\big</code>/<code>\Big</code>/<code>\bigg</code>/<code>\Bigg</code> (+ <code>l</code>/<code>r</code>/<code>m</code> variants).</li>
+<li>Environments: <code>matrix</code>, <code>pmatrix</code>, <code>bmatrix</code>, <code>Bmatrix</code>, <code>cases</code>,
+<code>aligned</code>, <code>align*</code>, <code>gathered</code>, <code>array</code>, <code>\substack</code>.</li>
+<li>Style: <code>\displaystyle</code>, <code>\textstyle</code>, <code>\scriptstyle</code>, <code>\scriptscriptstyle</code>.</li>
+<li>Text: <code>Tex</code> (centered text mode, multi-line), <code>\text{}</code> in math,
+inline <code>$...$</code> in text mode.</li>
+<li>Word operators: <code>\lim</code>, <code>\max</code>, <code>\min</code>, <code>\sup</code>, <code>\inf</code>, <code>\det</code>, <code>\gcd</code>,
+<code>\Pr</code>, <code>\log</code>, <code>\ln</code>, <code>\lg</code>, <code>\sin</code> family, <code>\arg</code>, <code>\deg</code>, <code>\dim</code>,
+<code>\exp</code>, <code>\hom</code>, <code>\ker</code>.</li>
+</ul>
+<h2 id="options-1"><a class="header" href="#options-1">Options</a></h2>
+<p><code>TexOptions { font_size, color, tex_to_color_map, substrings_to_isolate, should_center }</code> mirrors Manim's <code>Tex</code> kwargs (<code>tex_to_color_map</code> colors the
+submobjects of matching substrings; <code>substrings_to_isolate</code> splits rendering
+pieces). <code>MathTexOptions</code> wraps <code>TexOptions</code>; <code>MathTex::new</code> joins its
+arguments with a space.</p>
+<h2 id="bundled-fonts-and-the-bundled-cm-feature"><a class="header" href="#bundled-fonts-and-the-bundled-cm-feature">Bundled fonts and the <code>bundled-cm</code> feature</a></h2>
+<p>By default letters and text use the bundled DejaVu faces. Building with
+<code>--features bundled-cm</code> (available on <code>rnim</code>, <code>rnim-tex</code>, and
+<code>rnim-text</code>) swaps them for Latin Modern (Computer Modern–style) Roman and
+Sans faces; Greek and symbols, which Latin Modern lacks, fall back to
+DejaVu automatically. Golden references are generated for the default
+bundle.</p>
+<pre><code class="language-text">cargo run -p rnim --example demo_video --features bundled-cm
+</code></pre>
+<h2 id="errors"><a class="header" href="#errors">Errors</a></h2>
+<p><code>Tex::new</code>/<code>MathTex::new</code> return <code>Result&lt;Mobject, TexError&gt;</code>; parse and
+layout errors (unknown command, missing glyph, unbalanced braces, <code>\left</code>
+without <code>\right</code>, unterminated <code>$...$</code>, …) are reported as <code>Err</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="rate-functions-utilsrate_functions"><a class="header" href="#rate-functions-utilsrate_functions">Rate functions (<code>utils.rate_functions</code>)</a></h1>
+<p>All rate functions of Manim CE 0.19.1, as curves of progress (vertical) over time (horizontal); the grey diagonal is <code>linear</code>. Their values are tested against Manim to 1e-12 (<code>tests/parity/fixtures/rate_functions.json</code>). Pass any of them with <code>.rate_func(rate_functions::NAME)</code>; parameterized variants are <code>NAME_with(t, ...)</code>.</p>
+<p>Functions marked <em>overshoot</em> leave <code>[0, 1]</code> (<code>ease_*_back</code>, <code>ease_*_elastic</code>, <code>running_start</code>, <code>wiggle</code>).</p>
+<h3 id="linear"><a class="header" href="#linear"><code>linear</code></a></h3>
+<p><img src="reference/images/rate_functions/linear.png" alt="linear" /></p>
+<h3 id="smooth"><a class="header" href="#smooth"><code>smooth</code></a></h3>
+<p><img src="reference/images/rate_functions/smooth.png" alt="smooth" /></p>
+<h3 id="smoothstep"><a class="header" href="#smoothstep"><code>smoothstep</code></a></h3>
+<p><img src="reference/images/rate_functions/smoothstep.png" alt="smoothstep" /></p>
+<h3 id="smootherstep"><a class="header" href="#smootherstep"><code>smootherstep</code></a></h3>
+<p><img src="reference/images/rate_functions/smootherstep.png" alt="smootherstep" /></p>
+<h3 id="smoothererstep"><a class="header" href="#smoothererstep"><code>smoothererstep</code></a></h3>
+<p><img src="reference/images/rate_functions/smoothererstep.png" alt="smoothererstep" /></p>
+<h3 id="rush_into"><a class="header" href="#rush_into"><code>rush_into</code></a></h3>
+<p><img src="reference/images/rate_functions/rush_into.png" alt="rush_into" /></p>
+<h3 id="rush_from"><a class="header" href="#rush_from"><code>rush_from</code></a></h3>
+<p><img src="reference/images/rate_functions/rush_from.png" alt="rush_from" /></p>
+<h3 id="slow_into"><a class="header" href="#slow_into"><code>slow_into</code></a></h3>
+<p><img src="reference/images/rate_functions/slow_into.png" alt="slow_into" /></p>
+<h3 id="double_smooth"><a class="header" href="#double_smooth"><code>double_smooth</code></a></h3>
+<p><img src="reference/images/rate_functions/double_smooth.png" alt="double_smooth" /></p>
+<h3 id="there_and_back-overshoot"><a class="header" href="#there_and_back-overshoot"><code>there_and_back</code> <em>(overshoot)</em></a></h3>
+<p><img src="reference/images/rate_functions/there_and_back.png" alt="there_and_back" /></p>
+<h3 id="there_and_back_with_pause-overshoot"><a class="header" href="#there_and_back_with_pause-overshoot"><code>there_and_back_with_pause</code> <em>(overshoot)</em></a></h3>
+<p><img src="reference/images/rate_functions/there_and_back_with_pause.png" alt="there_and_back_with_pause" /></p>
+<h3 id="running_start-overshoot"><a class="header" href="#running_start-overshoot"><code>running_start</code> <em>(overshoot)</em></a></h3>
+<p><img src="reference/images/rate_functions/running_start.png" alt="running_start" /></p>
+<h3 id="wiggle-overshoot"><a class="header" href="#wiggle-overshoot"><code>wiggle</code> <em>(overshoot)</em></a></h3>
+<p><img src="reference/images/rate_functions/wiggle.png" alt="wiggle" /></p>
+<h3 id="lingering"><a class="header" href="#lingering"><code>lingering</code></a></h3>
+<p><img src="reference/images/rate_functions/lingering.png" alt="lingering" /></p>
+<h3 id="exponential_decay"><a class="header" href="#exponential_decay"><code>exponential_decay</code></a></h3>
+<p><img src="reference/images/rate_functions/exponential_decay.png" alt="exponential_decay" /></p>
+<h3 id="ease_in_sine"><a class="header" href="#ease_in_sine"><code>ease_in_sine</code></a></h3>
+<p><img src="reference/images/rate_functions/ease_in_sine.png" alt="ease_in_sine" /></p>
+<h3 id="ease_out_sine"><a class="header" href="#ease_out_sine"><code>ease_out_sine</code></a></h3>
+<p><img src="reference/images/rate_functions/ease_out_sine.png" alt="ease_out_sine" /></p>
+<h3 id="ease_in_out_sine"><a class="header" href="#ease_in_out_sine"><code>ease_in_out_sine</code></a></h3>
+<p><img src="reference/images/rate_functions/ease_in_out_sine.png" alt="ease_in_out_sine" /></p>
+<h3 id="ease_in_quad"><a class="header" href="#ease_in_quad"><code>ease_in_quad</code></a></h3>
+<p><img src="reference/images/rate_functions/ease_in_quad.png" alt="ease_in_quad" /></p>
+<h3 id="ease_out_quad"><a class="header" href="#ease_out_quad"><code>ease_out_quad</code></a></h3>
+<p><img src="reference/images/rate_functions/ease_out_quad.png" alt="ease_out_quad" /></p>
+<h3 id="ease_in_out_quad"><a class="header" href="#ease_in_out_quad"><code>ease_in_out_quad</code></a></h3>
+<p><img src="reference/images/rate_functions/ease_in_out_quad.png" alt="ease_in_out_quad" /></p>
+<h3 id="ease_in_cubic"><a class="header" href="#ease_in_cubic"><code>ease_in_cubic</code></a></h3>
+<p><img src="reference/images/rate_functions/ease_in_cubic.png" alt="ease_in_cubic" /></p>
+<h3 id="ease_out_cubic"><a class="header" href="#ease_out_cubic"><code>ease_out_cubic</code></a></h3>
+<p><img src="reference/images/rate_functions/ease_out_cubic.png" alt="ease_out_cubic" /></p>
+<h3 id="ease_in_out_cubic"><a class="header" href="#ease_in_out_cubic"><code>ease_in_out_cubic</code></a></h3>
+<p><img src="reference/images/rate_functions/ease_in_out_cubic.png" alt="ease_in_out_cubic" /></p>
+<h3 id="ease_in_quart"><a class="header" href="#ease_in_quart"><code>ease_in_quart</code></a></h3>
+<p><img src="reference/images/rate_functions/ease_in_quart.png" alt="ease_in_quart" /></p>
+<h3 id="ease_out_quart"><a class="header" href="#ease_out_quart"><code>ease_out_quart</code></a></h3>
+<p><img src="reference/images/rate_functions/ease_out_quart.png" alt="ease_out_quart" /></p>
+<h3 id="ease_in_out_quart"><a class="header" href="#ease_in_out_quart"><code>ease_in_out_quart</code></a></h3>
+<p><img src="reference/images/rate_functions/ease_in_out_quart.png" alt="ease_in_out_quart" /></p>
+<h3 id="ease_in_quint"><a class="header" href="#ease_in_quint"><code>ease_in_quint</code></a></h3>
+<p><img src="reference/images/rate_functions/ease_in_quint.png" alt="ease_in_quint" /></p>
+<h3 id="ease_out_quint"><a class="header" href="#ease_out_quint"><code>ease_out_quint</code></a></h3>
+<p><img src="reference/images/rate_functions/ease_out_quint.png" alt="ease_out_quint" /></p>
+<h3 id="ease_in_out_quint"><a class="header" href="#ease_in_out_quint"><code>ease_in_out_quint</code></a></h3>
+<p><img src="reference/images/rate_functions/ease_in_out_quint.png" alt="ease_in_out_quint" /></p>
+<h3 id="ease_in_expo"><a class="header" href="#ease_in_expo"><code>ease_in_expo</code></a></h3>
+<p><img src="reference/images/rate_functions/ease_in_expo.png" alt="ease_in_expo" /></p>
+<h3 id="ease_out_expo"><a class="header" href="#ease_out_expo"><code>ease_out_expo</code></a></h3>
+<p><img src="reference/images/rate_functions/ease_out_expo.png" alt="ease_out_expo" /></p>
+<h3 id="ease_in_out_expo"><a class="header" href="#ease_in_out_expo"><code>ease_in_out_expo</code></a></h3>
+<p><img src="reference/images/rate_functions/ease_in_out_expo.png" alt="ease_in_out_expo" /></p>
+<h3 id="ease_in_circ"><a class="header" href="#ease_in_circ"><code>ease_in_circ</code></a></h3>
+<p><img src="reference/images/rate_functions/ease_in_circ.png" alt="ease_in_circ" /></p>
+<h3 id="ease_out_circ"><a class="header" href="#ease_out_circ"><code>ease_out_circ</code></a></h3>
+<p><img src="reference/images/rate_functions/ease_out_circ.png" alt="ease_out_circ" /></p>
+<h3 id="ease_in_out_circ"><a class="header" href="#ease_in_out_circ"><code>ease_in_out_circ</code></a></h3>
+<p><img src="reference/images/rate_functions/ease_in_out_circ.png" alt="ease_in_out_circ" /></p>
+<h3 id="ease_in_back-overshoot"><a class="header" href="#ease_in_back-overshoot"><code>ease_in_back</code> <em>(overshoot)</em></a></h3>
+<p><img src="reference/images/rate_functions/ease_in_back.png" alt="ease_in_back" /></p>
+<h3 id="ease_out_back-overshoot"><a class="header" href="#ease_out_back-overshoot"><code>ease_out_back</code> <em>(overshoot)</em></a></h3>
+<p><img src="reference/images/rate_functions/ease_out_back.png" alt="ease_out_back" /></p>
+<h3 id="ease_in_out_back-overshoot"><a class="header" href="#ease_in_out_back-overshoot"><code>ease_in_out_back</code> <em>(overshoot)</em></a></h3>
+<p><img src="reference/images/rate_functions/ease_in_out_back.png" alt="ease_in_out_back" /></p>
+<h3 id="ease_in_elastic-overshoot"><a class="header" href="#ease_in_elastic-overshoot"><code>ease_in_elastic</code> <em>(overshoot)</em></a></h3>
+<p><img src="reference/images/rate_functions/ease_in_elastic.png" alt="ease_in_elastic" /></p>
+<h3 id="ease_out_elastic-overshoot"><a class="header" href="#ease_out_elastic-overshoot"><code>ease_out_elastic</code> <em>(overshoot)</em></a></h3>
+<p><img src="reference/images/rate_functions/ease_out_elastic.png" alt="ease_out_elastic" /></p>
+<h3 id="ease_in_out_elastic-overshoot"><a class="header" href="#ease_in_out_elastic-overshoot"><code>ease_in_out_elastic</code> <em>(overshoot)</em></a></h3>
+<p><img src="reference/images/rate_functions/ease_in_out_elastic.png" alt="ease_in_out_elastic" /></p>
+<h3 id="ease_in_bounce"><a class="header" href="#ease_in_bounce"><code>ease_in_bounce</code></a></h3>
+<p><img src="reference/images/rate_functions/ease_in_bounce.png" alt="ease_in_bounce" /></p>
+<h3 id="ease_out_bounce"><a class="header" href="#ease_out_bounce"><code>ease_out_bounce</code></a></h3>
+<p><img src="reference/images/rate_functions/ease_out_bounce.png" alt="ease_out_bounce" /></p>
+<h3 id="ease_in_out_bounce"><a class="header" href="#ease_in_out_bounce"><code>ease_in_out_bounce</code></a></h3>
+<p><img src="reference/images/rate_functions/ease_in_out_bounce.png" alt="ease_in_out_bounce" /></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="cli-reference"><a class="header" href="#cli-reference">CLI reference</a></h1>
+<p>A scene binary (built with <code>rnim::main!</code>) accepts these flags. They follow <code>manim render</code>.</p>
+<pre><code class="language-sh">cargo run -p rnim --example square_to_circle -- [FLAGS]
+cargo run -p rnim-cli -- render [FLAGS] &lt;example&gt;      # same, via the `rnim` binary
+</code></pre>
+<div class="table-wrapper"><table><thead><tr><th>Flag</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>-p</code>, <code>--preview</code></td><td>open the result in the system viewer afterwards</td></tr>
+<tr><td><code>-q l|m|h|p|k</code></td><td>quality: 854x480@15, 1280x720@30, 1920x1080@60 (default), 2560x1440@60, 3840x2160@60</td></tr>
+<tr><td><code>-s</code>, <code>--save_last_frame</code></td><td>skip animations, write only the last frame as PNG</td></tr>
+<tr><td><code>-t</code>, <code>--transparent</code></td><td>transparent background; output becomes MOV (ProRes 4444) unless <code>--format</code> is given</td></tr>
+<tr><td><code>-i</code>, <code>--save_as_gif</code></td><td>write a GIF</td></tr>
+<tr><td><code>--format mp4|gif|webm|mov|png</code></td><td>output format (<code>png</code> writes one image per frame)</td></tr>
+<tr><td><code>-r W,H</code>, <code>--resolution</code></td><td>override pixel size</td></tr>
+<tr><td><code>--fps N</code></td><td>override frame rate</td></tr>
+<tr><td><code>-o NAME</code>, <code>--output_file</code></td><td>output file name (no extension)</td></tr>
+<tr><td><code>--media_dir DIR</code></td><td>output root, default <code>media</code></td></tr>
+<tr><td><code>-c COLOR</code>, <code>--background_color</code></td><td>hex (<code>#202020</code>) or Manim name (<code>BLUE_E</code>)</td></tr>
+<tr><td><code>--disable_caching</code></td><td>do not reuse partial movie files</td></tr>
+<tr><td><code>--flush_cache</code></td><td>delete this scene's partial movie files first</td></tr>
+<tr><td><code>--save_sections</code></td><td>also write one video per section and <code>&lt;Scene&gt;.json</code></td></tr>
+<tr><td><code>--progress_bar display|none</code></td><td>per-animation progress bars (only on a terminal)</td></tr>
+</tbody></table>
+</div>
+<p>Flags planned for Phase 11: <code>-a/--all</code>, <code>-n/--from_animation_number</code>, <code>--renderer</code>, <code>--config_file</code>,
+<code>--log_dir</code>, <code>-v</code>, <code>rnim cfg</code>, <code>rnim init</code>, <code>rnim checkhealth</code>.</p>
+<h2 id="output-layout"><a class="header" href="#output-layout">Output layout</a></h2>
+<pre><code>media/
+├─ videos/&lt;module&gt;/&lt;height&gt;p&lt;fps&gt;/
+│  ├─ &lt;Scene&gt;.mp4
+│  ├─ partial_movie_files/&lt;Scene&gt;/&lt;hash&gt;.mp4   one per animation or wait, cache key = hash
+│  └─ sections/&lt;Scene&gt;_0000.mp4, &lt;Scene&gt;.json  with --save_sections
+└─ images/&lt;module&gt;/&lt;Scene&gt;.png                  with -s
+</code></pre>
+<h2 id="ffmpeg"><a class="header" href="#ffmpeg">FFmpeg</a></h2>
+<p>FFmpeg is the only external binary. rnim looks for <code>ffmpeg</code> on the <code>PATH</code>, or at <code>$RNIM_FFMPEG</code>.
+Missing FFmpeg produces an error with install instructions
+(<code>apt install ffmpeg</code>, <code>brew install ffmpeg</code>, <code>winget install Gyan.FFmpeg</code>).</p>
+<div class="table-wrapper"><table><thead><tr><th>Format</th><th>Encoder</th></tr></thead><tbody>
+<tr><td>mp4</td><td>libx264, yuv420p, crf 18</td></tr>
+<tr><td>webm</td><td>libvpx-vp9 (yuva420p when transparent)</td></tr>
+<tr><td>mov</td><td>prores_ks 4444, yuva444p10le</td></tr>
+<tr><td>gif</td><td>partial MP4/MOV files, then <code>palettegen</code>/<code>paletteuse</code></td></tr>
+<tr><td>png</td><td>PNG sequence, no FFmpeg</td></tr>
+</tbody></table>
+</div>
+<h2 id="sections"><a class="header" href="#sections">Sections</a></h2>
+<p><code>scene.next_section("name", skip_animations)</code> starts a section. With <code>--save_sections</code>, each
+section is written as <code>sections/&lt;Scene&gt;_NNNN.mp4</code> and described in <code>&lt;Scene&gt;.json</code>
+(<code>name</code>, <code>type</code>, <code>video</code>, <code>first_animation_index</code>, <code>num_animations</code>, <code>width</code>, <code>height</code>,
+<code>avg_frame_rate</code>, <code>duration</code>).</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="downloads"><a class="header" href="#downloads">Downloads</a></h1>
+<p>Rendered rnim output you can watch or grab. All files below were produced
+entirely by the native renderer (<code>cargo run --example demo_video</code>) — no
+LaTeX, no Cairo, no Python.</p>
+<h2 id="demo-video"><a class="header" href="#demo-video">Demo video</a></h2>
+<p>A ~9 s scene exercising the math engine, transforms, a number line and a
+moving dot (1280x720, 30 fps):</p>
+<ul>
+<li><a href="media/demo.mp4">demo.mp4</a> — H.264 video (168 KB)</li>
+<li><a href="media/demo_transparent.webm">demo_transparent.webm</a> — VP9 video with an
+alpha channel, for overlays (179 KB)</li>
+</ul>
+<p>Stills (every 1.5 s):</p>
+<ul>
+<li><a href="media/f_01.png">f_01.png</a> — <code>E = mc^2</code> fades in</li>
+<li><a href="media/f_02.png">f_02.png</a> — morphing into a circle</li>
+<li><a href="media/f_03.png">f_03.png</a> — gradient square</li>
+<li><a href="media/f_04.png">f_04.png</a> — number line builds</li>
+<li><a href="media/f_05.png">f_05.png</a> — dot travelling along the line</li>
+<li><a href="media/f_06.png">f_06.png</a> — closing text</li>
+</ul>
+<h2 id="₀¹-sec³x-dx--derivation-video"><a class="header" href="#₀¹-sec³x-dx--derivation-video">∫₀¹ sec³(x) dx — derivation video</a></h2>
+<p>A ~13 s lesson-solving <code>∫₀¹ sec³x dx</code>: the graph of <code>y = sec³x</code>, the area
+under the curve between 0 and 1, Riemann rectangles converging to ≈ 2.05,
+and the step-by-step integration-by-parts derivation down to the exact value
+<code>½(sec 1·tan 1 + ln(sec 1 + tan 1)) ≈ 2.05433</code> (1280x720, 30 fps):</p>
+<ul>
+<li><a href="media/integration_sec_cubed.mp4">integration_sec_cubed.mp4</a> — H.264 (363 KB)</li>
+</ul>
+<p>Stills every 2 s:</p>
+<ul>
+<li><a href="media/integration_sec_cubed_f01.png">f01</a> — problem statement</li>
+<li><a href="media/integration_sec_cubed_f02.png">f02</a> — axes appear</li>
+<li><a href="media/integration_sec_cubed_f03.png">f03</a> — curve + <code>sec³(1)</code> point</li>
+<li><a href="media/integration_sec_cubed_f04.png">f04</a> — area under the curve</li>
+<li><a href="media/integration_sec_cubed_f05.png">f05</a> — Riemann rectangles</li>
+<li><a href="media/integration_sec_cubed_f06.png">f06</a> — derivation rows</li>
+<li><a href="media/integration_sec_cubed_f07.png">f07</a> — exact value highlighted</li>
+</ul>
+<h2 id="feature-checklist"><a class="header" href="#feature-checklist">Feature checklist</a></h2>
+<p>Run <code>cargo run --example feature_checklist</code> to reproduce the full 55-item
+test matrix (text, math, shapes, colors, positioning, transforms, animations,
+plots, objects, output formats, error handling). It prints a PASS/FAIL table
+and writes output clips to <code>/tmp/opencode/check_out</code>.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+        <script>
+        window.addEventListener('load', function() {
+            window.setTimeout(window.print, 100);
+        });
+        </script>
+
+    </div>
+    </body>
+</html>

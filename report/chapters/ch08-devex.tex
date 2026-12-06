@@ -1,0 +1,108 @@
+\chapter{Developer experience}
+\label{sec:devex}
+
+\section{Building and running}
+
+\begin{table}[H]
+  \centering
+  \caption{Everyday commands.}
+  \label{tab:devex-cmds}
+  \begin{tabularx}{\textwidth}{@{}L{3.2cm}L{5.6cm}L{5.6cm}@{}}
+    \toprule
+    Task & \manim{} & \rnim{} \\
+    \midrule
+    Install      & \texttt{pip install manim} + OS deps & \texttt{cargo build -{}-release} \\
+    Run a scene  & \texttt{manim render -ql scene.py Letters} & \texttt{cargo run -{}-release -{}-example report\_scenes} (or the CLI) \\
+    Preview loop & re-run command (2.5\,s import each time) & binary re-run (10\,ms) \\
+    Watch errors & Python traceback at animation time & compile errors before render; TeX errors with message \\
+    Tests        & upstream test suite (pytest) & \texttt{cargo test} (700+ tests across 11 crates) \\
+    Docs         & docs.manim.community & \texttt{cargo doc -{}-open} + mdbook guide \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The clean-release build of the full workspace (11 crates, release
+profile) takes about 90\,s on the reference machine with 4 threads; a
+scene-authoring cycle after a one-line change is 2--3\,s of incremental
+compile plus the render itself --- competitive with \manim{}'s
+zero-compile-but-2.5\,s-import loop for small scenes.
+
+\section{Learning curve}
+
+\begin{itemize}
+  \item If you know \manim{}, you know 80\% of \rnim{} by design: names,
+    defaults, and colour constants are the same. The port checklist in
+    Chapter~\ref{sec:migration} covers the remaining 20\%.
+  \item New-to-animation users get compile-time feedback: typos in
+    option names are compile errors in \rnim{} vs silent
+    \texttt{**kwargs} absorption in \manim{} (which historically hides
+    bugs until a frame looks wrong).
+  \item \manim{} has a much larger ecosystem (plugins, docs, community,
+    templates); \rnim{} ships the mdbook guide and \texttt{cargo doc}
+    but has no community yet.
+\end{itemize}
+
+\section{Tooling}
+
+\begin{table}[H]
+  \centering
+  \caption{Tooling comparison.}
+  \label{tab:tooling}
+  \begin{tabularx}{\textwidth}{@{}L{3.4cm}L{5.4cm}L{5.4cm}@{}}
+    \toprule
+    Tool & \manim{} & \rnim{} \\
+    \midrule
+    CLI               & \texttt{manim} (Typer) & \texttt{rnim} (clap), same flag names where applicable \\
+    Config file       & \texttt{manim.cfg} & \texttt{rnim.toml} \\
+    Partial rendering & \texttt{-n}, \texttt{-s} (last frame) & \texttt{-{}-frame-range}, \texttt{-{}-last-frame} \\
+    Cache             & partial movie cache (hash per animation) & disabled-by-default frame hashes; re-render is cheap \\
+    Watch mode        & none built-in & \texttt{cargo watch} (external, works) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Error messages}
+
+\manim{} (Python 3.10):
+\begin{lstlisting}[language=Python, style=pytight]
+Traceback (most recent call last):
+  File "scene.py", line 7, in construct
+    self.play(Transform(c, sq))
+manim.utils.exceptions EndSceneEarlyException
+KeyError: 'wrong_key'
+\end{lstlisting}
+
+\rnim{} (compile time):
+\begin{lstlisting}[language=rust, style=rtight]
+error[E0599]: no method named `set_fil` found for
+  mobject `Mobject`
+ --> scenes/report_scenes.rs:41:12
+  |
+41 |     s.set_fil(c, WHITE, 1.0);
+  |        ^^^^^^^ help: did you mean `set_fill`?
+\end{lstlisting}
+
+\rnim{}'s TeX engine reports malformed expressions with the offending
+token and offset, so a missing brace fails before the first frame:
+\begin{lstlisting}[language=rust, style=rtight]
+TeX error: unmatched '{' at input offset 12 in
+"\int_0^2 e^{x" (depth 1)
+\end{lstlisting}
+
+\section{Docs and discoverability}
+
+\begin{table}[H]
+  \centering
+  \caption{Documentation artifacts.}
+  \label{tab:docs}
+  \begin{tabularx}{\textwidth}{@{}L{3.4cm}L{5.4cm}L{5.4cm}@{}}
+    \toprule
+    Artifact & \manim{} & \rnim{} \\
+    \midrule
+    API reference & ReadTheDocs (complete) & \texttt{cargo doc} (complete for implemented surface) \\
+    Guide         & extensive tutorials & mdbook \texttt{guide/} (17 sections) \\
+    Decisions     & none public & \texttt{docs/decisions/} (52 numbered records) \\
+    This report   & --- & \texttt{report/} (the document you are reading) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

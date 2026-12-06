@@ -1,0 +1,65 @@
+\chapter{Where \rnim{} wins and where it loses}
+\label{sec:wins}
+
+\section{Wins}
+
+\begin{itemize}
+  \item \textbf{Startup:} $>250\times$ faster scene start
+    (Table~\ref{tab:startup}). For authoring loops and CI render
+    smoke-tests this is the difference that makes \rnim{} pleasant.
+  \item \textbf{Small-to-medium renders:} $2$--$3.4\times$ wall-time
+    advantage up to 1000 mobjects (Tables~\ref{tab:quality},
+    \ref{tab:scaling}); scales as a near-constant factor because both
+    engines rasterize the same algebra.
+  \item \textbf{Determinism:} every render is bit-for-bit reproducible
+    on the same machine; \texttt{state\_hash} exposes a per-frame digest
+    for tests. \manim{}'s float pipeline is deterministic too but harder
+    to assert on.
+  \item \textbf{Self-contained math text:} the native TeX engine renders
+    \texttt{MathTex} without a LaTeX install --- a real deployment
+    simplification (one less OS dependency, no dvisvgm, no
+    \texttt{texlive}).
+  \item \textbf{Compile-time safety:} option structs catch typos and
+    type errors before any frame is produced.
+  \item \textbf{Memory:} identical to \manim{} (both set by frame
+    buffer), but \rnim{}'s floor does not grow with interpreter state.
+  \item \textbf{Vertical video:} first-class \texttt{Quality} presets
+    (e.g.\ 480$\times$854) that \manim{} reaches only through custom
+    \texttt{--resolution}.
+  \item \textbf{WebM output} on top of MP4/GIF/PNG/MOV parity.
+\end{itemize}
+
+\section{Losses}
+
+\begin{itemize}
+  \item \textbf{Ecosystem:} \manim{}'s plugins, community, tutorials,
+    and 8 years of Stack Overflow answers are unmatched. \rnim{} has
+    none of this.
+  \item \textbf{3D and OpenGL:} \manim{}'s \texttt{ThreeDScene},
+    \texttt{Surface}, interactive WebGL preview have no \rnim{}
+    equivalent (roadmap item~2).
+  \item \textbf{SVG:} \texttt{SVGMobject} import absent, which also
+    blocks \texttt{Brace}-quality curves and icon workflows.
+  \item \textbf{Text shaping:} Pango does full complex-script shaping
+    (Arabic, Devanagari, emoji); \rnim{}'s shaper is basic --- CJK and
+    complex scripts are not production-safe yet.
+  \item \textbf{Fidelity floor:} the font-rendering gap (SSIM 0.44--0.72
+    on text-heavy scenes) is visible when frames are compared closely,
+    even when MAD stays low.
+  \item \textbf{Animation breadth:} homotopy/wave effects, \texttt{Code}
+    mobject, \texttt{MarkupText}, \texttt{BarChart},
+    \texttt{SampleSpace}, and several composition utilities are missing
+    (Tables~\ref{tab:infra}).
+  \item \textbf{Authoring ergonomics:} Python's immediate feedback
+    (REPL, notebooks, quick \texttt{.animate} chains) beats Rust's
+    edit--compile cycle for exploratory work.
+  \item \textbf{Sound:} \texttt{add\_sound} and audio muxing absent.
+\end{itemize}
+
+\section{The honest one-liner}
+
+\rnim{} is \emph{faster and safer} on the 80\% of \manim{} that produces
+2D educational video; \manim{} remains the only choice for 3D, complex
+text, community knowledge, and anything requiring the full animation
+vocabulary. The radar in Figure~\ref{fig:radar} summarizes it: a solid
+interior with a missing 3D/Camera wedge.

@@ -1,0 +1,255 @@
+MANIM 0.18.0
+## Mobject subclasses (137):
+AbstractImageMobject : Mobject, object : (self, scale_to_resolution: 'int', pixel_array_dtype='uint8', resampling_algorithm=<Resampling.BICUBIC: 3>, **kwargs)
+Angle : VMobject, Mobject : (self, line1: 'Line', line2: 'Line', radius: 'float | None' = None, quadrant: 'Point2D' = (1, 1), other_angle: 'bool' = False, dot: 'bool' = False, dot_radius: 'float | None' = None, dot_distance: 'float' = 0.55, dot_color: 'ParsableManimColor' = ManimColor('#FFFFFF'), elbow: 'bool' = False, **kwargs) -> 'None'
+AnimatedBoundary : VGroup, VMobject : (self, vmobject, colors=[ManimColor('#29ABCA'), ManimColor('#9CDCEB'), ManimColor('#236B8E'), ManimColor('#736357')], max_stroke_width=3, cycle_rate=0.5, back_and_forth=True, draw_rate_func=<function smooth at 0x7d96cf6a1f30>, fade_rate_func=<function smooth at 0x7d96cf6a1f30>, **kwargs)
+AnnotationDot : Dot, Circle : (self, radius: 'float' = 0.10400000000000001, stroke_width: 'float' = 5, stroke_color: 'ParsableManimColor' = ManimColor('#FFFFFF'), fill_color: 'ParsableManimColor' = ManimColor('#58C4DD'), **kwargs) -> 'None'
+AnnularSector : Arc, TipableVMobject : (self, inner_radius: 'float' = 1, outer_radius: 'float' = 2, angle: 'float' = 1.5707963267948966, start_angle: 'float' = 0, fill_opacity: 'float' = 1, stroke_width: 'float' = 0, color: 'ParsableManimColor' = ManimColor('#FFFFFF'), **kwargs) -> 'None'
+Annulus : Circle, Arc : (self, inner_radius: 'float | None' = 1, outer_radius: 'float | None' = 2, fill_opacity: 'float' = 1, stroke_width: 'float' = 0, color: 'ParsableManimColor' = ManimColor('#FFFFFF'), mark_paths_closed: 'bool' = False, **kwargs) -> 'None'
+Arc : TipableVMobject, VMobject : (self, radius: 'float' = 1.0, start_angle: 'float' = 0, angle: 'float' = 1.5707963267948966, num_components: 'int' = 9, arc_center: 'Point3D' = array([0., 0., 0.]), **kwargs)
+ArcBetweenPoints : Arc, TipableVMobject : (self, start: 'Point3D', end: 'Point3D', angle: 'float' = 1.5707963267948966, radius: 'float' = None, **kwargs) -> 'None'
+ArcBrace : Brace, VMobjectFromSVGPath : (self, arc: 'Arc | None' = None, direction: 'Sequence[float]' = array([1., 0., 0.]), **kwargs)
+ArcPolygon : VMobject, Mobject : (self, *vertices: 'Point3D', angle: 'float' = 0.7853981633974483, radius: 'float | None' = None, arc_config: 'list[dict] | None' = None, **kwargs) -> 'None'
+ArcPolygonFromArcs : VMobject, Mobject : (self, *arcs: 'Arc | ArcBetweenPoints', **kwargs) -> 'None'
+Arrow : Line, TipableVMobject : (self, *args, stroke_width: 'float' = 6, buff: 'float' = 0.25, max_tip_length_to_length_ratio: 'float' = 0.25, max_stroke_width_to_length_ratio: 'float' = 5, **kwargs) -> 'None'
+Arrow3D : Line3D, Cylinder : (self, start: 'np.ndarray' = array([-1.,  0.,  0.]), end: 'np.ndarray' = array([1., 0., 0.]), thickness: 'float' = 0.02, height: 'float' = 0.3, base_radius: 'float' = 0.08, color: 'ParsableManimColor' = ManimColor('#FFFFFF'), **kwargs) -> 'None'
+ArrowCircleFilledTip : ArrowCircleTip, ArrowTip : (self, fill_opacity: 'float' = 1, stroke_width: 'float' = 0, **kwargs) -> 'None'
+ArrowCircleTip : ArrowTip, Circle : (self, fill_opacity: 'float' = 0, stroke_width: 'float' = 3, length: 'float' = 0.35, start_angle: 'float' = 3.141592653589793, **kwargs) -> 'None'
+ArrowSquareFilledTip : ArrowSquareTip, ArrowTip : (self, fill_opacity: 'float' = 1, stroke_width: 'float' = 0, **kwargs) -> 'None'
+ArrowSquareTip : ArrowTip, Square : (self, fill_opacity: 'float' = 0, stroke_width: 'float' = 3, length: 'float' = 0.35, start_angle: 'float' = 3.141592653589793, **kwargs) -> 'None'
+ArrowTip : VMobject, Mobject : (self, *args, **kwargs) -> 'None'
+ArrowTriangleFilledTip : ArrowTriangleTip, ArrowTip : (self, fill_opacity: 'float' = 1, stroke_width: 'float' = 0, **kwargs) -> 'None'
+ArrowTriangleTip : ArrowTip, Triangle : (self, fill_opacity: 'float' = 0, stroke_width: 'float' = 3, length: 'float' = 0.35, width: 'float' = 0.35, start_angle: 'float' = 3.141592653589793, **kwargs) -> 'None'
+ArrowVectorField : VectorField, VGroup : (self, func: 'Callable[[np.ndarray], np.ndarray]', color: 'ParsableManimColor | None' = None, color_scheme: 'Callable[[np.ndarray], float] | None' = None, min_color_scheme_value: 'float' = 0, max_color_scheme_value: 'float' = 2, colors: 'Sequence[ParsableManimColor]' = [ManimColor('#236B8E'), ManimColor('#83C167'), ManimColor('#FFFF00'), ManimColor('#FC6255')], x_range: 'Sequence[float]' = None, y_range: 'Sequence[float]' = None, z_range: 'Sequence[float]' = None, three_dimensions: 'bool' = False, length_func: 'Callable[[float], float]' = <function ArrowVectorField.<lambda> at 0x7d96cd912440>, opacity: 'float' = 1.0, vector_config: 'dict | None' = None, **kwargs)
+Axes : VGroup, VMobject : (self, x_range: 'Sequence[float] | None' = None, y_range: 'Sequence[float] | None' = None, x_length: 'float | None' = 12, y_length: 'float | None' = 6, axis_config: 'dict | None' = None, x_axis_config: 'dict | None' = None, y_axis_config: 'dict | None' = None, tips: 'bool' = True, **kwargs: 'Any') -> 'None'
+BackgroundRectangle : SurroundingRectangle, RoundedRectangle : (self, mobject: 'Mobject', color: 'ParsableManimColor | None' = None, stroke_width: 'float' = 0, stroke_opacity: 'float' = 0, fill_opacity: 'float' = 0.75, buff: 'float' = 0, **kwargs)
+BarChart : Axes, VGroup : (self, values: 'MutableSequence[float]', bar_names: 'Sequence[str] | None' = None, y_range: 'Sequence[float] | None' = None, x_length: 'float | None' = None, y_length: 'float | None' = None, bar_colors: 'Iterable[str]' = ['#003f5c', '#58508d', '#bc5090', '#ff6361', '#ffa600'], bar_width: 'float' = 0.6, bar_fill_opacity: 'float' = 0.7, bar_stroke_width: 'float' = 3, **kwargs)
+Brace : VMobjectFromSVGPath, VMobject : (self, mobject: 'Mobject', direction: 'Sequence[float] | None' = array([ 0., -1.,  0.]), buff=0.2, sharpness=2, stroke_width=0, fill_opacity=1.0, background_stroke_width=0, background_stroke_color=ManimColor('#000000'), **kwargs)
+BraceBetweenPoints : Brace, VMobjectFromSVGPath : (self, point_1: 'Sequence[float] | None', point_2: 'Sequence[float] | None', direction: 'Sequence[float] | None' = array([0., 0., 0.]), **kwargs)
+BraceLabel : VMobject, Mobject : (self, obj: 'Mobject', text: 'str', brace_direction: 'np.ndarray' = array([ 0., -1.,  0.]), label_constructor: 'type' = <class 'manim.mobject.text.tex_mobject.MathTex'>, font_size: 'float' = 48, buff: 'float' = 0.2, brace_config: 'dict | None' = None, **kwargs)
+BraceText : BraceLabel, VMobject : (self, obj, text, label_constructor=<class 'manim.mobject.text.tex_mobject.Tex'>, **kwargs)
+BulletedList : Tex, MathTex : (self, *items, buff=0.5, dot_scale_factor=2, tex_environment=None, **kwargs)
+Circle : Arc, TipableVMobject : (self, radius: 'float | None' = None, color: 'ParsableManimColor' = ManimColor('#FC6255'), **kwargs) -> 'None'
+Code : VGroup, VMobject : (self, file_name: 'str | os.PathLike | None' = None, code: 'str | None' = None, tab_width: 'int' = 3, line_spacing: 'float' = 0.3, font_size: 'float' = 24, font: 'str' = 'Monospace', stroke_width: 'float' = 0, margin: 'float' = 0.3, indentation_chars: 'str' = '    ', background: 'str' = 'rectangle', background_stroke_width: 'float' = 1, background_stroke_color: 'str' = ManimColor('#FFFFFF'), corner_radius: 'float' = 0.2, insert_line_no: 'bool' = True, line_no_from: 'int' = 1, line_no_buff: 'float' = 0.4, style: 'str' = 'vim', language: 'str | None' = None, generate_html_file: 'bool' = False, warn_missing_font: 'bool' = True, **kwargs)
+ComplexPlane : NumberPlane, Axes : (self, **kwargs: 'Any') -> 'None'
+ComplexValueTracker : ValueTracker, Mobject : (self, value=0, **kwargs)
+Cone : Surface, VGroup : (self, base_radius: 'float' = 1, height: 'float' = 1, direction: 'np.ndarray' = array([0., 0., 1.]), show_base: 'bool' = False, v_range: 'Sequence[float]' = [0, 6.283185307179586], u_min: 'float' = 0, checkerboard_colors: 'bool' = False, **kwargs: 'Any') -> 'None'
+Cross : VGroup, VMobject : (self, mobject: 'Mobject | None' = None, stroke_color: 'ParsableManimColor' = ManimColor('#FC6255'), stroke_width: 'float' = 6.0, scale_factor: 'float' = 1.0, **kwargs) -> 'None'
+Cube : VGroup, VMobject : (self, side_length: 'float' = 2, fill_opacity: 'float' = 0.75, fill_color: 'ParsableManimColor' = ManimColor('#58C4DD'), stroke_width: 'float' = 0, **kwargs) -> 'None'
+CubicBezier : VMobject, Mobject : (self, start_anchor: 'CubicBezierPoints', start_handle: 'CubicBezierPoints', end_handle: 'CubicBezierPoints', end_anchor: 'CubicBezierPoints', **kwargs) -> 'None'
+CurvedArrow : ArcBetweenPoints, Arc : (self, start_point: 'Point3D', end_point: 'Point3D', **kwargs) -> 'None'
+CurvedDoubleArrow : CurvedArrow, ArcBetweenPoints : (self, start_point: 'Point3D', end_point: 'Point3D', **kwargs) -> 'None'
+CurvesAsSubmobjects : VGroup, VMobject : (self, vmobject: 'VMobject', **kwargs) -> 'None'
+Cutout : VMobject, Mobject : (self, main_shape: 'VMobject', *mobjects: 'VMobject', **kwargs) -> 'None'
+Cylinder : Surface, VGroup : (self, radius: 'float' = 1, height: 'float' = 2, direction: 'np.ndarray' = array([0., 0., 1.]), v_range: 'Sequence[float]' = [0, 6.283185307179586], show_ends: 'bool' = True, resolution: 'Sequence[int]' = (24, 24), **kwargs) -> 'None'
+DashedLine : Line, TipableVMobject : (self, *args, dash_length: 'float' = 0.05, dashed_ratio: 'float' = 0.5, **kwargs) -> 'None'
+DashedVMobject : VMobject, Mobject : (self, vmobject: 'VMobject', num_dashes: 'int' = 15, dashed_ratio: 'float' = 0.5, dash_offset: 'float' = 0, color: 'ManimColor' = ManimColor('#FFFFFF'), equal_lengths: 'bool' = True, **kwargs) -> 'None'
+DecimalMatrix : Matrix, VMobject : (self, matrix: 'Iterable', element_to_mobject: 'Mobject' = <class 'manim.mobject.text.numbers.DecimalNumber'>, element_to_mobject_config: 'dict[str, Mobject]' = {'num_decimal_places': 1}, **kwargs)
+DecimalNumber : VMobject, Mobject : (self, number: 'float' = 0, num_decimal_places: 'int' = 2, mob_class: 'VMobject' = <class 'manim.mobject.text.tex_mobject.MathTex'>, include_sign: 'bool' = False, group_with_commas: 'bool' = True, digit_buff_per_font_unit: 'float' = 0.001, show_ellipsis: 'bool' = False, unit: 'str | None' = None, unit_buff_per_font_unit: 'float' = 0, include_background_rectangle: 'bool' = False, edge_to_fix: 'Sequence[float]' = array([-1.,  0.,  0.]), font_size: 'float' = 48, stroke_width: 'float' = 0, fill_opacity: 'float' = 1.0, **kwargs)
+DecimalTable : Table, VGroup : (self, table: 'Iterable[Iterable[float | str]]', element_to_mobject: 'Callable[[float | str], VMobject]' = <class 'manim.mobject.text.numbers.DecimalNumber'>, element_to_mobject_config: 'dict' = {'num_decimal_places': 1}, **kwargs)
+DiGraph : GenericGraph, VMobject : (self, vertices: 'list[Hashable]', edges: 'list[tuple[Hashable, Hashable]]', labels: 'bool | dict' = False, label_fill_color: 'str' = ManimColor('#000000'), layout: 'str | dict' = 'spring', layout_scale: 'float | tuple' = 2, layout_config: 'dict | None' = None, vertex_type: 'type[Mobject]' = <class 'manim.mobject.geometry.arc.Dot'>, vertex_config: 'dict | None' = None, vertex_mobjects: 'dict | None' = None, edge_type: 'type[Mobject]' = <class 'manim.mobject.geometry.line.Line'>, partitions: 'list[list[Hashable]] | None' = None, root_vertex: 'Hashable | None' = None, edge_config: 'dict | None' = None) -> 'None'
+Difference : _BooleanOps, VMobject : (self, subject: 'VMobject', clip: 'VMobject', **kwargs) -> 'None'
+Dodecahedron : Polyhedron, VGroup : (self, edge_length: 'float' = 1, **kwargs)
+Dot : Circle, Arc : (self, point: 'Point3D' = array([0., 0., 0.]), radius: 'float' = 0.08, stroke_width: 'float' = 0, fill_opacity: 'float' = 1.0, color: 'ParsableManimColor' = ManimColor('#FFFFFF'), **kwargs) -> 'None'
+Dot3D : Sphere, Surface : (self, point: 'list | np.ndarray' = array([0., 0., 0.]), radius: 'float' = 0.08, color: 'ParsableManimColor' = ManimColor('#FFFFFF'), resolution: 'tuple[int, int]' = (8, 8), **kwargs) -> 'None'
+DoubleArrow : Arrow, Line : (self, *args, **kwargs) -> 'None'
+Elbow : VMobject, Mobject : (self, width: 'float' = 0.2, angle: 'float' = 0, **kwargs) -> 'None'
+Ellipse : Circle, Arc : (self, width: 'float' = 2, height: 'float' = 1, **kwargs) -> 'None'
+Exclusion : _BooleanOps, VMobject : (self, subject: 'VMobject', clip: 'VMobject', **kwargs) -> 'None'
+FullScreenRectangle : ScreenRectangle, Rectangle : (self, **kwargs)
+FunctionGraph : ParametricFunction, VMobject : (self, function, x_range=None, color=ManimColor('#FFFF00'), **kwargs)
+Graph : GenericGraph, VMobject : (self, vertices: 'list[Hashable]', edges: 'list[tuple[Hashable, Hashable]]', labels: 'bool | dict' = False, label_fill_color: 'str' = ManimColor('#000000'), layout: 'str | dict' = 'spring', layout_scale: 'float | tuple' = 2, layout_config: 'dict | None' = None, vertex_type: 'type[Mobject]' = <class 'manim.mobject.geometry.arc.Dot'>, vertex_config: 'dict | None' = None, vertex_mobjects: 'dict | None' = None, edge_type: 'type[Mobject]' = <class 'manim.mobject.geometry.line.Line'>, partitions: 'list[list[Hashable]] | None' = None, root_vertex: 'Hashable | None' = None, edge_config: 'dict | None' = None) -> 'None'
+Group : Mobject, object : (self, *mobjects, **kwargs) -> 'None'
+Icosahedron : Polyhedron, VGroup : (self, edge_length: 'float' = 1, **kwargs)
+ImageMobject : AbstractImageMobject, Mobject : (self, filename_or_array, scale_to_resolution: 'int' = 1080, invert=False, image_mode='RGBA', **kwargs)
+ImageMobjectFromCamera : AbstractImageMobject, Mobject : (self, camera, default_display_frame_config=None, **kwargs)
+ImplicitFunction : VMobject, Mobject : (self, func: 'Callable[[float, float], float]', x_range: 'Sequence[float] | None' = None, y_range: 'Sequence[float] | None' = None, min_depth: 'int' = 5, max_quads: 'int' = 1500, use_smoothing: 'bool' = True, **kwargs)
+Integer : DecimalNumber, VMobject : (self, number=0, num_decimal_places=0, **kwargs)
+IntegerMatrix : Matrix, VMobject : (self, matrix: 'Iterable', element_to_mobject: 'Mobject' = <class 'manim.mobject.text.numbers.Integer'>, **kwargs)
+IntegerTable : Table, VGroup : (self, table: 'Iterable[Iterable[float | str]]', element_to_mobject: 'Callable[[float | str], VMobject]' = <class 'manim.mobject.text.numbers.Integer'>, **kwargs)
+Intersection : _BooleanOps, VMobject : (self, *vmobjects: 'VMobject', **kwargs) -> 'None'
+LabeledArrow : LabeledLine, Arrow : (self, *args, **kwargs) -> 'None'
+LabeledDot : Dot, Circle : (self, label: 'str | SingleStringMathTex | Text | Tex', radius: 'float | None' = None, **kwargs) -> 'None'
+LabeledLine : Line, TipableVMobject : (self, label: 'str | Tex | MathTex | Text', label_position: 'float' = 0.5, font_size: 'float' = 48, label_color: 'ParsableManimColor' = ManimColor('#FFFFFF'), label_frame: 'bool' = True, frame_fill_color: 'ParsableManimColor' = None, frame_fill_opacity: 'float' = 1, *args, **kwargs) -> 'None'
+Line : TipableVMobject, VMobject : (self, start: 'Point3D' = array([-1.,  0.,  0.]), end: 'Point3D' = array([1., 0., 0.]), buff: 'float' = 0, path_arc: 'float | None' = None, **kwargs) -> 'None'
+Line3D : Cylinder, Surface : (self, start: 'np.ndarray' = array([-1.,  0.,  0.]), end: 'np.ndarray' = array([1., 0., 0.]), thickness: 'float' = 0.02, color: 'ParsableManimColor | None' = None, **kwargs)
+ManimBanner : VGroup, VMobject : (self, dark_theme: 'bool' = True)
+MarkupText : SVGMobject, VMobject : (self, text: 'str', fill_opacity: 'float' = 1, stroke_width: 'float' = 0, color: 'ParsableManimColor | None' = None, font_size: 'float' = 48, line_spacing: 'int' = -1, font: 'str' = '', slant: 'str' = 'NORMAL', weight: 'str' = 'NORMAL', justify: 'bool' = False, gradient: 'tuple' = None, tab_width: 'int' = 4, height: 'int' = None, width: 'int' = None, should_center: 'bool' = True, disable_ligatures: 'bool' = False, warn_missing_font: 'bool' = True, **kwargs) -> 'None'
+MathTable : Table, VGroup : (self, table: 'Iterable[Iterable[float | str]]', element_to_mobject: 'Callable[[float | str], VMobject]' = <class 'manim.mobject.text.tex_mobject.MathTex'>, **kwargs)
+MathTex : SingleStringMathTex, SVGMobject : (self, *tex_strings, arg_separator: 'str' = ' ', substrings_to_isolate: 'Iterable[str] | None' = None, tex_to_color_map: 'dict[str, ManimColor]' = None, tex_environment: 'str' = 'align*', **kwargs)
+Matrix : VMobject, Mobject : (self, matrix: 'Iterable', v_buff: 'float' = 0.8, h_buff: 'float' = 1.3, bracket_h_buff: 'float' = 0.25, bracket_v_buff: 'float' = 0.25, add_background_rectangles_to_entries: 'bool' = False, include_background_rectangle: 'bool' = False, element_to_mobject: 'type[MathTex]' = <class 'manim.mobject.text.tex_mobject.MathTex'>, element_to_mobject_config: 'dict' = {}, element_alignment_corner: 'Sequence[float]' = array([ 1., -1.,  0.]), left_bracket: 'str' = '[', right_bracket: 'str' = ']', stretch_brackets: 'bool' = True, bracket_config: 'dict' = {}, **kwargs)
+Mobject1D : PMobject, Mobject : (self, density=10, **kwargs)
+Mobject2D : PMobject, Mobject : (self, density=25, **kwargs)
+MobjectMatrix : Matrix, VMobject : (self, matrix, element_to_mobject=<function MobjectMatrix.<lambda> at 0x7d96cda82b90>, **kwargs)
+MobjectTable : Table, VGroup : (self, table: 'Iterable[Iterable[VMobject]]', element_to_mobject: 'Callable[[VMobject], VMobject]' = <function MobjectTable.<lambda> at 0x7d96cda83e20>, **kwargs)
+NumberLine : Line, TipableVMobject : (self, x_range: 'Sequence[float] | None' = None, length: 'float | None' = None, unit_size: 'float' = 1, include_ticks: 'bool' = True, tick_size: 'float' = 0.1, numbers_with_elongated_ticks: 'Iterable[float] | None' = None, longer_tick_multiple: 'int' = 2, exclude_origin_tick: 'bool' = False, rotation: 'float' = 0, stroke_width: 'float' = 2.0, include_tip: 'bool' = False, tip_width: 'float' = 0.35, tip_height: 'float' = 0.35, tip_shape: 'type[ArrowTip] | None' = None, include_numbers: 'bool' = False, font_size: 'float' = 36, label_direction: 'Sequence[float]' = array([ 0., -1.,  0.]), label_constructor: 'VMobject' = <class 'manim.mobject.text.tex_mobject.MathTex'>, scaling: '_ScaleBase' = <manim.mobject.graphing.scale.LinearBase object at 0x7d96cda50d60>, line_to_number_buff: 'float' = 0.25, decimal_number_config: 'dict | None' = None, numbers_to_exclude: 'Iterable[float] | None' = None, numbers_to_include: 'Iterable[float] | None' = None, **kwargs)
+NumberPlane : Axes, VGroup : (self, x_range: 'Sequence[float] | None' = (-7.111111111111111, 7.111111111111111, 1), y_range: 'Sequence[float] | None' = (-4.0, 4.0, 1), x_length: 'float | None' = None, y_length: 'float | None' = None, background_line_style: 'dict[str, Any] | None' = None, faded_line_style: 'dict[str, Any] | None' = None, faded_line_ratio: 'int' = 1, make_smooth_after_applying_functions: 'bool' = True, **kwargs: 'dict[str, Any]')
+Octahedron : Polyhedron, VGroup : (self, edge_length: 'float' = 1, **kwargs)
+PGroup : PMobject, Mobject : (self, *pmobs, **kwargs)
+PMobject : Mobject, object : (self, stroke_width=4, **kwargs)
+Paragraph : VGroup, VMobject : (self, *text: 'Sequence[str]', line_spacing: 'float' = -1, alignment: 'str | None' = None, **kwargs) -> 'None'
+ParametricFunction : VMobject, Mobject : (self, function: 'Callable[[float, float], float]', t_range: 'Sequence[float] | None' = None, scaling: '_ScaleBase' = <manim.mobject.graphing.scale.LinearBase object at 0x7d96cda17d30>, dt: 'float' = 1e-08, discontinuities: 'Iterable[float] | None' = None, use_smoothing: 'bool' = True, use_vectorized: 'bool' = False, **kwargs)
+Point : PMobject, Mobject : (self, location=array([0., 0., 0.]), color=ManimColor('#000000'), **kwargs)
+PointCloudDot : Mobject1D, PMobject : (self, center=array([0., 0., 0.]), radius=2.0, stroke_width=2, density=10, color=ManimColor('#FFFF00'), **kwargs)
+PolarPlane : Axes, VGroup : (self, radius_max: 'float' = 4.0, size: 'float | None' = None, radius_step: 'float' = 1, azimuth_step: 'float | None' = None, azimuth_units: 'str | None' = 'PI radians', azimuth_compact_fraction: 'bool' = True, azimuth_offset: 'float' = 0, azimuth_direction: 'str' = 'CCW', azimuth_label_buff: 'float' = 0.1, azimuth_label_font_size: 'float' = 24, radius_config: 'dict[str, Any] | None' = None, background_line_style: 'dict[str, Any] | None' = None, faded_line_style: 'dict[str, Any] | None' = None, faded_line_ratio: 'int' = 1, make_smooth_after_applying_functions: 'bool' = True, **kwargs: 'Any') -> 'None'
+Polygon : Polygram, VMobject : (self, *vertices: 'Point3D', **kwargs) -> 'None'
+Polygram : VMobject, Mobject : (self, *vertex_groups: 'Point3D', color: 'ParsableManimColor' = ManimColor('#58C4DD'), **kwargs)
+Polyhedron : VGroup, VMobject : (self, vertex_coords: 'list[list[float] | np.ndarray]', faces_list: 'list[list[int]]', faces_config: 'dict[str, str | int | float | bool]' = {}, graph_config: 'dict[str, str | int | float | bool]' = {})
+Prism : Cube, VGroup : (self, dimensions: 'tuple[float, float, float] | np.ndarray' = [3, 2, 1], **kwargs) -> 'None'
+Rectangle : Polygon, Polygram : (self, color: 'ParsableManimColor' = ManimColor('#FFFFFF'), height: 'float' = 2.0, width: 'float' = 4.0, grid_xstep: 'float | None' = None, grid_ystep: 'float | None' = None, mark_paths_closed: 'bool' = True, close_new_points: 'bool' = True, **kwargs)
+RegularPolygon : RegularPolygram, Polygram : (self, n: 'int' = 6, **kwargs) -> 'None'
+RegularPolygram : Polygram, VMobject : (self, num_vertices: 'int', *, density: 'int' = 2, radius: 'float' = 1, start_angle: 'float | None' = None, **kwargs) -> 'None'
+RightAngle : Angle, VMobject : (self, line1: 'Line', line2: 'Line', length: 'float | None' = None, **kwargs) -> 'None'
+RoundedRectangle : Rectangle, Polygon : (self, corner_radius: 'float | list[float]' = 0.5, **kwargs)
+SVGMobject : VMobject, Mobject : (self, file_name: 'str | os.PathLike | None' = None, should_center: 'bool' = True, height: 'float | None' = 2, width: 'float | None' = None, color: 'str | None' = None, opacity: 'float | None' = None, fill_color: 'str | None' = None, fill_opacity: 'float | None' = None, stroke_color: 'str | None' = None, stroke_opacity: 'float | None' = None, stroke_width: 'float | None' = None, svg_default: 'dict | None' = None, path_string_config: 'dict | None' = None, use_svg_cache: 'bool' = True, **kwargs)
+SampleSpace : Rectangle, Polygon : (self, height=3, width=3, fill_color=ManimColor('#444444'), fill_opacity=1, stroke_width=0.5, stroke_color=ManimColor('#BBBBBB'), default_label_scale_val=1)
+ScreenRectangle : Rectangle, Polygon : (self, aspect_ratio=1.7777777777777777, height=4, **kwargs)
+Sector : AnnularSector, Arc : (self, outer_radius: 'float' = 1, inner_radius: 'float' = 0, **kwargs) -> 'None'
+SingleStringMathTex : SVGMobject, VMobject : (self, tex_string: 'str', stroke_width: 'float' = 0, should_center: 'bool' = True, height: 'float | None' = None, organize_left_to_right: 'bool' = False, tex_environment: 'str' = 'align*', tex_template: 'TexTemplate | None' = None, font_size: 'float' = 48, **kwargs)
+Sphere : Surface, VGroup : (self, center: 'Point3D' = array([0., 0., 0.]), radius: 'float' = 1, resolution: 'Sequence[int] | None' = None, u_range: 'Sequence[float]' = (0, 6.283185307179586), v_range: 'Sequence[float]' = (0, 3.141592653589793), **kwargs) -> 'None'
+Square : Rectangle, Polygon : (self, side_length: 'float' = 2.0, **kwargs) -> 'None'
+Star : Polygon, Polygram : (self, n: 'int' = 5, *, outer_radius: 'float' = 1, inner_radius: 'float | None' = None, density: 'int' = 2, start_angle: 'float | None' = 1.5707963267948966, **kwargs) -> 'None'
+StealthTip : ArrowTip, VMobject : (self, fill_opacity=1, stroke_width=3, length=0.175, start_angle=3.141592653589793, **kwargs)
+StreamLines : VectorField, VGroup : (self, func: 'Callable[[np.ndarray], np.ndarray]', color: 'ParsableManimColor | None' = None, color_scheme: 'Callable[[np.ndarray], float] | None' = None, min_color_scheme_value: 'float' = 0, max_color_scheme_value: 'float' = 2, colors: 'Sequence[ParsableManimColor]' = [ManimColor('#236B8E'), ManimColor('#83C167'), ManimColor('#FFFF00'), ManimColor('#FC6255')], x_range: 'Sequence[float]' = None, y_range: 'Sequence[float]' = None, z_range: 'Sequence[float]' = None, three_dimensions: 'bool' = False, noise_factor: 'float | None' = None, n_repeats=1, dt=0.05, virtual_time=3, max_anchors_per_line=100, padding=3, stroke_width=1, opacity=1, **kwargs)
+Surface : VGroup, VMobject : (self, func: 'Callable[[float, float], np.ndarray]', u_range: 'Sequence[float]' = [0, 1], v_range: 'Sequence[float]' = [0, 1], resolution: 'Sequence[int]' = 32, surface_piece_config: 'dict' = {}, fill_color: 'ParsableManimColor' = ManimColor('#29ABCA'), fill_opacity: 'float' = 1.0, checkerboard_colors: 'Sequence[ParsableManimColor] | bool' = [ManimColor('#29ABCA'), ManimColor('#236B8E')], stroke_color: 'ParsableManimColor' = ManimColor('#BBBBBB'), stroke_width: 'float' = 0.5, should_make_jagged: 'bool' = False, pre_function_handle_to_anchor_scale_factor: 'float' = 1e-05, **kwargs: 'Any') -> 'None'
+SurroundingRectangle : RoundedRectangle, Rectangle : (self, mobject: 'Mobject', color: 'ParsableManimColor' = ManimColor('#FFFF00'), buff: 'float' = 0.1, corner_radius: 'float' = 0.0, **kwargs) -> 'None'
+Table : VGroup, VMobject : (self, table: 'Iterable[Iterable[float | str | VMobject]]', row_labels: 'Iterable[VMobject] | None' = None, col_labels: 'Iterable[VMobject] | None' = None, top_left_entry: 'VMobject | None' = None, v_buff: 'float' = 0.8, h_buff: 'float' = 1.3, include_outer_lines: 'bool' = False, add_background_rectangles_to_entries: 'bool' = False, entries_background_color: 'ParsableManimColor' = ManimColor('#000000'), include_background_rectangle: 'bool' = False, background_rectangle_color: 'ParsableManimColor' = ManimColor('#000000'), element_to_mobject: 'Callable[[float | str | VMobject], VMobject]' = <class 'manim.mobject.text.text_mobject.Paragraph'>, element_to_mobject_config: 'dict' = {}, arrange_in_grid_config: 'dict' = {}, line_config: 'dict' = {}, **kwargs)
+TangentLine : Line, TipableVMobject : (self, vmob: 'VMobject', alpha: 'float', length: 'float' = 1, d_alpha: 'float' = 1e-06, **kwargs) -> 'None'
+Tetrahedron : Polyhedron, VGroup : (self, edge_length: 'float' = 1, **kwargs)
+Tex : MathTex, SingleStringMathTex : (self, *tex_strings, arg_separator='', tex_environment='center', **kwargs)
+Text : SVGMobject, VMobject : (self, text: 'str', fill_opacity: 'float' = 1.0, stroke_width: 'float' = 0, color: 'ParsableManimColor | None' = None, font_size: 'float' = 48, line_spacing: 'float' = -1, font: 'str' = '', slant: 'str' = 'NORMAL', weight: 'str' = 'NORMAL', t2c: 'dict[str, str]' = None, t2f: 'dict[str, str]' = None, t2g: 'dict[str, tuple]' = None, t2s: 'dict[str, str]' = None, t2w: 'dict[str, str]' = None, gradient: 'tuple' = None, tab_width: 'int' = 4, warn_missing_font: 'bool' = True, height: 'float' = None, width: 'float' = None, should_center: 'bool' = True, disable_ligatures: 'bool' = False, **kwargs) -> 'None'
+ThreeDAxes : Axes, VGroup : (self, x_range: 'Sequence[float] | None' = (-6, 6, 1), y_range: 'Sequence[float] | None' = (-5, 5, 1), z_range: 'Sequence[float] | None' = (-4, 4, 1), x_length: 'float | None' = 10.5, y_length: 'float | None' = 10.5, z_length: 'float | None' = 6.5, z_axis_config: 'dict[str, Any] | None' = None, z_normal: 'Vector3' = array([ 0., -1.,  0.]), num_axis_pieces: 'int' = 20, light_source: 'Sequence[float]' = array([-7., -9., 10.]), depth=None, gloss=0.5, **kwargs: 'dict[str, Any]') -> 'None'
+ThreeDVMobject : VMobject, Mobject : (self, shade_in_3d: 'bool' = True, **kwargs)
+TipableVMobject : VMobject, Mobject : (self, tip_length: 'float' = 0.35, normal_vector: 'Vector' = array([0., 0., 1.]), tip_style: 'dict' = {}, **kwargs) -> 'None'
+Title : Tex, MathTex : (self, *text_parts, include_underline=True, match_underline_width_to_text=False, underline_buff=0.25, **kwargs)
+Torus : Surface, VGroup : (self, major_radius: 'float' = 3, minor_radius: 'float' = 1, u_range: 'Sequence[float]' = (0, 6.283185307179586), v_range: 'Sequence[float]' = (0, 6.283185307179586), resolution: 'tuple[int, int] | None' = None, **kwargs) -> 'None'
+TracedPath : VMobject, Mobject : (self, traced_point_func: 'Callable', stroke_width: 'float' = 2, stroke_color: 'ParsableManimColor | None' = ManimColor('#FFFFFF'), dissipating_time: 'float | None' = None, **kwargs)
+Triangle : RegularPolygon, RegularPolygram : (self, **kwargs) -> 'None'
+Underline : Line, TipableVMobject : (self, mobject: 'Mobject', buff: 'float' = 0.1, **kwargs) -> 'None'
+Union : _BooleanOps, VMobject : (self, *vmobjects: 'VMobject', **kwargs) -> 'None'
+UnitInterval : NumberLine, Line : (self, unit_size=10, numbers_with_elongated_ticks=None, decimal_number_config=None, **kwargs)
+VDict : VMobject, Mobject : (self, mapping_or_iterable: 'Mapping[Hashable, VMobject] | Iterable[tuple[Hashable, VMobject]]' = {}, show_keys: 'bool' = False, **kwargs) -> 'None'
+VGroup : VMobject, Mobject : (self, *vmobjects, **kwargs)
+VMobject : Mobject, object : (self, fill_color: 'ParsableManimColor | None' = None, fill_opacity: 'float' = 0.0, stroke_color: 'ParsableManimColor | None' = None, stroke_opacity: 'float' = 1.0, stroke_width: 'float' = 4, background_stroke_color: 'ParsableManimColor | None' = ManimColor('#000000'), background_stroke_opacity: 'float' = 1.0, background_stroke_width: 'float' = 0, sheen_factor: 'float' = 0.0, joint_type: 'LineJointType | None' = None, sheen_direction: 'Vector3' = array([-1.,  1.,  0.]), close_new_points: 'bool' = False, pre_function_handle_to_anchor_scale_factor: 'float' = 0.01, make_smooth_after_applying_functions: 'bool' = False, background_image: 'Image | str | None' = None, shade_in_3d: 'bool' = False, tolerance_for_point_equality: 'float' = 1e-06, n_points_per_cubic_curve: 'int' = 4, **kwargs)
+VMobjectFromSVGPath : VMobject, Mobject : (self, path_obj: 'se.Path', long_lines: 'bool' = False, should_subdivide_sharp_curves: 'bool' = False, should_remove_null_curves: 'bool' = False, **kwargs)
+ValueTracker : Mobject, object : (self, value=0, **kwargs)
+Variable : VMobject, Mobject : (self, var: 'float', label: 'str | Tex | MathTex | Text | SingleStringMathTex', var_type: 'DecimalNumber | Integer' = <class 'manim.mobject.text.numbers.DecimalNumber'>, num_decimal_places: 'int' = 2, **kwargs)
+Vector : Arrow, Line : (self, direction: 'Vector' = array([1., 0., 0.]), buff: 'float' = 0, **kwargs) -> 'None'
+VectorField : VGroup, VMobject : (self, func: 'Callable[[np.ndarray], np.ndarray]', color: 'ParsableManimColor | None' = None, color_scheme: 'Callable[[np.ndarray], float] | None' = None, min_color_scheme_value: 'float' = 0, max_color_scheme_value: 'float' = 2, colors: 'Sequence[ParsableManimColor]' = [ManimColor('#236B8E'), ManimColor('#83C167'), ManimColor('#FFFF00'), ManimColor('#FC6255')], **kwargs)
+VectorizedPoint : VMobject, Mobject : (self, location: 'Point3D' = array([0., 0., 0.]), color: 'ManimColor' = ManimColor('#000000'), fill_opacity: 'float' = 0, stroke_width: 'float' = 0, artificial_width: 'float' = 0.01, artificial_height: 'float' = 0.01, **kwargs) -> 'None'
+
+## Animation subclasses (70):
+AddTextLetterByLetter : ShowIncreasingSubsets, Animation : (self, text: 'Text', suspend_mobject_updating: 'bool' = False, int_func: 'Callable[[np.ndarray], np.ndarray]' = <ufunc 'ceil'>, rate_func: 'Callable[[float], float]' = <function linear at 0x7d96cf6a1e10>, time_per_char: 'float' = 0.1, run_time: 'float | None' = None, reverse_rate_function=False, introducer=True, **kwargs) -> 'None'
+AddTextWordByWord : Succession, AnimationGroup : (self, text_mobject: 'Text', run_time: 'float' = None, time_per_char: 'float' = 0.06, **kwargs) -> 'None'
+AnimationGroup : Animation, object : (self, *animations: 'Animation', group: 'Group | VGroup | OpenGLGroup | OpenGLVGroup' = None, run_time: 'float | None' = None, rate_func: 'Callable[[float], float]' = <function linear at 0x7d96cf6a1e10>, lag_ratio: 'float' = 0, **kwargs) -> 'None'
+ApplyComplexFunction : ApplyMethod, Transform : (self, function: 'types.MethodType', mobject: 'Mobject', **kwargs) -> 'None'
+ApplyFunction : Transform, Animation : (self, function: 'types.MethodType', mobject: 'Mobject', **kwargs) -> 'None'
+ApplyMatrix : ApplyPointwiseFunction, ApplyMethod : (self, matrix: 'np.ndarray', mobject: 'Mobject', about_point: 'np.ndarray' = array([0., 0., 0.]), **kwargs) -> 'None'
+ApplyMethod : Transform, Animation : (self, method: 'Callable', *args, **kwargs) -> 'None'
+ApplyPointwiseFunction : ApplyMethod, Transform : (self, function: 'types.MethodType', mobject: 'Mobject', run_time: 'float' = 3.0, **kwargs) -> 'None'
+ApplyPointwiseFunctionToCenter : ApplyPointwiseFunction, ApplyMethod : (self, function: 'types.MethodType', mobject: 'Mobject', **kwargs) -> 'None'
+ApplyWave : Homotopy, Animation : (self, mobject: 'Mobject', direction: numpy.ndarray = array([0., 1., 0.]), amplitude: float = 0.2, wave_func: Callable[[float], float] = <function smooth at 0x7d96cf6a1f30>, time_width: float = 1, ripples: int = 1, run_time: float = 2, **kwargs) -> None
+Broadcast : LaggedStart, AnimationGroup : (self, mobject, focal_point: 'Sequence[float]' = array([0., 0., 0.]), n_mobs: 'int' = 5, initial_opacity: 'float' = 1, final_opacity: 'float' = 0, initial_width: 'float' = 0.0, remover: 'bool' = True, lag_ratio: 'float' = 0.2, run_time: 'float' = 3, **kwargs: 'Any')
+ChangeDecimalToValue : ChangingDecimal, Animation : (self, decimal_mob: 'DecimalNumber', target_number: 'int', **kwargs) -> 'None'
+ChangeSpeed : Animation, object : (self, anim: 'Animation | _AnimationBuilder', speedinfo: 'dict[float, float]', rate_func: 'Callable[[float], float] | None' = None, affects_speed_updaters: 'bool' = True, **kwargs) -> 'None'
+ChangingDecimal : Animation, object : (self, decimal_mob: 'DecimalNumber', number_update_func: 'typing.Callable[[float], float]', suspend_mobject_updating: 'bool | None' = False, **kwargs) -> 'None'
+Circumscribe : Succession, AnimationGroup : (self, mobject: manim.mobject.mobject.Mobject, shape: Type = <class 'manim.mobject.geometry.polygram.Rectangle'>, fade_in=False, fade_out=False, time_width=0.3, buff: float = 0.1, color: Union[manim.utils.color.core.ManimColor, int, str, Tuple[int, int, int], Tuple[float, float, float], Tuple[int, int, int, int], Tuple[float, float, float, float], numpy.ndarray[tuple[int, ...], numpy.dtype[numpy.int64]], numpy.ndarray[tuple[int, ...], numpy.dtype[numpy.float64]]] = ManimColor('#FFFF00'), run_time=1, stroke_width=4, **kwargs)
+ClockwiseTransform : Transform, Animation : (self, mobject: 'Mobject', target_mobject: 'Mobject', path_arc: 'float' = -3.141592653589793, **kwargs) -> 'None'
+ComplexHomotopy : Homotopy, Animation : (self, complex_homotopy: 'Callable[[complex], float]', mobject: 'Mobject', **kwargs) -> 'None'
+CounterclockwiseTransform : Transform, Animation : (self, mobject: 'Mobject', target_mobject: 'Mobject', path_arc: 'float' = 3.141592653589793, **kwargs) -> 'None'
+Create : ShowPartial, Animation : (self, mobject: 'VMobject | OpenGLVMobject | OpenGLSurface', lag_ratio: 'float' = 1.0, introducer: 'bool' = True, **kwargs) -> 'None'
+CyclicReplace : Transform, Animation : (self, *mobjects: 'Mobject', path_arc: 'float' = 1.5707963267948966, **kwargs) -> 'None'
+DrawBorderThenFill : Animation, object : (self, vmobject: 'VMobject | OpenGLVMobject', run_time: 'float' = 2, rate_func: 'Callable[[float], float]' = <function double_smooth at 0x7d96cf6a2560>, stroke_width: 'float' = 2, stroke_color: 'str' = None, draw_border_animation_config: 'dict' = {}, fill_animation_config: 'dict' = {}, introducer: 'bool' = True, **kwargs) -> 'None'
+FadeIn : _Fade, Transform : (self, *mobjects: 'Mobject', **kwargs) -> 'None'
+FadeOut : _Fade, Transform : (self, *mobjects: 'Mobject', **kwargs) -> 'None'
+FadeToColor : ApplyMethod, Transform : (self, mobject: 'Mobject', color: 'str', **kwargs) -> 'None'
+FadeTransform : Transform, Animation : (self, mobject, target_mobject, stretch=True, dim_to_match=1, **kwargs)
+FadeTransformPieces : FadeTransform, Transform : (self, mobject, target_mobject, stretch=True, dim_to_match=1, **kwargs)
+Flash : AnimationGroup, Animation : (self, point: Union[numpy.ndarray, manim.mobject.mobject.Mobject], line_length: float = 0.2, num_lines: int = 12, flash_radius: float = 0.1, line_stroke_width: int = 3, color: str = ManimColor('#FFFF00'), time_width: float = 1, run_time: float = 1.0, **kwargs) -> None
+FocusOn : Transform, Animation : (self, focus_point: Union[numpy.ndarray, manim.mobject.mobject.Mobject], opacity: float = 0.2, color: str = ManimColor('#888888'), run_time: float = 2, **kwargs) -> None
+GrowArrow : GrowFromPoint, Transform : (self, arrow: 'Arrow', point_color: 'str' = None, **kwargs) -> 'None'
+GrowFromCenter : GrowFromPoint, Transform : (self, mobject: 'Mobject', point_color: 'str' = None, **kwargs) -> 'None'
+GrowFromEdge : GrowFromPoint, Transform : (self, mobject: 'Mobject', edge: 'np.ndarray', point_color: 'str' = None, **kwargs) -> 'None'
+GrowFromPoint : Transform, Animation : (self, mobject: 'Mobject', point: 'np.ndarray', point_color: 'str' = None, **kwargs) -> 'None'
+Homotopy : Animation, object : (self, homotopy: 'Callable[[float, float, float, float], tuple[float, float, float]]', mobject: 'Mobject', run_time: 'float' = 3, apply_function_kwargs: 'dict[str, Any] | None' = None, **kwargs) -> 'None'
+Indicate : Transform, Animation : (self, mobject: 'Mobject', scale_factor: float = 1.2, color: str = ManimColor('#FFFF00'), rate_func: Callable[[float, Optional[float]], numpy.ndarray] = <function there_and_back at 0x7d96cf6a2680>, **kwargs) -> None
+LaggedStart : AnimationGroup, Animation : (self, *animations: 'Animation', lag_ratio: 'float' = 0.05, **kwargs)
+LaggedStartMap : LaggedStart, AnimationGroup : (self, AnimationClass: 'Callable[..., Animation]', mobject: 'Mobject', arg_creator: 'Callable[[Mobject], str]' = None, run_time: 'float' = 2, **kwargs) -> 'None'
+MaintainPositionRelativeTo : Animation, object : (self, mobject: 'Mobject', tracked_mobject: 'Mobject', **kwargs) -> 'None'
+MoveAlongPath : Animation, object : (self, mobject: 'Mobject', path: 'VMobject', suspend_mobject_updating: 'bool | None' = False, **kwargs) -> 'None'
+MoveToTarget : Transform, Animation : (self, mobject: 'Mobject', **kwargs) -> 'None'
+PhaseFlow : Animation, object : (self, function: 'Callable[[np.ndarray], np.ndarray]', mobject: 'Mobject', virtual_time: 'float' = 1, suspend_mobject_updating: 'bool' = False, rate_func: 'Callable[[float], float]' = <function linear at 0x7d96cf6a1e10>, **kwargs) -> 'None'
+RemoveTextLetterByLetter : AddTextLetterByLetter, ShowIncreasingSubsets : (self, text: 'Text', suspend_mobject_updating: 'bool' = False, int_func: 'Callable[[np.ndarray], np.ndarray]' = <ufunc 'ceil'>, rate_func: 'Callable[[float], float]' = <function linear at 0x7d96cf6a1e10>, time_per_char: 'float' = 0.1, run_time: 'float | None' = None, reverse_rate_function=True, introducer=False, remover=True, **kwargs) -> 'None'
+ReplacementTransform : Transform, Animation : (self, mobject: 'Mobject', target_mobject: 'Mobject', **kwargs) -> 'None'
+Restore : ApplyMethod, Transform : (self, mobject: 'Mobject', **kwargs) -> 'None'
+Rotate : Transform, Animation : (self, mobject: 'Mobject', angle: 'float' = 3.141592653589793, axis: 'np.ndarray' = array([0., 0., 1.]), about_point: 'Sequence[float] | None' = None, about_edge: 'Sequence[float] | None' = None, **kwargs) -> 'None'
+Rotating : Animation, object : (self, mobject: 'Mobject', axis: 'np.ndarray' = array([0., 0., 1.]), radians: 'np.ndarray' = 6.283185307179586, about_point: 'np.ndarray | None' = None, about_edge: 'np.ndarray | None' = None, run_time: 'float' = 5, rate_func: 'Callable[[float], float]' = <function linear at 0x7d96cf6a1e10>, **kwargs) -> 'None'
+ScaleInPlace : ApplyMethod, Transform : (self, mobject: 'Mobject', scale_factor: 'float', **kwargs) -> 'None'
+ShowCreationThenFadeOut : Succession, AnimationGroup : (self, mobject: 'Mobject', remover: bool = True, **kwargs) -> None
+ShowIncreasingSubsets : Animation, object : (self, group: 'Mobject', suspend_mobject_updating: 'bool' = False, int_func: 'Callable[[np.ndarray], np.ndarray]' = <ufunc 'floor'>, reverse_rate_function=False, **kwargs) -> 'None'
+ShowPartial : Animation, object : (self, mobject: 'VMobject | OpenGLVMobject | OpenGLSurface | None', **kwargs)
+ShowPassingFlash : ShowPartial, Animation : (self, mobject: 'VMobject', time_width: float = 0.1, **kwargs) -> None
+ShowPassingFlashWithThinningStrokeWidth : AnimationGroup, Animation : (self, vmobject, n_segments=10, time_width=0.1, remover=True, **kwargs)
+ShowSubmobjectsOneByOne : ShowIncreasingSubsets, Animation : (self, group: 'Iterable[Mobject]', int_func: 'Callable[[np.ndarray], np.ndarray]' = <ufunc 'ceil'>, **kwargs) -> 'None'
+ShrinkToCenter : ScaleInPlace, ApplyMethod : (self, mobject: 'Mobject', **kwargs) -> 'None'
+SmoothedVectorizedHomotopy : Homotopy, Animation : (self, homotopy: 'Callable[[float, float, float, float], tuple[float, float, float]]', mobject: 'Mobject', run_time: 'float' = 3, apply_function_kwargs: 'dict[str, Any] | None' = None, **kwargs) -> 'None'
+SpinInFromNothing : GrowFromCenter, GrowFromPoint : (self, mobject: 'Mobject', angle: 'float' = 1.5707963267948966, point_color: 'str' = None, **kwargs) -> 'None'
+SpiralIn : Animation, object : (self, shapes: 'Mobject', scale_factor: 'float' = 8, fade_in_fraction=0.3, **kwargs) -> 'None'
+Succession : AnimationGroup, Animation : (self, *animations: 'Animation', lag_ratio: 'float' = 1, **kwargs) -> 'None'
+Swap : CyclicReplace, Transform : (self, *mobjects: 'Mobject', path_arc: 'float' = 1.5707963267948966, **kwargs) -> 'None'
+Transform : Animation, object : (self, mobject: 'Mobject | None', target_mobject: 'Mobject | None' = None, path_func: 'Callable | None' = None, path_arc: 'float' = 0, path_arc_axis: 'np.ndarray' = array([0., 0., 1.]), path_arc_centers: 'np.ndarray' = None, replace_mobject_with_target_in_scene: 'bool' = False, **kwargs) -> 'None'
+TransformAnimations : Transform, Animation : (self, start_anim: 'Animation', end_anim: 'Animation', rate_func: 'Callable' = <function squish_rate_func.<locals>.result at 0x7d96cef7ecb0>, **kwargs) -> 'None'
+TransformFromCopy : Transform, Animation : (self, mobject: 'Mobject', target_mobject: 'Mobject', **kwargs) -> 'None'
+TransformMatchingShapes : TransformMatchingAbstractBase, AnimationGroup : (self, mobject: 'Mobject', target_mobject: 'Mobject', transform_mismatches: 'bool' = False, fade_transform_mismatches: 'bool' = False, key_map: 'dict | None' = None, **kwargs)
+TransformMatchingTex : TransformMatchingAbstractBase, AnimationGroup : (self, mobject: 'Mobject', target_mobject: 'Mobject', transform_mismatches: 'bool' = False, fade_transform_mismatches: 'bool' = False, key_map: 'dict | None' = None, **kwargs)
+Uncreate : Create, ShowPartial : (self, mobject: 'VMobject | OpenGLVMobject', reverse_rate_function: 'bool' = True, remover: 'bool' = True, **kwargs) -> 'None'
+Unwrite : Write, DrawBorderThenFill : (self, vmobject: 'VMobject', rate_func: 'Callable[[float], float]' = <function linear at 0x7d96cf6a1e10>, reverse: 'bool' = True, **kwargs) -> 'None'
+UpdateFromAlphaFunc : UpdateFromFunc, Animation : (self, mobject: 'Mobject', update_function: 'typing.Callable[[Mobject], typing.Any]', suspend_mobject_updating: 'bool' = False, **kwargs) -> 'None'
+UpdateFromFunc : Animation, object : (self, mobject: 'Mobject', update_function: 'typing.Callable[[Mobject], typing.Any]', suspend_mobject_updating: 'bool' = False, **kwargs) -> 'None'
+Wait : Animation, object : (self, run_time: 'float' = 1, stop_condition: 'Callable[[], bool] | None' = None, frozen_frame: 'bool | None' = None, rate_func: 'Callable[[float], float]' = <function linear at 0x7d96cf6a1e10>, **kwargs)
+Wiggle : Animation, object : (self, mobject: 'Mobject', scale_value: float = 1.1, rotation_angle: float = 0.06283185307179587, n_wiggles: int = 6, scale_about_point: Optional[numpy.ndarray] = None, rotate_about_point: Optional[numpy.ndarray] = None, run_time: float = 2, **kwargs) -> None
+Write : DrawBorderThenFill, Animation : (self, vmobject: 'VMobject | OpenGLVMobject', rate_func: 'Callable[[float], float]' = <function linear at 0x7d96cf6a1e10>, reverse: 'bool' = False, **kwargs) -> 'None'
+
+## Other public names (42):
+Animation : type
+BackgroundColoredVMobjectDisplayer : type
+CairoRenderer : type
+Camera : type
+CoordinateSystem : type
+DefaultSectionType : EnumMeta
+DictAsObject : type
+DotCloud : type
+EndSceneEarlyException : type
+Enum : EnumMeta
+LineJointType : EnumMeta
+LinearBase : type
+LinearTransformationScene : type
+LogBase : type
+ManimColor : type
+ManimColorDType : type
+ManimMagic : MetaHasTraits
+MappingCamera : type
+Mobject : type
+MovingCamera : type
+MovingCameraScene : type
+MultiCamera : type
+OldMultiCamera : type
+OpenGLPGroup : type
+OpenGLPMPoint : type
+OpenGLPMobject : type
+Path : type
+RendererType : EnumMeta
+Scene : type
+SceneFileWriter : type
+Section : type
+SpecialThreeDScene : type
+SplitScreenCamera : type
+TexFontTemplates : type
+TexTemplate : type
+TexTemplateFromFile : type
+TexTemplateLibrary : type
+ThreeDCamera : type
+ThreeDScene : type
+TrueDot : type
+VectorScene : type
+ZoomedScene : type

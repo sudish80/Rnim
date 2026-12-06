@@ -1,0 +1,194 @@
+\chapter{API surface comparison}
+\label{sec:api}
+
+\section{The inventory}
+
+Two automated dumps back this chapter (Appendix~\ref{sec:api-appendix}):
+
+\begin{itemize}
+  \item \texttt{manim\_api\_dump.py} introspects \manim{} 0.18.0 and
+    writes every public \texttt{Mobject} and \texttt{Animation} subclass
+    with its \texttt{\_\_init\_\_} signature: 137 + 70 classes.
+  \item \texttt{rnim\_api\_dump.sh} greps the public module sources of
+    the 11 \rnim{} crates for exported structs, enums and functions.
+\end{itemize}
+
+The headline numbers: \manim{} exposes 137 mobject classes and 70
+animation classes; \rnim{} exposes roughly 60 mobject constructors across
+geometry, text, math and graphing, and 30+ animation constructors grouped
+into the families of Table~\ref{tab:infra}. \manim{}'s API is bigger
+mostly through \emph{variant classes} (arrow tips, 3D surfaces) that
+\rnim{} folds into options or omits.
+
+\section{Signature style}
+
+\manim{} uses one mega-constructor per class with \texttt{**kwargs}
+plumbing; \rnim{} uses structs + builders. Three representative
+translations:
+
+\noindent\par
+  \par\noindent\begin{minipage}[t]{0.485\textwidth}
+    \begin{block}{\manim{}}
+      \begin{lstlisting}[language=Python, style=pytight]
+MathTex(
+    r"\int_0^2 e^{x}\,dx",
+    "=",
+    r"e^2 - 1",
+    substrings_to_isolate=None,
+    tex_to_color_map={"=": RED},
+    font_size=48,
+)
+      \end{lstlisting}
+    \end{block}
+  \end{minipage}
+  \par\noindent\begin{minipage}[t]{0.485\textwidth}
+    \begin{block}{\rnim{}}
+      \begin{lstlisting}[language=rust, style=rtight]
+MathTex::with(
+    MathTexOptions {
+        parts: &[
+            r"\int_0^2 e^{x}\,dx",
+            "=",
+            r"e^2 - 1",
+        ],
+        isolate: &[],
+        color_map: &[("=", RED)],
+        ..MathTexOptions::default()
+    },
+)
+      \end{lstlisting}
+    \end{block}
+  \end{minipage}
+\par\vspace{6pt}
+
+\noindent\par
+  \par\noindent\begin{minipage}[t]{0.485\textwidth}
+    \begin{block}{\manim{}}
+      \begin{lstlisting}[language=Python, style=pytight]
+axes = Axes(
+    x_range=[0, 10, 1],
+    y_range=[0, 100, 10],
+    x_length=9.2,
+    y_length=5.6,
+    axis_config={
+        "font_size": 36,
+    },
+)
+curve = axes.plot(
+    lambda x: x * x,
+    x_range=[0, 10],
+)
+      \end{lstlisting}
+    \end{block}
+  \end{minipage}
+  \par\noindent\begin{minipage}[t]{0.485\textwidth}
+    \begin{block}{\rnim{}}
+      \begin{lstlisting}[language=rust, style=rtight]
+let axes = Axes::new(
+    [0.0, 10.0, 1.0],
+    [0.0, 100.0, 10.0],
+    &AxesOptions {
+        font_size: 36.0,
+        ..AxesOptions::default()
+    },
+);
+let curve = axes.plot(
+    [0.0, 10.0],
+    |x| x * x,
+);
+      \end{lstlisting}
+    \end{block}
+  \end{minipage}
+\par\vspace{6pt}
+
+\noindent\par
+  \par\noindent\begin{minipage}[t]{0.485\textwidth}
+    \begin{block}{\manim{}}
+      \begin{lstlisting}[language=Python, style=pytight]
+tracker = ValueTracker(3.0)
+dot = Dot(point=ORIGIN)
+dot.add_updater(
+    lambda m: m.move_to(
+        UP * tracker.get_value()
+    )
+)
+self.play(tracker.animate
+    .set_value(0.0),
+    run_time=2)
+      \end{lstlisting}
+    \end{block}
+  \end{minipage}
+  \par\noindent\begin{minipage}[t]{0.485\textwidth}
+    \begin{block}{\rnim{}}
+      \begin{lstlisting}[language=rust, style=rtight]
+let tracker = ValueTracker::new(3.0);
+let mut dot = Dot::new(ORIGIN);
+dot.add_updater(move |tree, id, dt| {
+    tree.family_mut(id)[1]
+        .center = UP * tracker.get();
+});
+scene.play(
+    TrackerSet(&tracker, 0.0),
+    RunTime(2.0),
+);
+      \end{lstlisting}
+    \end{block}
+  \end{minipage}
+\par\vspace{6pt}
+
+The pattern is constant: keyword arguments become struct fields with
+\texttt{..Default::default()}, and Python's \texttt{**kwargs} become
+either extra struct fields or optional fields left at defaults. Where
+\manim{} allows \texttt{None}, \rnim{} prefers
+\texttt{Option<T>} with \texttt{unwrap\_or} defaults inside the library.
+
+\section{Naming conventions}
+
+\begin{table}[H]
+  \centering
+  \caption{Naming translation rules (\manim{} $\rightarrow$ \rnim{}).}
+  \label{tab:naming}
+  \begin{tabularx}{\textwidth}{@{}L{6.2cm}L{6.2cm}L{3.4cm}@{}}
+    \toprule
+    \manim{} & \rnim{} & Rule \\
+    \midrule
+    \texttt{MoveAlongPath(mob, path)} & \texttt{MoveAlongPath(mob, path)} & identical names \\
+    \texttt{.animate.shift(RIGHT)} & \texttt{scene.play(Transform(mob, shifted.clone()))} or \texttt{Animate} helper & \texttt{.animate} $\rightarrow$ explicit target clone \\
+    \texttt{mob.next\_to(x, RIGHT, buff=0.2)} & \texttt{mob.next\_to(x, RIGHT, 0.2)} & keyword $\rightarrow$ positional \\
+    \texttt{mob.set\_fill(YELLOW, opacity=0.5)} & \texttt{mob.set\_fill(YELLOW, 0.5)} & keyword $\rightarrow$ positional \\
+    \texttt{self.add(mob)} & \texttt{s.add(mob)} & \texttt{self} $\rightarrow$ \texttt{s} (Scene handle) \\
+    \texttt{manim.constants.\ *} & \texttt{rnim::prelude::\ *} & one prelude \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Error handling}
+
+In \manim{}, invalid input usually surfaces as a Python exception at
+animation time (\texttt{ValueError}, \texttt{KeyError} in
+\texttt{**kwargs}). \rnim{} pushes errors to compile time where possible
+(struct fields are type-checked) and returns
+\texttt{Result<T, MobjectError>} from the TeX engine and text shaping so
+that malformed LaTeX fails fast with a message, before any frame is
+rendered. This is the practical meaning of the static-typing row of
+Table~\ref{tab:lang} for everyday scene writing.
+
+\section{Compatibility notes}
+
+\begin{itemize}
+  \item \texttt{MathTex} isolation and \texttt{tex\_to\_color\_map}
+    semantics match, including multi-part layout (verified by the Math
+    scene, Chapter~\ref{sec:scenes}).
+  \item \texttt{Axes} is the largest single deviation: \manim{}'s axes
+    are configurable in length with tick labels and axis numbers;
+    \rnim{} currently renders fixed 8$\times$6 scene-unit axes without
+    labels (documented in the checklist as item 8f, partial).
+  \item \texttt{ValueTracker} updaters run during \texttt{wait()} in
+    both engines; \rnim{} originally skipped them during holds, which
+    was found and fixed by this comparison (Chapter~\ref{sec:scenes},
+    Graphs scene).
+  \item \manim{}'s \texttt{.animate} syntax has no direct equivalent;
+    the idiom is building the transformed target first, then
+    \texttt{Transform}. A small \texttt{Animate} helper exists in
+    \texttt{rnim-anim} to reduce the boilerplate.
+\end{itemize}

@@ -1,0 +1,226 @@
+% ============================================================
+% Manim (Python) vs rnim (Rust) — A Technical Comparison Report
+% Compile: pdflatex main.tex  (twice)
+% ============================================================
+\documentclass[11pt,a4paper,oneside]{report}
+
+% ---------- geometry & typography ----------
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+
+% ---------- graphics & color ----------
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shadows,backgrounds,fit,shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{caption}
+
+% ---------- tables ----------
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{csvsimple}
+\usepackage{pgfplotstable}
+\usepackage{colortbl}
+\usepackage{paracol}
+
+% ---------- listings ----------
+\usepackage{listings}
+\lstdefinelanguage{rust}{
+  keywords={fn,let,mut,pub,struct,enum,impl,use,for,in,if,else,return,match,move,self,Self,true,false,as,const,static,while,loop,where,trait,type,dyn,crate,mod,ref,Some,None,Ok,Err,Result,Option,Vec,String},
+  keywordstyle=\color{themecode}\bfseries,
+  sensitive=true,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{themecodecomment}\itshape,
+  string=[b]{"},
+  stringstyle=\color{themecodestring},
+  morestring=[b]',
+  literate={=>}{{\color{themecode}$\Rightarrow$}}{2},
+}
+\lstdefinelanguage{python}{
+  keywords={def,class,import,from,return,if,elif,else,for,in,while,with,as,lambda,self,True,False,None,and,or,not,pass,try,except,raise,global,yield,async,await},
+  keywordstyle=\color{themecode}\bfseries,
+  sensitive=true,
+  comment=[l]{\#},
+  commentstyle=\color{themecodecomment}\itshape,
+  string=[b]{"},
+  stringstyle=\color{themecodestring},
+  morestring=[b]',
+}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  numbers=left,
+  numberstyle=\tiny\color{themegrey},
+  numbersep=6pt,
+  keywordstyle=\color{themecode}\bfseries,
+  commentstyle=\color{themecodecomment}\itshape,
+  stringstyle=\color{themecodestring},
+  showstringspaces=false,
+  breaklines=true,
+  breakatwhitespace=true,
+  postbreak=\mbox{\textcolor{themegrey}{$\hookrightarrow$}\space},
+  frame=single,
+  rulecolor=\color{themegrey!60},
+  framesep=4pt,
+  xleftmargin=18pt,
+  framexleftmargin=16pt,
+  aboveskip=8pt,
+  belowskip=8pt,
+  columns=fullflexible,
+  keepspaces=true,
+  escapeinside={(*@}{@*)},
+}
+\lstdefinestyle{codepair}{
+  basicstyle=\ttfamily\scriptsize,
+  aboveskip=4pt,
+  belowskip=4pt,
+}
+
+% ---------- colors ----------
+\definecolor{manimcolor}{HTML}{58C4DD}   % Manim brand blue
+\definecolor{rnimcolor}{HTML}{83C167}    % rnim green
+\definecolor{themecode}{HTML}{7B417A}    % keywords
+\definecolor{themecodecomment}{HTML}{6A737D}
+\definecolor{themecodestring}{HTML}{032F62}
+\definecolor{themecodebg}{HTML}{F6F3F5}
+\definecolor{themegrey}{HTML}{6E7781}
+\definecolor{goodgreen}{HTML}{2EA043}
+\definecolor{warnyellow}{HTML}{B58900}
+\definecolor{badred}{HTML}{CB2431}
+\definecolor{partyellow}{HTML}{E3B341}
+\definecolor{fullgreen}{HTML}{28A745}
+\definecolor{missred}{HTML}{D73A49}
+\definecolor{lightgrey}{HTML}{F6F8FA}
+
+% ---------- headers ----------
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\tcbset{codeblock/.style={colback=themecodebg, colframe=themecode!70, boxrule=0.6pt, arc=1.5pt, left=3pt, right=3pt, top=2pt, bottom=2pt, before skip=4pt, after skip=6pt}}
+\newenvironment{block}[1]{\begin{tcolorbox}[codeblock, title=#1]}{\end{tcolorbox}}
+\lstdefinestyle{pytight}{basicstyle=\ttfamily\scriptsize, numbers=none, xleftmargin=2pt, aboveskip=2pt, belowskip=2pt, breaklines=true}
+\lstdefinestyle{rtight}{basicstyle=\ttfamily\scriptsize, numbers=none, xleftmargin=2pt, aboveskip=2pt, belowskip=2pt, breaklines=true}
+\lstdefinestyle{plain-tight}{basicstyle=\ttfamily\scriptsize, numbers=none, aboveskip=2pt, belowskip=2pt, breaklines=true}
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries}{\chaptertitlename\ \thechapter}{12pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-18pt}{24pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.7em}{}
+
+\newcommand{\logofile}{assets/logo.pdf}
+\fancypagestyle{main}{%
+  \fancyhf{}%
+  \fancyhead[L]{\raisebox{-0.05cm}{\includegraphics[height=0.8cm]{\logofile}}}%
+  \fancyhead[R]{\small\leftmark}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \renewcommand{\footrulewidth}{0.2pt}%
+}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+}
+\setlength{\headheight}{1.0cm}
+
+% ---------- hyperref ----------
+\usepackage[linktoc=all,colorlinks=true,linkcolor=themecode!80!black,urlcolor=themecode!70!black,citecolor=themecode!70!black]{hyperref}
+\usepackage{bookmark}
+
+% ---------- helpers ----------
+\newcommand{\manim}{Manim}
+\newcommand{\rnim}{rnim}
+\newcommand{\fullcell}{\cellcolor{fullgreen}\textcolor{white}{\textbf{Full}}}
+\newcommand{\partcell}{\cellcolor{partyellow}\textcolor{black}{\textbf{Partial}}}
+\newcommand{\misscell}{\cellcolor{missred}\textcolor{white}{\textbf{Missing}}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\graphicspath{{./}{assets/}{charts/}{frames/pairs/}}
+
+\title{Manim vs.\ rnim}
+\author{rnim project}
+\date{November 2026}
+
+\begin{document}
+
+% ============ COVER ============
+\begin{titlepage}
+  \centering
+  \vspace*{1.0cm}
+  \includegraphics[width=0.62\textwidth]{\logofile}\\[1.2cm]
+  {\Huge\bfseries Manim vs.\ rnim\\[0.5em]}
+  {\LARGE A Technical Comparison Report\\[0.3em]}
+  {\large Pure-Python Community Manim 0.18.0 versus the Rust-native Manim clone rnim 0.1.0\\[1.2em]}
+  {\large Version 1.0 --- \today}\\[0.4cm]
+  \vfill
+  \begin{minipage}{0.85\textwidth}
+    \centering\itshape
+    Every benchmark in this report was measured on the reference machine described
+    in Chapter~1; every code example compiles and runs in both libraries; every
+    frame was rendered by the version under test.
+  \end{minipage}
+  \vfill
+\end{titlepage}
+
+% ============ ABSTRACT ============
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+This report compares \manim{} Community Edition 0.18.0, the dominant
+Python library for programmatic mathematical animation, with \rnim{} 0.1.0,
+a pure-Rust re-implementation of the same API. The comparison is grounded in
+three kinds of evidence produced for this study on a single reference machine:
+(1) a 55-item feature checklist executed against both libraries; (2) thirteen
+paired scene implementations (letters, numbers, math typesetting, shape
+families, colors, positioning, transforms, animation families, graphs,
+object groups, and output formats) rendered at 720p30 by both engines and
+compared frame-by-frame; and (3) a benchmark suite covering render time at
+four resolutions, peak memory, CPU utilization, output file size, startup
+time, and scaling from 10 to 5000 objects, five runs per configuration.
+
+The headline findings: \rnim{} renders this workload 1.2--3.0$\times$ faster
+than \manim{} at 480p--720p and starts about 250$\times$ faster (10\,ms vs.\
+2.5\,s), while peak memory is comparable (within 3\,\%). \manim{} wins on
+coverage: 3D scenes, camera animation, SVG/image mobjects, tables, code
+blocks, and graphs with labelled ticks have no \rnim{} counterpart today.
+Of 55 checklist items, \rnim{} passes 52, fails none, and defers 3.
+The report closes with a migration guide and a prioritized roadmap to full
+API parity, with effort estimates per feature area.
+
+\clearpage
+
+% ============ TOC / LoF / LoT ============
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+\pagestyle{main}
+
+\input{chapters/ch01-intro}
+\input{chapters/ch02-architecture}
+\input{chapters/ch03-matrix}
+\input{chapters/ch04-api}
+\input{chapters/ch05-sidebyside}
+\input{chapters/ch06-perf}
+\input{chapters/ch07-correctness}
+\input{chapters/ch08-devex}
+\input{chapters/ch09-strengths}
+\input{chapters/ch10-migration}
+\input{chapters/ch11-roadmap}
+\input{chapters/ch12-conclusion}
+\input{chapters/appendix}
+
+\end{document}

@@ -1,0 +1,123 @@
+\chapter{Migrating a scene from \manim{} to \rnim{}}
+\label{sec:migration}
+
+\section{Mechanical translation rules}
+
+\begin{table}[H]
+  \centering
+  \caption{The six rules that translate most scenes.}
+  \label{tab:rules}
+  \begin{tabularx}{\textwidth}{@{}lL{10.6cm}@{}}
+    \toprule
+    \# & Rule \\
+    \midrule
+    1 & \texttt{class X(Scene): construct} becomes \texttt{impl Construct
+      for X \{ fn construct(\&mut self, s: \&mut Scene) \}} \\
+    2 & Every \texttt{self.add(m)/play(...)} keeps its order, but
+      mobjects are created through \texttt{s.add(Constructor::new(...))}
+      and the returned handle is used in animations \\
+    3 & Keyword arguments become struct fields
+      (\texttt{font\_size=48} $\rightarrow$
+      \texttt{font\_size: 48.0}); unknown kwargs must be resolved
+      manually (\texttt{**kwargs} does not exist) \\
+    4 & \texttt{.animate} chains become explicit targets: clone, mutate
+      the clone, then \texttt{Transform::to} \\
+    5 & \texttt{ValueTracker} updates become closures over
+      \texttt{(tree, id, dt)} with the tracker moved in
+      (\texttt{move}) \\
+    6 & \texttt{self.wait(n)} $\rightarrow$ \texttt{s.wait(n)}; updaters
+      run during waits in both engines \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Worked example}
+
+Take a representative \manim{} scene (axes + plot + updater + count-up
+number), translate it rule by rule, and show the result compiles and
+renders (Graphs/Numbers pair):
+
+\noindent\par
+  \par\noindent\begin{minipage}[t]{0.485\textwidth}
+    \begin{block}{Before --- \manim{} (Python)}
+      \begin{lstlisting}[language=Python, style=pytight]
+class Graphs(Scene):
+    def construct(self):
+        axes = Axes(x_range=[0,10,1],
+                    y_range=[0,3,1])
+        curve = axes.plot(lambda x: x/4)
+        self.play(Create(axes),
+                  Create(curve))
+        num = Integer(0, font_size=48)
+        self.add(num)
+        self.play(ChangeDecimalToValue(
+            num, 3), run_time=2)
+      \end{lstlisting}
+    \end{block}
+  \end{minipage}
+  \par\noindent\begin{minipage}[t]{0.485\textwidth}
+    \begin{block}{After --- \rnim{} (Rust)}
+      \begin{lstlisting}[language=rust, style=rtight]
+impl Construct for Graphs {
+    fn construct(&mut self, s: &mut
+        Scene) {
+        let axes = s.add(Axes::new(
+            [0., 10., 1.], [0., 3., 1.],
+            &AxesOptions::default()));
+        let curve = axes.plot([0., 10.],
+            |x| x/4., &PlotOptions::default());
+        s.play(Create::new(axes),
+               Create::new(curve));
+        let num = s.add(Integer::with(
+            0., 48.));
+        s.play(CountUp::to(num, 3.),
+               RunTime(2.));
+    }
+}
+      \end{lstlisting}
+    \end{block}
+  \end{minipage}
+\par\vspace{6pt}
+
+\section{Gotchas found during the 13-scene port}
+
+\begin{itemize}
+  \item \textbf{Ownership order:} animations capture
+    \texttt{MobjectId}s; adding a mobject after the
+    \texttt{Transform} that references it is a compile error --- move
+    the \texttt{s.add} up (this catches a real class of \manim{}
+    runtime bugs early).
+  \item \textbf{Group colouring:} applying \texttt{set\_fill} to a group
+    id colours the whole family (both engines); to colour one child,
+    address \texttt{tree.family(id)[1]} explicitly --- discovered while
+    porting the Colors scene (Chapter~\ref{sec:scenes}).
+  \item \textbf{Opacity after gradients:} \texttt{set\_fill\_gradient}
+    resets per-stop opacity; call \texttt{set\_opacity(1.0)} afterwards
+    if you want full-strength fills.
+  \item \textbf{Zero-size shapes:} construct with explicit dimensions
+    (\texttt{Circle::with\_radius(0.5)}, \texttt{Square::with\_side(1.0)})
+    rather than default constructors when porting \manim{}'s default
+    sizes.
+  \item \textbf{Vertical video:} \manim{}'s \texttt{--resolution
+    480,854} names the quality dir \texttt{854p15}; \rnim{}'s named
+    quality \texttt{Low480x854} maps to the same pixel grid --- verified
+    frame-identical in the vertical benchmark.
+\end{itemize}
+
+\section{A porting checklist}
+
+\begin{enumerate}
+  \item List all mobjects and their kwargs; map each to an
+    \rnim{} constructor (Chapters~\ref{sec:matrix}--\ref{sec:api}).
+  \item Convert animations in play order; expand
+    \texttt{Succession}/\texttt{LaggedStart} into sequential
+    \texttt{s.play} calls with \texttt{LaggedStart::new} where needed.
+  \item Port updaters last; verify tracker values at scene end via
+    \texttt{state\_hash} or a debug print.
+  \item Render both engines once side by side and diff the final frames
+    (the harness in Appendix~\ref{sec:rawdata} automates this).
+\end{enumerate}
+
+The 13-scene corpus of Chapter~\ref{sec:scenes} followed exactly this
+checklist and compiles/renderers cleanly on stable Rust 1.99 --- it can
+serve as a starter template set.

@@ -1,0 +1,14 @@
+scene,expected_s,manim_dur,manim_dur_ok,manim_black_events,manim_frames_pulled,rnim_dur,rnim_dur_ok,rnim_black_events,rnim_frames_pulled,frame_mad_mean,frame_ssim_mean
+Letters,2.0,2.0,True,1,4,2.0,True,1,4,1.19,0.719
+Numbers,2.5,2.5,True,1,4,2.5,True,1,4,0.24,0.6063
+Math,2.0,2.0,True,1,4,2.0,True,1,4,0.35,0.6113
+ShapesBasic,2.6,2.6,True,1,4,2.6,True,1,4,0.42,0.8258
+ShapesArrows,2.6,2.6,True,1,4,2.6,True,1,4,0.29,0.8845
+Colors,2.2,2.2,True,1,4,2.2,True,1,4,0.09,0.999
+Positioning,2.0,2.0,True,1,4,2.2,True,1,4,0.98,0.4369
+Transforms,3.1,3.5,True,3,4,3.5,True,2,4,1.05,0.6888
+Creation,3.4,4.4,True,1,4,4.4,True,1,4,0.4,0.7137
+FadeGrow,3.1,3.2,True,1,4,4.0,True,1,4,0.1,0.9294
+Graphs,3.2,3.4,True,1,4,3.2,True,1,4,1.78,0.2777
+Objects,2.4,1.8,True,1,4,1.8,True,1,4,1.37,0.4771
+Output,1.5,1.5,True,1,4,1.5,True,1,4,0.08,0.9395

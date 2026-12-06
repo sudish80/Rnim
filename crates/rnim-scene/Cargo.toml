@@ -1,0 +1,22 @@
+[package]
+name = "rnim-scene"
+description = "rnim: Scene container"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+rnim-core.workspace = true
+rnim-mobject.workspace = true
+rnim-camera.workspace = true
+rnim-render.workspace = true
+glam.workspace = true
+sha2 = "0.10"
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

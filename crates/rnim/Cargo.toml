@@ -1,0 +1,36 @@
+[package]
+name = "rnim"
+description = "rnim: a Rust re-implementation of Manim Community Edition"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+rnim-core.workspace = true
+rnim-mobject.workspace = true
+rnim-camera.workspace = true
+rnim-render.workspace = true
+rnim-scene.workspace = true
+rnim-text.workspace = true
+rnim-anim.workspace = true
+rnim-cli.workspace = true
+rnim-encode.workspace = true
+rnim-tex.workspace = true
+glam.workspace = true
+
+[dev-dependencies]
+image.workspace = true
+criterion = "0.5"
+
+[[bench]]
+name = "scene"
+harness = false
+
+[lints]
+workspace = true
+
+[features]
+# Latin Modern (Computer Modern-style) faces for letters/text in Tex/MathTex.
+bundled-cm = ["rnim-tex/bundled-cm"]

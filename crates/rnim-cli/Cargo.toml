@@ -1,0 +1,20 @@
+[package]
+name = "rnim-cli"
+description = "rnim: command line interface"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+rnim-core.workspace = true
+rnim-scene.workspace = true
+rnim-render.workspace = true
+rnim-encode.workspace = true
+rnim-text.workspace = true
+indicatif = "0.17"
+clap.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,109 @@
+# rnim 0.1.0 public API
+## Prelude exports
+pub use rnim_anim as anim;
+pub use rnim_camera as camera;
+pub use rnim_cli as cli;
+pub use rnim_core as core;
+pub use rnim_encode as encode;
+pub use rnim_mobject as mobject;
+pub use rnim_render as render;
+pub use rnim_scene as scene;
+pub use rnim_text as text;
+pub use rnim_tex as tex;
+    pub use rnim_anim::*;
+    pub use rnim_mobject::prelude::*;
+    pub use rnim_scene::{Construct, Scene};
+    pub use rnim_text::{BraceText, Label, LabeledArrow, LabeledDot, LabeledLine, Range, Slant, Text, TextOptions, Weight};
+    pub use rnim_tex::{MathTex, MathTexOptions, Tex, TexOptions};
+
+## Geometry constructors
+    pub fn new(radius: f64, start_angle: f64, angle: f64) -> Mobject {
+    pub fn new(start: Vec3, end: Vec3, angle: f64) -> Mobject {
+    pub fn new(start: Vec3, end: Vec3) -> Mobject {
+    pub fn new(start: Vec3, end: Vec3) -> Mobject {
+    pub fn new() -> Mobject {
+    pub fn new() -> Mobject {
+    pub fn new() -> Mobject {
+    pub fn new() -> Mobject {
+    pub fn new() -> Mobject {
+    pub fn new(width: f64, height: f64) -> Mobject {
+    pub fn new(inner_radius: f64, outer_radius: f64, angle: f64, start_angle: f64) -> Mobject {
+    pub fn new(radius: f64, angle: f64, start_angle: f64) -> Mobject {
+    pub fn new(inner_radius: f64, outer_radius: f64) -> Mobject {
+    pub fn new(
+    pub fn new(vertices: &[Vec3], angle: f64) -> Mobject {
+    pub fn new(arcs: Vec<Mobject>) -> Mobject {
+    pub fn new(shapes: &[&Mobject]) -> Result<Mobject> {
+    pub fn new(shapes: &[&Mobject]) -> Result<Mobject> {
+    pub fn new(subject: &Mobject, clip: &Mobject) -> Mobject {
+    pub fn new(shapes: &[&Mobject]) -> Result<Mobject> {
+    pub fn new(m: &Mobject) -> Mobject {
+    pub fn new(p1: Vec3, p2: Vec3, direction: Option<Vec3>) -> Mobject {
+    pub fn new(arc: &Mobject, direction: Vec3) -> Mobject {
+    pub fn new(obj: &Mobject, label: Mobject, direction: Vec3, buff: f64) -> Mobject {
+    pub fn new(x_range: (f64, f64), y_range: (f64, f64), opts: &AxesOptions) -> Self {
+    pub fn new(x_range: (f64, f64), y_range: (f64, f64), opts: &AxesOptions) -> Self {
+    pub fn new(label: &Mobject, background: ManimColor) -> Mobject {
+    pub fn new(label: Mobject, radius: Option<f64>, buff: f64) -> Mobject {
+    pub fn new(
+    pub fn new(
+    pub fn new(start: Vec3, end: Vec3) -> Mobject {
+    pub fn new(start: Vec3, end: Vec3) -> Mobject {
+    pub fn new(vmob: &Mobject, alpha: f64, length: f64, d_alpha: f64) -> Result<Mobject> {
+    pub fn new(width: f64, angle: f64) -> Mobject {
+    pub fn new(start: Vec3, end: Vec3) -> Mobject {
+    pub fn new(direction: Vec3) -> Mobject {
+    pub fn new(start: Vec3, end: Vec3) -> Mobject {
+    pub fn new(line1: &Mobject, line2: &Mobject, o: AngleOptions) -> Result<Mobject> {
+    pub fn new(line1: &Mobject, line2: &Mobject, length: Option<f64>) -> Result<Mobject> {
+    pub fn new(groups: &[Vec<Vec3>]) -> Mobject {
+    pub fn new(vertices: &[Vec3]) -> Mobject {
+    pub fn new(num_vertices: usize, density: usize) -> Mobject {
+    pub fn new(n: usize) -> Mobject {
+    pub fn new() -> Mobject {
+    pub fn new(n: usize) -> Result<Mobject> {
+    pub fn new(width: f64, height: f64) -> Mobject {
+    pub fn new() -> Mobject {
+    pub fn new(width: f64, height: f64, corner_radius: f64) -> Mobject {
+    pub fn new(main_shape: &Mobject, cutouts: &[Mobject]) -> Mobject {
+    pub fn new(m: &Mobject) -> Mobject {
+    pub fn new(m: &Mobject, color: ManimColor) -> Mobject {
+    pub fn new() -> Mobject {
+    pub fn new(m: &Mobject) -> Mobject {
+
+## Animation constructors
+
+## Scene methods
+    pub fn new(config: RenderConfig) -> Self {
+    pub fn set_renderer(&mut self, r: Box<dyn Renderer>) {
+    pub fn add_updater(
+    pub fn remove_updaters(&mut self, id: MobjectId) {
+    pub fn clear_updaters(&mut self) {
+    pub fn update_updaters(&mut self, dt: f64) {
+    pub fn set_sink(&mut self, sink: Box<dyn FrameSink>) {
+    pub fn take_sink(&mut self) -> Option<Box<dyn FrameSink>> {
+    pub fn timeline(&self) -> &Timeline {
+    pub fn time(&self) -> f64 {
+    pub fn frames_rendered(&self) -> usize {
+    pub fn add(&mut self, m: Mobject) -> MobjectId {
+    pub fn insert(&mut self, m: Mobject) -> MobjectId {
+    pub fn add_id(&mut self, id: MobjectId) {
+    pub fn remove(&mut self, id: MobjectId) {
+    pub fn replace(&mut self, old: MobjectId, new: MobjectId) {
+    pub fn bring_to_front(&mut self, id: MobjectId) {
+    pub fn bring_to_back(&mut self, id: MobjectId) {
+    pub fn clear(&mut self) {
+    pub fn get_mobjects(&self) -> &[MobjectId] {
+    pub fn get_mobject_family_members(&self) -> Vec<MobjectId> {
+    pub fn render_frame(&mut self) -> Result<Frame> {
+    pub fn save_last_frame(&mut self, path: &Path) -> Result<()> {
+    pub fn state_hash(&self, extra: &str, extra_ids: &[MobjectId]) -> String {
+    pub fn next_section(&mut self, name: &str, skip_animations: bool) {
+    pub fn play<A: Animation>(&mut self, mut anim: A) -> Result<()> {
+    pub fn play_with<A: Animation>(&mut self, build: impl FnOnce(&mut Scene) -> A) -> Result<()> {
+    pub fn try_play_with<A: Animation>(
+    pub fn wait(&mut self, duration: f64) -> Result<()> {
+    pub fn pause(&mut self, duration: f64) -> Result<()> {
+    pub fn wait_until(
+
+## Encode formats

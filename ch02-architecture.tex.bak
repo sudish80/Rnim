@@ -1,0 +1,178 @@
+\chapter{Architecture comparison}
+\label{sec:arch}
+
+\section{Language and runtime}
+
+\begin{table}[H]
+  \centering
+  \caption{Language and runtime properties.}
+  \label{tab:lang}
+  \begin{tabularx}{\textwidth}{@{}lL{6.0cm}L{6.0cm}@{}}
+    \toprule
+    Property & \manim{} 0.18.0 & \rnim{} 0.1.0 \\
+    \midrule
+    Language            & Python 3.10 (dynamically typed)          & Rust 2021 (statically typed, no GC) \\
+    Runtime             & CPython interpreter + NumPy C loops      & Compiled native code \\
+    Typed API           & Type hints optional, unchecked at runtime & Checked at compile time \\
+    Numeric core        & NumPy arrays (float64), vectorized        & glam \texttt{Vec3} + scalar/vector loops \\
+    Text                & Pango/Cairo via \texttt{manimpango}       & Own shaper over bundled TrueType faces \\
+    Math typesetting    & External \texttt{latex} + \texttt{dvisvgm} process & Native TeX math engine (in-repo) \\
+    Concurrency         & Single-threaded scene logic; GIL; no per-frame parallelism & 4-thread fill; encoder threads via FFmpeg \\
+    Memory model        & Python objects, refcounting + cycles      & Owned arenas (\texttt{MobjectTree}), no cycle collector needed \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The single most consequential difference is that \manim{} computes every
+frame through NumPy array arithmetic in a dynamically typed interpreter,
+while \rnim{} compiles the whole scene into native code. The interpreter
+cost shows up directly in the startup benchmark
+(Section~\ref{sec:perf-startup}): importing \manim{} alone takes about
+2.5\,s, whereas a \rnim{} binary starts in about 10\,ms.
+
+\section{Scene-to-MP4 pipeline}
+
+Figures~\ref{fig:pipe-manim} and \ref{fig:pipe-rnim} show the rendering
+pipelines. \manim{} renders each frame through Cairo surfaces, composites
+them into partial movies via FFmpeg, and assembles the final MP4; math
+text forks an external LaTeX + dvisvgm process per expression.
+\rnim{} rasterizes bezier paths with its own fill/stroke renderer into an
+RGBA frame buffer, then streams frames over a pipe into one FFmpeg
+process (or pure-Rust encoders); math is laid out by the in-process TeX
+engine.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.55cm and 0.5cm,
+    box/.style={draw=manimcolor!70!black, fill=manimcolor!15, rounded corners=2pt, minimum height=0.7cm, font=\footnotesize, align=center},
+    ext/.style={draw=themegrey, fill=lightgrey, rounded corners=2pt, minimum height=0.7cm, font=\footnotesize, align=center},
+    arr/.style={-{Latex}, thick, manimcolor!70!black},
+  ]
+    \node[box] (py) {\textbf{Scene.py}\\user code};
+    \node[box, right=of py] (interp) {CPython\\NumPy};
+    \node[box, right=of interp] (cairo) {Cairo raster\\(RGBA frame)};
+    \node[ext, right=of cairo] (ffmpeg) {FFmpeg\\encode};
+    \node[ext, below=of py] (latex) {LaTeX + dvisvgm\\(MathTex/Tex)};
+    \node[ext, below=of interp] (pango) {Pango/Cairo\\(Text)};
+    \node[ext, below=of ffmpeg] (out) {MP4 / GIF / PNG\\MOV (transparent)};
+    \draw[arr] (py) -- (interp);
+    \draw[arr] (interp) -- (cairo);
+    \draw[arr] (cairo) -- (ffmpeg);
+    \draw[arr] (ffmpeg) -- (out);
+    \draw[arr] (latex) -- (interp);
+    \draw[arr] (pango) -- (cairo);
+  \end{tikzpicture}
+  \caption{\manim{} scene-to-MP4 pipeline. External processes (grey) are
+    required: LaTeX for math, Pango/Cairo for text, FFmpeg for encoding.}
+  \label{fig:pipe-manim}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.55cm and 0.5cm,
+    box/.style={draw=rnimcolor!60!black, fill=rnimcolor!15, rounded corners=2pt, minimum height=0.7cm, font=\footnotesize, align=center},
+    inrepo/.style={draw=rnimcolor!60!black, fill=rnimcolor!30, rounded corners=2pt, minimum height=0.7cm, font=\footnotesize, align=center},
+    ext/.style={draw=themegrey, fill=lightgrey, rounded corners=2pt, minimum height=0.7cm, font=\footnotesize, align=center},
+    arr/.style={-{Latex}, thick, rnimcolor!60!black},
+  ]
+    \node[box] (rs) {\textbf{Scene (Rust)}\\user code};
+    \node[inrepo, right=of rs] (tree) {MobjectTree\\(owned arena)};
+    \node[inrepo, right=of tree] (rast) {CPU rasterizer\\(4 threads)};
+    \node[ext, right=of rast] (ffmpeg) {FFmpeg pipe\\(or Rust encoders)};
+    \node[inrepo, below=of rs] (tex) {native TeX engine\\(rnim-tex)};
+    \node[inrepo, below=of tree] (text) {TrueType shaper\\(rnim-text)};
+    \node[ext, below=of ffmpeg] (out) {MP4 / GIF / WebM\\MOV / PNG};
+    \draw[arr] (rs) -- (tree);
+    \draw[arr] (tree) -- (rast);
+    \draw[arr] (rast) -- (ffmpeg);
+    \draw[arr] (ffmpeg) -- (out);
+    \draw[arr] (tex) -- (tree);
+    \draw[arr] (text) -- (rast);
+  \end{tikzpicture}
+  \caption{\rnim{} scene-to-MP4 pipeline. Everything except the optional
+    FFmpeg encoder lives in the process (green boxes); FFmpeg is replaceable
+    by pure-Rust encoders for GIF/WebM.}
+  \label{fig:pipe-rnim}
+\end{figure}
+
+\section{Object model}
+
+\begin{table}[H]
+  \centering
+  \caption{Object-model comparison.}
+  \label{tab:objmodel}
+  \begin{tabularx}{\textwidth}{@{}lL{6.4cm}L{6.4cm}@{}}
+    \toprule
+    Aspect & \manim{} & \rnim{} \\
+    \midrule
+    Scene               & A Python object holding \texttt{self.mobjects}; animation mutates copies & \texttt{Scene} struct; mobjects live in an arena; animations mutate the tree \\
+    Mobject identity    & Python object reference, \texttt{=} is aliasing & \texttt{MobjectId} handle into the arena; \texttt{.clone()} is explicit \\
+    Family              & \texttt{submobjects} list, recursive & arena tree with explicit \texttt{family(id)} traversal \\
+    Interpolation       & \texttt{interpolate(mob1, mob2, alpha)} on aligned copies & aligned copies + same interpolation algebra \\
+    Updaters            & \texttt{add\_updater(lambda)} closures & \texttt{Scene::add\_updater} closures (\texttt{FnMut(\&mut tree, dt)}) \\
+    \texttt{ValueTracker} & \texttt{ValueTracker(value)} & \texttt{ValueTracker} with \texttt{Arc<RwLock<f64>>} handle \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The ownership rule to internalize when porting (Chapter~\ref{sec:migration}):
+in \manim{}, \texttt{self.play(Transform(c, sq))} borrows both Python
+objects; in \rnim{}, both mobjects must already be inserted into the scene
+and animations receive \emph{handles} (\texttt{MobjectId}), so the borrow
+checker forces the insert-then-animate order.
+
+\section{Memory model and concurrency}
+
+\manim{}'s peak RSS is dominated by NumPy buffers plus the interpreter
+(Table~\ref{tab:memory-t}, Figure~\ref{fig:memory}); \rnim{}'s is dominated
+by the frame buffer and encoder pipe buffers, which is why the two are
+nearly identical in practice: the resolution sets the floor for both.
+Concurrency differs in kind: \manim{} spends the render inside NumPy loops
+under the GIL with a separate FFmpeg process; \rnim{} parallelizes the fill
+across the 4 threads and lets FFmpeg use its own threads for encoding.
+
+\section{Dependencies, install size, install steps}
+
+\begin{table}[H]
+  \centering
+  \caption{Dependency and installation comparison (measured on the reference
+    machine; \manim{} installed via \texttt{pip install --user manim}).}
+  \label{tab:deps}
+  \begin{tabularx}{\textwidth}{@{}lL{5.2cm}L{5.2cm}@{}}
+    \toprule
+    & \manim{} & \rnim{} \\
+    \midrule
+    Language runtime        & Python 3.10 (system)        & rustup stable 1.99 (build only) \\
+    Direct dependencies     & 20 Python packages (NumPy, Pillow, Pycairo, ManimPango, Pygments, \dots) & 8 Rust crates (glam, image, png, ffmpeg-next binding optional, fontdue-style raster, zip, rusttype stack) \\
+    Transitive deps         & 107 total (pip tree)        & 11 total (cargo tree, depth 1: 11) \\
+    External tools required & FFmpeg, LaTeX (math), Pango/cairo libs & FFmpeg (only for MP4/MOV; optional) \\
+    Install size            & 3.3\,GiB site-packages (\manim{} pkg itself 5.0\,MiB) & 220\,MiB \texttt{target/release} (includes all examples; library artifacts $\approx$ 30\,MiB) \\
+    Source size             & 5.0\,MiB (installed pkg)    & 8.9\,MiB (11 crates, incl.\ fonts + tests) \\
+    Install steps           & \texttt{pip install manim} + OS packages (\texttt{libcairo2-dev}, \texttt{libpango1.0-dev}, \texttt{ffmpeg}) + \texttt{texlive} & \texttt{cargo build --release} (FFmpeg system lib optional) \\
+    Build time (clean)      & n/a (wheel install)         & \approx90~s clean (4 threads) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Design-decision comparison}
+
+\begin{table}[H]
+  \centering
+  \caption{Key design decisions side by side.}
+  \label{tab:design}
+  \begin{tabularx}{\textwidth}{@{}L{4.0cm}L{5.4cm}L{5.4cm}@{}}
+    \toprule
+    Decision & \manim{} & \rnim{} \\
+    \midrule
+    Math text        & External LaTeX; pixel-true Computer Modern glyph shapes & Native TeX engine replicating tex.web spacing/limits rules; DejaVu by default, optional Latin Modern bundle \\
+    Text shaping     & Pango (full shaping, ligatures, any installed font) & Own shaper (basic shaping; bundled faces; Manim-compatible options subset) \\
+    Rasterization    & Cairo paths + NumPy compositing & Own bezier fill/stroke rasterizer, threaded \\
+    Colour pipeline  & sRGB floats throughout & sRGB floats, \texttt{ManimColor} constants matching Manim's palette \\
+    Output           & MP4/GIF/PNG/MOV via FFmpeg & Same formats; WebM added; encoder per-process pipe \\
+    API style        & Method chaining (\texttt{.animate}) and free functions & Builder chaining (\texttt{.set\_fill(...).to\_edge(...)}) plus \texttt{Scene::play} \\
+    Determinism      & Python float math; cached partials & Same float semantics; explicit frame hashes available (\texttt{state\_hash}) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

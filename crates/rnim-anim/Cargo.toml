@@ -1,0 +1,25 @@
+[package]
+name = "rnim-anim"
+description = "rnim: animations (creation, fading, growing, rotation, movement, transforms, composition, .animate)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+rnim-core.workspace = true
+rnim-mobject.workspace = true
+rnim-camera.workspace = true
+rnim-scene.workspace = true
+rnim-text.workspace = true
+glam.workspace = true
+rand.workspace = true
+
+[dev-dependencies]
+serde_json = "1"
+rnim-render.workspace = true
+proptest.workspace = true
+
+[lints]
+workspace = true
